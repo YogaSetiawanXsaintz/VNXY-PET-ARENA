@@ -55,7 +55,54 @@ async function joinRoom(){const id=$('roomInput').value.trim();if(!id)return ale
 function startBattle(){if(!isHost||players.length<1)return;const roster=players.map((p,i)=>({...p,hp:pets[p.pet].hp,maxHp:pets[p.pet].hp,alive:true}));battle={roster,turn:0,round:1,finished:false};broadcast({type:'start',battle});show('battle');renderBattle();setLog('Battle dimulai! Giliran '+roster[0].name)}
 function renderBattle(){if(!battle)return;renderProgress();$('fighters').innerHTML=battle.roster.map(p=>'<div class="fighter"><div class="creature">'+(pets[p.pet]?.emoji||'🐾')+'</div><strong>'+esc(p.name)+'</strong><div class="muted">'+esc(p.pet)+'</div><div class="hp"><i style="width:'+Math.max(0,p.hp/p.maxHp*100)+'%"></i></div><small>'+Math.max(0,p.hp)+' / '+p.maxHp+' HP</small></div>').join('');$('turnInfo').textContent=battle.finished?'Battle selesai':(battle.roster[battle.turn]?.name||'Pemain')+' mendapat giliran.'}
 function action(move){if(!battle||battle.finished||turnBusy)return;if(mode==='multi'&&!isHost){send({type:'move',move,playerId:myId});$('turnInfo').textContent='Aksi dikirim ke host...';return}performMove(myId,move)}
-function performMove(playerId,move){if(!battle||battle.finished)return;const active=battle.roster[battle.turn];if(!active||active.id!==playerId)return;const alive=battle.roster.filter(p=>p.alive&&p.hp>0);if(alive.length<=1)return finishBattle(alive[0]);const target=battle.roster.find(p=>p.id!==active.id&&p.alive&&p.hp>0);if(!target)return finishBattle(active);let msg='';if(move==='guard'){active.hp=Math.min(active.maxHp,active.hp+8);msg=active.name+' menggunakan Guard (+8 HP).'}else{const playerScale=active.id==='local'?1+(progress.level-1)*.07:1;const dmg=Math.round(pets[active.pet].attack*playerScale*(move==='skill'?1.8:1)*(0.85+Math.random()*.3));target.hp=Math.max(0,target.hp-dmg);if(target.hp===0)target.alive=false;msg=active.name+' menyerang '+target.name+' sebesar '+dmg+' damage!'}battle.turn=(battle.turn+1)%battle.roster.length;let loops=0;while((!battle.roster[battle.turn].alive||battle.roster[battle.turn].hp<=0)&&loops++<battle.roster.length)battle.turn=(battle.turn+1)%battle.roster.length;battle.round++;if(battle.roster.filter(p=>p.alive&&p.hp>0).length<=1){const winner=battle.roster.find(p=>p.alive&&p.hp>0);finishBattle(winner);msg+=' '+(winner?winner.name+' menang!':'Draw!')}else if(mode==='solo'){const ai=battle.roster[battle.turn];if(ai&&ai.id!=='ai'){const enemy=battle.roster.find(p=>p.id==='ai');if(enemy&&enemy.hp>0){const aiChoice=Math.random();if(aiChoice<.18&&enemy.hp<enemy.maxHp*.65){const heal=Math.min(12,enemy.maxHp-enemy.hp);enemy.hp+=heal;msg+=' '+enemy.name+' memakai Guard dan pulih '+heal+' HP.';}else{const aiPower=pets[enemy.pet].attack*(1+(Math.max(1,progress.level+Math.floor(progress.wins/3))-1)*.08);const dmg=Math.round(aiPower*(aiChoice>.72?1.55:1)*(0.9+Math.random()*.2));active.hp=Math.max(0,active.hp-dmg);msg+=' '+enemy.name+(aiChoice>.72?' memakai Skill':' menyerang')+' dan memberi '+dmg+' damage.';if(active.hp===0)active.alive=false;}battle.turn=0;if(active.hp===0)finishBattle(enemy)}}}renderBattle();setLog(msg);if(mode==='multi'&&isHost)broadcast({type:'battle',battle,message:msg})}
+function performMove(playerId,move){
+if(!battle||battle.finished)return;
+const active=battle.roster[battle.turn];
+if(!active||active.id!==playerId)return;
+const target=battle.roster.find(p=>p.id!==active.id&&p.alive&&p.hp>0);
+if(!target)return finishBattle(active);
+let msg='';
+if(move==='guard'){
+active.hp=Math.min(active.maxHp,active.hp+8);
+msg=active.name+' menggunakan Guard (+8 HP).';
+}else{
+const playerScale=mode==='solo'&&active.id==='local'?1+(progress.level-1)*.07:1;
+const dmg=Math.round(pets[active.pet].attack*playerScale*(move==='skill'?1.8:1)*(0.85+Math.random()*.3));
+target.hp=Math.max(0,target.hp-dmg);
+if(target.hp===0)target.alive=false;
+msg=active.name+(move==='skill'?' memakai Special Skill':' menggunakan Strike')+' dan memberi '+dmg+' damage ke '+target.name+'.';
+}
+if(mode==='solo'){
+if(target.hp<=0){finishBattle(active);renderBattle();setLog(msg+' '+active.name+' menang!');return;}
+const ai= battle.roster.find(p=>p.id==='ai');
+if(ai&&ai.hp>0){
+const aiChoice=Math.random();
+if(aiChoice<.18&&ai.hp<ai.maxHp*.65){
+const heal=Math.min(12,ai.maxHp-ai.hp);ai.hp+=heal;
+msg+=' '+ai.name+' memakai Guard dan pulih '+heal+' HP.';
+}else{
+const aiPower=pets[ai.pet].attack*(1+(Math.max(1,progress.level+Math.floor(progress.wins/3))-1)*.08);
+const dmg=Math.round(aiPower*(aiChoice>.72?1.55:1)*(0.9+Math.random()*.2));
+active.hp=Math.max(0,active.hp-dmg);
+msg+=' '+ai.name+(aiChoice>.72?' memakai Skill':' menyerang')+' dan memberi '+dmg+' damage.';
+if(active.hp<=0){active.alive=false;finishBattle(ai);renderBattle();setLog(msg+' Kamu kalah.');return;}
+}
+}
+battle.turn=0;
+}else{
+battle.turn=(battle.turn+1)%battle.roster.length;
+let loops=0;
+while((!battle.roster[battle.turn].alive||battle.roster[battle.turn].hp<=0)&&loops++<battle.roster.length)battle.turn=(battle.turn+1)%battle.roster.length;
+if(battle.roster.filter(p=>p.alive&&p.hp>0).length<=1){
+const winner=battle.roster.find(p=>p.alive&&p.hp>0);
+finishBattle(winner);
+}
+}
+battle.round++;
+renderBattle();
+setLog(msg);
+if(mode==='multi'&&isHost)broadcast({type:'battle',battle,message:msg});
+}
 function applyRemoteMove(data){const active=battle.roster[battle.turn];if(active&&active.id===data.playerId)performMove(data.playerId,data.move)}
 function finishBattle(winner){if(battle.finished)return;battle.finished=true;if(mode==='solo')grantReward(winner?.id==='local');renderBattle();$('turnInfo').textContent='Pemenang: '+(winner?.name||'Tidak ada');if(mode!=='solo')setLog('🏆 '+(winner?.name||'Tidak ada pemenang')+' memenangkan pertandingan!');if(mode==='multi'&&isHost)broadcast({type:'battle',battle,message:'🏆 '+(winner?.name||'')+' menang!'});document.querySelectorAll('.move').forEach(b=>b.disabled=true)}
 function solo(){resetNetwork();mode='solo';const myMax=Math.round(pets[selected].hp*(1+(progress.level-1)*.08));const human={id:'local',name:name(),pet:selected,hp:myMax,maxHp:myMax,alive:true};const aiPet=Object.keys(pets).filter(x=>x!==selected)[Math.floor(Math.random()*2)];const enemyLevel=Math.max(1,progress.level+Math.floor(progress.wins/3));const enemyMax=Math.round(pets[aiPet].hp*(1+(enemyLevel-1)*.10));battle={roster:[human,{id:'ai',name:'Arena AI · Lv.'+enemyLevel,pet:aiPet,hp:enemyMax,maxHp:enemyMax,alive:true}],turn:0,round:1,finished:false,rewarded:false};document.querySelectorAll('.move').forEach(b=>b.disabled=false);show('battle');$('battleTitle').textContent='Solo vs AI';renderBattle();setLog('Lawanmu adalah '+aiPet+'. Giliranmu!');status('SOLO MODE')}
