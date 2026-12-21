@@ -7,6 +7,28 @@
 <script src="https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js"></script>
 <style>
 :root{color-scheme:dark;--bg:#06111f;--panel:#0c2034;--line:#174568;--cyan:#28d7ff;--green:#80ffb0;--muted:#91a9bc;--pink:#ff5fa2}*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -20%,#123c60 0,transparent 55%),var(--bg);color:#eaf8ff;font:15px system-ui,Segoe UI,sans-serif;min-height:100vh}button,input{font:inherit}button{border:1px solid #23749b;background:linear-gradient(135deg,#123e5b,#0b263e);color:#eaffff;border-radius:12px;padding:12px 16px;font-weight:750;cursor:pointer;transition:.15s}button:hover{border-color:var(--cyan);transform:translateY(-1px)}button:disabled{opacity:.4;cursor:not-allowed;transform:none}.primary{background:linear-gradient(110deg,#087ba4,#087b5b);border-color:#31d9c0}.wrap{max-width:1100px;margin:auto;padding:20px}.top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}.brand{font-weight:950;letter-spacing:2px;font-size:clamp(20px,4vw,30px)}.brand span{color:var(--cyan)}.tag{color:var(--green);font-size:11px;letter-spacing:2px}.status{font-size:12px;color:var(--muted);border:1px solid var(--line);padding:8px 11px;border-radius:99px}.hero{text-align:center;padding:34px 10px 24px}.hero h1{font-size:clamp(32px,7vw,60px);line-height:1;margin:10px 0;background:linear-gradient(90deg,#fff,var(--cyan),var(--green));background-clip:text;color:transparent}.hero p{color:var(--muted);max-width:620px;margin:12px auto}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:16px}.panel{background:linear-gradient(150deg,#102b43eF,#081a2beF);border:1px solid var(--line);border-radius:18px;padding:20px;box-shadow:0 12px 35px #0004}.panel h2{margin:0 0 12px;font-size:18px}.muted{color:var(--muted)}.field{width:100%;padding:12px;border:1px solid var(--line);border-radius:10px;background:#061525;color:white;margin:7px 0 12px}.actions{display:flex;gap:8px;flex-wrap:wrap}.petgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.pet{border:1px solid var(--line);border-radius:14px;padding:12px;text-align:center;cursor:pointer;background:#071a2a}.pet.selected{border-color:var(--green);box-shadow:0 0 0 1px var(--green),0 0 20px #80ffb033}.creature{font-size:48px;filter:drop-shadow(0 0 12px #28d7ff55)}.pet strong{display:block}.pet small{color:var(--muted)}.hidden{display:none!important}.roomcode{font-size:clamp(24px,6vw,38px);letter-spacing:4px;color:var(--green);font-weight:900}.players{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:9px;margin:12px 0}.player{background:#061727;border:1px solid var(--line);padding:12px;border-radius:12px}.player.me{border-color:var(--green)}.arena{background:radial-gradient(ellipse at 50% 80%,#164c62,#07182b 65%);border:1px solid #1d6a86;border-radius:18px;padding:22px;text-align:center;min-height:200px}.fighters{display:flex;justify-content:space-around;align-items:center;gap:12px;flex-wrap:wrap}.fighter{min-width:110px}.fighter .creature{font-size:64px}.hp{height:9px;background:#172d3b;border-radius:20px;overflow:hidden;margin:8px 0}.hp i{display:block;height:100%;background:linear-gradient(90deg,#16c784,#a8ff75);width:100%}.log{background:#04101d;border:1px solid var(--line);border-radius:12px;padding:12px;min-height:58px;color:#c4e6f5;margin-top:12px}.footer{text-align:center;color:#617f94;font-size:12px;padding:28px 0}.notice{color:#ffd68a;font-size:12px;line-height:1.5}.divider{height:1px;background:var(--line);margin:16px 0}
+/* Battle presentation: layered pseudo-3D arena and move effects */
+.arena{position:relative;overflow:hidden;perspective:900px;transform-style:preserve-3d;background:radial-gradient(ellipse at 50% 82%,#1b6a7b 0,#12354e 35%,#07182b 72%)}
+.arena:before{content:"";position:absolute;left:8%;right:8%;bottom:20px;height:34px;border:1px solid #38dfff66;border-radius:50%;background:radial-gradient(ellipse,#28d7ff33,transparent 70%);box-shadow:0 0 28px #28d7ff33;transform:rotateX(62deg);pointer-events:none}
+.fighters{position:relative;z-index:2;transform-style:preserve-3d;perspective:700px}
+.fighter{position:relative;padding:10px 14px;border:1px solid #42cfff33;border-radius:16px;background:linear-gradient(145deg,#123a55cc,#061525dd);box-shadow:0 14px 25px #0007,inset 0 1px #ffffff22;transform:translateZ(22px) rotateX(3deg);transition:transform .25s,filter .25s}
+.fighter .creature{display:inline-block;font-size:clamp(58px,9vw,82px);filter:drop-shadow(0 10px 5px #0009) drop-shadow(0 0 14px #28d7ff88);animation:petFloat 2.8s ease-in-out infinite;transform:translateZ(35px)}
+.fighter:nth-child(2) .creature{animation-delay:-1.2s}
+@keyframes petFloat{0%,100%{transform:translateY(0) translateZ(35px) rotateY(-5deg)}50%{transform:translateY(-9px) translateZ(48px) rotateY(5deg)}}
+.fighter.hit{animation:hitShake .38s ease}
+.fighter.attacking{animation:attackLunge .48s ease}
+@keyframes hitShake{0%,100%{transform:translateZ(22px)}25%{transform:translate(-12px,0) translateZ(22px) rotateY(-12deg)}55%{transform:translate(8px,0) translateZ(22px) rotateY(10deg)}}
+@keyframes attackLunge{0%,100%{transform:translateZ(22px)}45%{transform:translateY(-9px) translateZ(85px) scale(1.12)}}
+#battleFx{position:absolute;inset:0;z-index:4;display:flex;align-items:center;justify-content:center;pointer-events:none;overflow:hidden}
+.fx-label{font-size:clamp(18px,4vw,30px);font-weight:1000;letter-spacing:2px;text-shadow:0 3px 4px #001,0 0 18px currentColor;animation:fxLabel .85s ease-out forwards}
+.fx-ring{position:absolute;width:90px;height:90px;border:5px solid currentColor;border-radius:50%;box-shadow:0 0 25px currentColor,inset 0 0 20px currentColor;animation:fxRing .65s ease-out forwards}
+.fx-burst{position:absolute;width:14px;height:14px;border-radius:50%;background:currentColor;box-shadow:0 0 18px 5px currentColor;animation:fxBurst .7s ease-out forwards}
+.fx-fire{color:#ff8a35}.fx-water{color:#39dcff}.fx-nature{color:#8dff75}.fx-guard{color:#8deaff}
+@keyframes fxLabel{0%{opacity:0;transform:scale(.35) translateY(25px)}25%{opacity:1;transform:scale(1.15)}100%{opacity:0;transform:scale(1.5) translateY(-35px)}}
+@keyframes fxRing{0%{opacity:0;transform:scale(.2) rotateX(65deg)}35%{opacity:1}100%{opacity:0;transform:scale(3) rotateX(65deg)}}
+@keyframes fxBurst{0%{opacity:1;transform:translate(0,0) scale(1)}100%{opacity:0;transform:translate(var(--dx),var(--dy)) scale(.1)}}
+@media(prefers-reduced-motion:reduce){.fighter .creature,.fx-label,.fx-ring,.fx-burst{animation:none!important}}
+
 </style>
 </head>
 <body><main class="wrap">
@@ -25,7 +47,7 @@
 </section>
 <section id="battle" class="panel hidden">
 <div class="top"><div><div class="tag">BATTLE SESSION</div><h2 id="battleTitle">Arena Battle</h2></div><button id="exitBattleBtn">Kembali</button></div>
-<div class="player" style="margin-bottom:12px;text-align:left"><strong id="battleProgress">LEVEL 1</strong><div class="hp"><i id="xpBar" style="width:0%"></i></div><small id="xpText" class="muted">0 / 100 XP</small></div><div class="arena"><div class="fighters" id="fighters"></div><div class="log" id="battleLog">Pertandingan dimulai!</div></div><div class="actions" style="justify-content:center;margin-top:14px"><button class="primary move" data-move="strike">⚡ Strike</button><button class="move" data-move="skill">✨ Special Skill</button><button class="move" data-move="guard">🛡️ Guard</button></div><p class="muted" id="turnInfo">Pilih aksi untuk giliranmu.</p>
+<div class="player" style="margin-bottom:12px;text-align:left"><strong id="battleProgress">LEVEL 1</strong><div class="hp"><i id="xpBar" style="width:0%"></i></div><small id="xpText" class="muted">0 / 100 XP</small></div><div class="arena"><div id="battleFx"></div><div class="fighters" id="fighters"></div><div class="log" id="battleLog">Pertandingan dimulai!</div></div><div class="actions" style="justify-content:center;margin-top:14px"><button class="primary move" data-move="strike">⚡ Strike</button><button class="move" data-move="skill">✨ Special Skill</button><button class="move" data-move="guard">🛡️ Guard</button></div><p class="muted" id="turnInfo">Pilih aksi untuk giliranmu.</p>
 </section>
 <div class="footer">VNXY PET ARENA · PVE UPDATE 0.2.0 · Made for creature trainers</div>
 </main>
@@ -53,8 +75,22 @@ function resetNetwork(){try{if(conn)conn.close();if(peer)peer.destroy()}catch(e)
 async function createRoom(){resetNetwork();isHost=true;mode='multi';$('createBtn').disabled=true;status('CONNECTING...');try{const id=await makePeer();roomId=id;players=[{id,name:name(),pet:selected}];$('roomCode').textContent=id;$('lobbyTitle').textContent='Room '+id;show('lobby');renderPlayers();status('ROOM HOST · ONLINE')}catch(e){status('CONNECTION ERROR');alert('Tidak bisa membuat Room: '+e.message+'. Coba lagi atau periksa koneksi internet.')}finally{$('createBtn').disabled=false}}
 async function joinRoom(){const id=$('roomInput').value.trim();if(!id)return alert('Masukkan kode Room.');resetNetwork();isHost=false;mode='multi';status('JOINING ROOM...');try{await makePeer();conn=peer.connect(id,{reliable:true});await new Promise((res,rej)=>{const timer=setTimeout(()=>rej(new Error('Room tidak merespons')),12000);conn.on('open',()=>{clearTimeout(timer);res()});conn.on('error',rej)});conn.on('data',data=>{if(data.type==='welcome'){roomId=data.roomId;players=data.players||[];if(players.length>=4){alert('Room penuh.');return}players.push({id:myId,name:name(),pet:selected});send({type:'hello',player:players[players.length-1]});$('roomCode').textContent=roomId;$('lobbyTitle').textContent='Room '+roomId;show('lobby');renderPlayers();status('CONNECTED TO ROOM')}if(data.type==='players'){players=data.players||[];if(!players.some(p=>p.id===myId))players.push({id:myId,name:name(),pet:selected});renderPlayers()}if(data.type==='start'){battle=data.battle;show('battle');renderBattle();setLog('Host memulai pertandingan!')}if(data.type==='battle'){battle=data.battle;renderBattle();setLog(data.message||'Battle diperbarui.')}if(data.type==='error')alert(data.message)});conn.on('close',()=>{status('DISCONNECTED');alert('Koneksi ke host terputus.')})}catch(e){status('JOIN FAILED');alert('Gagal bergabung: '+e.message+'. Pastikan kode benar dan host masih online.');resetNetwork()}}
 function startBattle(){if(!isHost||players.length<1)return;const roster=players.map((p,i)=>({...p,hp:pets[p.pet].hp,maxHp:pets[p.pet].hp,alive:true}));battle={roster,turn:0,round:1,finished:false};broadcast({type:'start',battle});show('battle');renderBattle();setLog('Battle dimulai! Giliran '+roster[0].name)}
-function renderBattle(){if(!battle)return;renderProgress();$('fighters').innerHTML=battle.roster.map(p=>'<div class="fighter"><div class="creature">'+(pets[p.pet]?.emoji||'🐾')+'</div><strong>'+esc(p.name)+'</strong><div class="muted">'+esc(p.pet)+'</div><div class="hp"><i style="width:'+Math.max(0,p.hp/p.maxHp*100)+'%"></i></div><small>'+Math.max(0,p.hp)+' / '+p.maxHp+' HP</small></div>').join('');$('turnInfo').textContent=battle.finished?'Battle selesai':(battle.roster[battle.turn]?.name||'Pemain')+' mendapat giliran.'}
+function renderBattle(){if(!battle)return;renderProgress();$('fighters').innerHTML=battle.roster.map(p=>'<div class="fighter" data-fighter-id="'+esc(p.id)+'"><div class="creature">'+(pets[p.pet]?.emoji||'🐾')+'</div><strong>'+esc(p.name)+'</strong><div class="muted">'+esc(p.pet)+'</div><div class="hp"><i style="width:'+Math.max(0,p.hp/p.maxHp*100)+'%"></i></div><small>'+Math.max(0,p.hp)+' / '+p.maxHp+' HP</small></div>').join('');$('turnInfo').textContent=battle.finished?'Battle selesai':(battle.roster[battle.turn]?.name||'Pemain')+' mendapat giliran.'}
 function action(move){if(!battle||battle.finished||turnBusy)return;if(mode==='multi'&&!isHost){send({type:'move',move,playerId:myId});$('turnInfo').textContent='Aksi dikirim ke host...';return}performMove(mode==='solo'?'local':myId,move)}
+
+function showMoveFx(move,petName,attackerId,targetId){
+const layer=$('battleFx');if(!layer)return;
+const pet=pets[petName]||{};
+const colorClass=move==='guard'?'fx-guard':petName==='Flarefox'?'fx-fire':petName==='Aquafin'?'fx-water':'fx-nature';
+const title=move==='guard'?'SHIELD GUARD':move==='skill'?(petName==='Flarefox'?'FLAME BURST':petName==='Aquafin'?'AQUA JET':'NATURE CRUSH'):'QUICK STRIKE';
+layer.innerHTML='<div class="fx-ring '+colorClass+'"></div><div class="fx-label '+colorClass+'">'+title+'</div>';
+for(let i=0;i<12;i++){const p=document.createElement('i');p.className='fx-burst '+colorClass;p.style.setProperty('--dx',(Math.cos(i*Math.PI/6)*110)+'px');p.style.setProperty('--dy',(Math.sin(i*Math.PI/6)*75)+'px');layer.appendChild(p)}
+const attacker=document.querySelector('.fighter[data-fighter-id="'+attackerId+'"]');
+const target=document.querySelector('.fighter[data-fighter-id="'+targetId+'"]');
+if(attacker)attacker.classList.add('attacking');
+if(target&&move!=='guard')target.classList.add('hit');
+setTimeout(()=>{if(attacker)attacker.classList.remove('attacking');if(target)target.classList.remove('hit');layer.innerHTML=''},850);
+}
 function performMove(playerId,move){
 if(!battle||battle.finished)return;
 const active=battle.roster[battle.turn];
@@ -62,6 +98,7 @@ if(!active||active.id!==playerId)return;
 const target=battle.roster.find(p=>p.id!==active.id&&p.alive&&p.hp>0);
 if(!target)return finishBattle(active);
 let msg='';
+showMoveFx(move,active.pet,active.id,target.id);
 if(move==='guard'){
 active.hp=Math.min(active.maxHp,active.hp+8);
 msg=active.name+' menggunakan Guard (+8 HP).';
