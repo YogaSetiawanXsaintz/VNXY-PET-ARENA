@@ -105,10 +105,10 @@ if(type==='Flarefox'){
  eyePair(1.78,.56,.085);
  sphere(g,black,[0,1.52,.76],[.07,.05,.05]);
  // large curled, layered flame tail
- const tail=sphere(g,orange,[0,.88,-.78],[.34,.42,.78]);tail.rotation.x=-.35;
- sphere(g,gold,[0,1.05,-1.22],[.25,.3,.43]);
- cone(g,red,[0,1.37,-1.43],[.23,.48,.23],[Math.PI/2,0,0]);
- cone(g,gold,[0,1.53,-1.49],[.14,.32,.14],[Math.PI/2,0,0]);
+ const tail=sphere(g,orange,[0,.88,-.78],[.34,.42,.78]);tail.rotation.x=-.35;tail.userData.motionRole='foxTail';
+ const tailGlow=sphere(g,gold,[0,1.05,-1.22],[.25,.3,.43]);tailGlow.userData.motionRole='foxTailTip';
+ const tailFlame=cone(g,red,[0,1.37,-1.43],[.23,.48,.23],[Math.PI/2,0,0]);tailFlame.userData.motionRole='foxTailTip';
+ const tailFlame2=cone(g,gold,[0,1.53,-1.49],[.14,.32,.14],[Math.PI/2,0,0]);tailFlame2.userData.motionRole='foxTailTip';
  for(const x of [-.39,.39]){limb(g,orange,[x,.55,.1],[x,.2,.16],.16);paw(x,.23,orange)}
  sphere(g,cream,[0,.45,.02],[.27,.18,.3]);
  // tiny flame markings
@@ -123,11 +123,11 @@ if(type==='Flarefox'){
  sphere(g,navy,[0,1.58,.69],[.055,.035,.035]);
  // dorsal fin and broad tail flukes
  cone(g,fin,[0,1.65,-.3],[.19,.48,.16],[.22,0,0]);
- const tail=addMesh(g,new THREE.SphereGeometry(1,20,14),blue,[0,.96,-1.03],[.24,.18,.5],[.4,0,0]);
- cone(g,fin,[-.27,1.08,-1.34],[.3,.55,.1],[0,0,-.8]);
- cone(g,fin,[.27,1.08,-1.34],[.3,.55,.1],[0,0,.8]);
+ const tail=addMesh(g,new THREE.SphereGeometry(1,20,14),blue,[0,.96,-1.03],[.24,.18,.5],[.4,0,0]);tail.userData.motionRole='fishTail';
+ const tailFinL=cone(g,fin,[-.27,1.08,-1.34],[.3,.55,.1],[0,0,-.8]);tailFinL.userData.motionRole='fishFluke';
+ const tailFinR=cone(g,fin,[.27,1.08,-1.34],[.3,.55,.1],[0,0,.8]);tailFinR.userData.motionRole='fishFluke';
  for(const side of [-1,1]){
-  const flipper=cone(g,fin,[side*.58,1.03,-.03],[.18,.48,.12],[0,0,side*1.15]);
+  const flipper=cone(g,fin,[side*.58,1.03,-.03],[.18,.48,.12],[0,0,side*1.15]);flipper.userData.motionRole='fishFlipper';
   flipper.rotation.x=.3;
  }
  for(const x of [-.31,.31]){limb(g,blue,[x,.58,.16],[x,.23,.25],.14);paw(x,.28,blue)}
@@ -146,12 +146,12 @@ if(type==='Flarefox'){
  // leafy crown and small wooden horns
  for(const side of [-1,1]){
   cone(g,bark,[side*.3,2.13,.03],[.12,.38,.12],[0,0,side*.35]);
-  const leafBlade=cone(g,leaf,[side*.48,1.97,.05],[.19,.4,.1],[0,0,side*-0.75]);
+  const leafBlade=cone(g,leaf,[side*.48,1.97,.05],[.19,.4,.1],[0,0,side*-0.75]);leafBlade.userData.motionRole='leafCrown';
   leafBlade.rotation.x=-.2;
  }
- cone(g,leaf,[0,2.23,-.02],[.17,.4,.15],[0,0,0]);
+ const topLeaf=cone(g,leaf,[0,2.23,-.02],[.17,.4,.15],[0,0,0]);topLeaf.userData.motionRole='leafCrown';
  // back leaf plates
- for(let i=0;i<4;i++){const x=(i-1.5)*.23;const plate=cone(g,leaf,[x,1.25,-.43],[.13,.34,.1],[.25,0,(i-1.5)*-.28]);}
+ for(let i=0;i<4;i++){const x=(i-1.5)*.23;const plate=cone(g,leaf,[x,1.25,-.43],[.13,.34,.1],[.25,0,(i-1.5)*-.28]);plate.userData.motionRole='leafArmor';}
  for(const x of [-.43,.43]){limb(g,green,[x,.55,.12],[x,.18,.2],.19);paw(x,.25,green)}
  // shoulder leaf armor
  for(const side of [-1,1])for(let j=0;j<2;j++){
@@ -312,7 +312,7 @@ function playAction(move,petName,attackerId,targetId){
  burstAt(new THREE.Vector3(model.position.x,1.05,model.position.z),color,9,.35);
 }
 
-function animate(){animId=requestAnimationFrame(animate);const delta=clock.getDelta(),t=clock.elapsedTime,now=performance.now();petMeshes.forEach((p,i)=>{const base=p.userData.action;let bob=Math.sin(t*2.2+(p.userData.phase||0))*.055;p.position.y=bob;p.rotation.y=(p.userData.facing??(i===0?Math.PI/2:-Math.PI/2))+Math.sin(t*.8+(p.userData.phase||0))*.035;if(base){const q=Math.min(1,(now-base.start)/base.duration),wave=Math.sin(Math.PI*q);if(base.type==='strike'){p.position.x=base.origin.x+base.direction*.72*wave;p.position.y=bob+.22*wave;p.rotation.z=-base.direction*.16*wave}else if(base.type==='skill'){p.position.x=base.origin.x+base.direction*.42*wave;p.position.y=bob+.62*wave;p.rotation.z=-base.direction*.24*wave;p.rotation.x=.12*wave}else if(base.type==='guard'){p.position.y=bob+.1*wave;p.rotation.z=.08*wave}else if(base.type==='hit'&&now>=base.start){p.position.x=base.origin.x+Math.sin(q* Math.PI*5)*.13*(1-q);p.position.y=bob+.16*wave;p.rotation.z=Math.sin(q*Math.PI*5)*.12*(1-q)}if(q>=1){p.userData.action=null;p.position.x=base.origin.x;p.position.y=bob;p.rotation.z=0;p.rotation.x=0}}});for(let i=battleEffects.length-1;i>=0;i--){const e=battleEffects[i];e.life-=delta;const q=1-Math.max(0,e.life)/e.max;if(e.kind==='projectile'){const k=Math.min(1,q);const arc=Math.sin(k*Math.PI)*.65;e.group.position.copy(e.from).lerp(e.to,k);e.group.position.y+=arc;e.group.rotation.x+=.16;e.group.rotation.y+=.2;if(k>=1){burstAt(e.to,e.color,moveParticleCount(e.color),1.05);scene.remove(e.group);e.group.traverse(o=>{if(o.geometry)o.geometry.dispose();if(o.material)o.material.dispose()});battleEffects.splice(i,1);continue}}else if(e.kind==='burst'){e.group.children.forEach(m=>{m.position.addScaledVector(m.userData.velocity,delta);m.material.opacity=Math.max(0,e.life/e.max)});if(e.life<=0){scene.remove(e.group);e.group.traverse(o=>{o.geometry?.dispose();o.material?.dispose()});battleEffects.splice(i,1);continue}}else if(e.kind==='shield'){e.mesh.scale.set(.8+q*.65,1.1+q*.4,.8+q*.65);e.mesh.material.opacity=(1-q)*.8;if(e.life<=0){scene.remove(e.mesh);e.mesh.geometry.dispose();e.mesh.material.dispose();battleEffects.splice(i,1);continue}}else if(e.kind==='orbit'){e.mesh.position.set(e.center.x+Math.cos(q*9+e.phase)*.42,e.center.y+Math.sin(q*9+e.phase)*.2,e.center.z+Math.sin(q*9+e.phase)*.42);e.mesh.material.opacity=1-q;if(e.life<=0){scene.remove(e.mesh);e.mesh.geometry.dispose();e.mesh.material.dispose();battleEffects.splice(i,1);continue}}} (window.VNXYArenaDecor||[]).forEach((d,i)=>{if(d.cap){d.cap.rotation.y=t*.65+d.phase;d.cap.position.y=2.12+Math.sin(t*1.4+d.phase)*.09;d.halo.intensity=4.5+Math.sin(t*2+d.phase)*1.2}if(d.crystal){d.crystal.rotation.y=t*.45+d.phase;d.crystal.position.y=1.3+(i%3)*.45+Math.sin(t*1.1+d.phase)*.16}if(d.motes){d.motes.rotation.y=t*.018;d.motes.position.y=Math.sin(t*.45)*.08;d.motes.material.opacity=.55+Math.sin(t*1.8)*.12}});controls?.update();renderer.render(scene,camera)}
+function animate(){animId=requestAnimationFrame(animate);const delta=clock.getDelta(),t=clock.elapsedTime,now=performance.now();petMeshes.forEach((p,i)=>{const base=p.userData.action;let bob=Math.sin(t*2.2+(p.userData.phase||0))*.055;p.position.y=bob;p.traverse(part=>{const role=part.userData.motionRole;if(!role)return;const phase=t*2.4+(p.userData.phase||0);if(role==='foxTail'){part.rotation.x=-.35+Math.sin(phase)*.12;part.rotation.z=Math.sin(phase*.8)*.13}else if(role==='foxTailTip'){part.rotation.x=Math.PI/2+Math.sin(phase+0.45)*.09;part.rotation.z=Math.sin(phase*.8+.5)*.12}else if(role==='fishTail'){part.rotation.x=.4+Math.sin(phase*1.35)*.18;part.rotation.y=Math.sin(phase*1.35)*.12}else if(role==='fishFluke'){part.rotation.z=(part.position.x<0?-.8:.8)+Math.sin(phase*1.35)*.12}else if(role==='fishFlipper'){part.rotation.x=.3+Math.sin(phase+part.position.x)*.12;part.rotation.z=(part.position.x<0?-1.15:1.15)+Math.sin(phase)*.08}else if(role==='leafCrown'){part.rotation.z=Math.sin(phase*.75+part.position.x)*.07}else if(role==='leafArmor'){part.rotation.z=Math.sin(phase*.65+part.position.x)*.045}});p.rotation.y=(p.userData.facing??(i===0?Math.PI/2:-Math.PI/2))+Math.sin(t*.8+(p.userData.phase||0))*.035;if(base){const q=Math.min(1,(now-base.start)/base.duration),wave=Math.sin(Math.PI*q);if(base.type==='strike'){p.position.x=base.origin.x+base.direction*.72*wave;p.position.y=bob+.22*wave;p.rotation.z=-base.direction*.16*wave}else if(base.type==='skill'){p.position.x=base.origin.x+base.direction*.42*wave;p.position.y=bob+.62*wave;p.rotation.z=-base.direction*.24*wave;p.rotation.x=.12*wave}else if(base.type==='guard'){p.position.y=bob+.1*wave;p.rotation.z=.08*wave}else if(base.type==='hit'&&now>=base.start){p.position.x=base.origin.x+Math.sin(q* Math.PI*5)*.13*(1-q);p.position.y=bob+.16*wave;p.rotation.z=Math.sin(q*Math.PI*5)*.12*(1-q)}if(q>=1){p.userData.action=null;p.position.x=base.origin.x;p.position.y=bob;p.rotation.z=0;p.rotation.x=0}}});for(let i=battleEffects.length-1;i>=0;i--){const e=battleEffects[i];e.life-=delta;const q=1-Math.max(0,e.life)/e.max;if(e.kind==='projectile'){const k=Math.min(1,q);const arc=Math.sin(k*Math.PI)*.65;e.group.position.copy(e.from).lerp(e.to,k);e.group.position.y+=arc;e.group.rotation.x+=.16;e.group.rotation.y+=.2;if(k>=1){burstAt(e.to,e.color,moveParticleCount(e.color),1.05);scene.remove(e.group);e.group.traverse(o=>{if(o.geometry)o.geometry.dispose();if(o.material)o.material.dispose()});battleEffects.splice(i,1);continue}}else if(e.kind==='burst'){e.group.children.forEach(m=>{m.position.addScaledVector(m.userData.velocity,delta);m.material.opacity=Math.max(0,e.life/e.max)});if(e.life<=0){scene.remove(e.group);e.group.traverse(o=>{o.geometry?.dispose();o.material?.dispose()});battleEffects.splice(i,1);continue}}else if(e.kind==='shield'){e.mesh.scale.set(.8+q*.65,1.1+q*.4,.8+q*.65);e.mesh.material.opacity=(1-q)*.8;if(e.life<=0){scene.remove(e.mesh);e.mesh.geometry.dispose();e.mesh.material.dispose();battleEffects.splice(i,1);continue}}else if(e.kind==='orbit'){e.mesh.position.set(e.center.x+Math.cos(q*9+e.phase)*.42,e.center.y+Math.sin(q*9+e.phase)*.2,e.center.z+Math.sin(q*9+e.phase)*.42);e.mesh.material.opacity=1-q;if(e.life<=0){scene.remove(e.mesh);e.mesh.geometry.dispose();e.mesh.material.dispose();battleEffects.splice(i,1);continue}}} (window.VNXYArenaDecor||[]).forEach((d,i)=>{if(d.cap){d.cap.rotation.y=t*.65+d.phase;d.cap.position.y=2.12+Math.sin(t*1.4+d.phase)*.09;d.halo.intensity=4.5+Math.sin(t*2+d.phase)*1.2}if(d.crystal){d.crystal.rotation.y=t*.45+d.phase;d.crystal.position.y=1.3+(i%3)*.45+Math.sin(t*1.1+d.phase)*.16}if(d.motes){d.motes.rotation.y=t*.018;d.motes.position.y=Math.sin(t*.45)*.08;d.motes.material.opacity=.55+Math.sin(t*1.8)*.12}});controls?.update();renderer.render(scene,camera)}
 function moveParticleCount(color){return 24}
 window.VNXY3D={syncBattle,playAction};
 window.addEventListener('vnxy-battle-update',e=>syncBattle(e.detail));
