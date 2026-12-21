@@ -104,7 +104,7 @@ resize();window.addEventListener('resize',resize);animate();
 function resize(){if(!renderer||!camera)return;const w=host.clientWidth||640,h=host.clientHeight||360;renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix()}
 function syncBattle(roster){
 if(!scene)return;petMeshes.forEach(p=>scene.remove(p));petMeshes=[];
-(roster||[]).forEach((p,i)=>{const model=buildPet(p.pet);model.position.set(i===0?-2.05:2.05,0,.2);model.rotation.y=i===0?.22:-.22;scene.add(model);petMeshes.push(model)});
+(roster||[]).forEach((p,i)=>{const model=buildPet(p.pet);model.position.set(i===0?-2.05:2.05,0,.2);model.rotation.y=i===0?Math.PI/2:-Math.PI/2;model.userData.facing=i===0?Math.PI/2:-Math.PI/2;scene.add(model);petMeshes.push(model)});
 }
 function playAction(move,petName,attackerId,targetId){
 if(!scene)return;const idx=petMeshes.findIndex((_,i)=>true);const attackerIndex=attackerId==='ai'?1:0;const targetIndex=attackerIndex===0?1:0;const model=petMeshes[attackerIndex];if(!model)return;
@@ -118,7 +118,7 @@ const fx=new THREE.Mesh(geo,new THREE.MeshBasicMaterial({color:move==='guard'?0x
 function fade(now){const q=Math.min(1,(now-f0)/600);fx.scale.setScalar(.5+q*3);fx.material.opacity=1-q;fx.material.transparent=true;if(q<1)requestAnimationFrame(fade);else{scene.remove(fx);fx.geometry.dispose();fx.material.dispose()}}
 requestAnimationFrame(fade);
 }
-function animate(){animId=requestAnimationFrame(animate);const t=clock.getElapsedTime();petMeshes.forEach((p,i)=>{p.position.y=Math.sin(t*2.2+p.userData.phase)*.055;p.rotation.y=(i===0?.18:-.18)+Math.sin(t*.8+p.userData.phase)*.06});controls?.update();renderer.render(scene,camera)}
+function animate(){animId=requestAnimationFrame(animate);const t=clock.getElapsedTime();petMeshes.forEach((p,i)=>{p.position.y=Math.sin(t*2.2+p.userData.phase)*.055;p.rotation.y=(p.userData.facing??(i===0?Math.PI/2:-Math.PI/2))+Math.sin(t*.8+p.userData.phase)*.035});controls?.update();renderer.render(scene,camera)}
 window.VNXY3D={syncBattle,playAction};
 window.addEventListener('vnxy-battle-update',e=>syncBattle(e.detail));
 init();
