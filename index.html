@@ -7,6 +7,15 @@
 <script src="https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js"></script>
 <style>
 :root{color-scheme:dark;--bg:#06111f;--panel:#0c2034;--line:#174568;--cyan:#28d7ff;--green:#80ffb0;--muted:#91a9bc;--pink:#ff5fa2}*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -20%,#123c60 0,transparent 55%),var(--bg);color:#eaf8ff;font:15px system-ui,Segoe UI,sans-serif;min-height:100vh}button,input{font:inherit}button{border:1px solid #23749b;background:linear-gradient(135deg,#123e5b,#0b263e);color:#eaffff;border-radius:12px;padding:12px 16px;font-weight:750;cursor:pointer;transition:.15s}button:hover{border-color:var(--cyan);transform:translateY(-1px)}button:disabled{opacity:.4;cursor:not-allowed;transform:none}.primary{background:linear-gradient(110deg,#087ba4,#087b5b);border-color:#31d9c0}.wrap{max-width:1100px;margin:auto;padding:20px}.top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}.brand{font-weight:950;letter-spacing:2px;font-size:clamp(20px,4vw,30px)}.brand span{color:var(--cyan)}.tag{color:var(--green);font-size:11px;letter-spacing:2px}.status{font-size:12px;color:var(--muted);border:1px solid var(--line);padding:8px 11px;border-radius:99px}.hero{text-align:center;padding:34px 10px 24px}.hero h1{font-size:clamp(32px,7vw,60px);line-height:1;margin:10px 0;background:linear-gradient(90deg,#fff,var(--cyan),var(--green));background-clip:text;color:transparent}.hero p{color:var(--muted);max-width:620px;margin:12px auto}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:16px}.panel{background:linear-gradient(150deg,#102b43eF,#081a2beF);border:1px solid var(--line);border-radius:18px;padding:20px;box-shadow:0 12px 35px #0004}.panel h2{margin:0 0 12px;font-size:18px}.muted{color:var(--muted)}.field{width:100%;padding:12px;border:1px solid var(--line);border-radius:10px;background:#061525;color:white;margin:7px 0 12px}.actions{display:flex;gap:8px;flex-wrap:wrap}.petgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.pet{border:1px solid var(--line);border-radius:14px;padding:12px;text-align:center;cursor:pointer;background:#071a2a}.pet.selected{border-color:var(--green);box-shadow:0 0 0 1px var(--green),0 0 20px #80ffb033}.creature{font-size:48px;filter:drop-shadow(0 0 12px #28d7ff55)}.pet strong{display:block}.pet small{color:var(--muted)}.hidden{display:none!important}.roomcode{font-size:clamp(24px,6vw,38px);letter-spacing:4px;color:var(--green);font-weight:900}.players{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:9px;margin:12px 0}.player{background:#061727;border:1px solid var(--line);padding:12px;border-radius:12px}.player.me{border-color:var(--green)}.arena{background:radial-gradient(ellipse at 50% 80%,#164c62,#07182b 65%);border:1px solid #1d6a86;border-radius:18px;padding:22px;text-align:center;min-height:200px}.fighters{display:flex;justify-content:space-around;align-items:center;gap:12px;flex-wrap:wrap}.fighter{min-width:110px}.fighter .creature{font-size:64px}.hp{height:9px;background:#172d3b;border-radius:20px;overflow:hidden;margin:8px 0}.hp i{display:block;height:100%;background:linear-gradient(90deg,#16c784,#a8ff75);width:100%}.log{background:#04101d;border:1px solid var(--line);border-radius:12px;padding:12px;min-height:58px;color:#c4e6f5;margin-top:12px}.footer{text-align:center;color:#617f94;font-size:12px;padding:28px 0}.notice{color:#ffd68a;font-size:12px;line-height:1.5}.divider{height:1px;background:var(--line);margin:16px 0}
+/* TRUE 3D arena stage */
+.arena{position:relative;min-height:390px;padding:12px;overflow:hidden;background:radial-gradient(ellipse at 50% 70%,#123c53,#061525 72%)}
+#threeArena{display:block;width:100%;height:360px;min-height:280px;border-radius:14px;touch-action:pan-y}
+#threeArena canvas{display:block;width:100%;height:100%;outline:none}
+#fighters{display:none!important}
+.arena .log{position:relative;z-index:5;margin-top:4px;background:#04101ddd}
+.three-hint{position:absolute;top:18px;left:20px;z-index:2;color:#8edfff;font-size:10px;letter-spacing:2px;pointer-events:none}
+@media(max-width:600px){.arena{min-height:330px}#threeArena{height:300px;min-height:260px}}
+
 /* Battle presentation: layered pseudo-3D arena and move effects */
 .arena{position:relative;overflow:hidden;perspective:900px;transform-style:preserve-3d;background:radial-gradient(ellipse at 50% 82%,#1b6a7b 0,#12354e 35%,#07182b 72%)}
 .arena:before{content:"";position:absolute;left:8%;right:8%;bottom:20px;height:34px;border:1px solid #38dfff66;border-radius:50%;background:radial-gradient(ellipse,#28d7ff33,transparent 70%);box-shadow:0 0 28px #28d7ff33;transform:rotateX(62deg);pointer-events:none}
@@ -47,10 +56,72 @@
 </section>
 <section id="battle" class="panel hidden">
 <div class="top"><div><div class="tag">BATTLE SESSION</div><h2 id="battleTitle">Arena Battle</h2></div><button id="exitBattleBtn">Kembali</button></div>
-<div class="player" style="margin-bottom:12px;text-align:left"><strong id="battleProgress">LEVEL 1</strong><div class="hp"><i id="xpBar" style="width:0%"></i></div><small id="xpText" class="muted">0 / 100 XP</small></div><div class="arena"><div id="battleFx"></div><div class="fighters" id="fighters"></div><div class="log" id="battleLog">Pertandingan dimulai!</div></div><div class="actions" style="justify-content:center;margin-top:14px"><button class="primary move" data-move="strike">⚡ Strike</button><button class="move" data-move="skill">✨ Special Skill</button><button class="move" data-move="guard">🛡️ Guard</button></div><p class="muted" id="turnInfo">Pilih aksi untuk giliranmu.</p>
+<div class="player" style="margin-bottom:12px;text-align:left"><strong id="battleProgress">LEVEL 1</strong><div class="hp"><i id="xpBar" style="width:0%"></i></div><small id="xpText" class="muted">0 / 100 XP</small></div><div class="arena"><div class="three-hint">VNXY 3D BATTLE ARENA · DRAG TO ROTATE</div><div id="threeArena" aria-label="3D battle arena"></div><div class="fighters" id="fighters"></div><div class="log" id="battleLog">Pertandingan dimulai!</div></div><div class="actions" style="justify-content:center;margin-top:14px"><button class="primary move" data-move="strike">⚡ Strike</button><button class="move" data-move="skill">✨ Special Skill</button><button class="move" data-move="guard">🛡️ Guard</button></div><p class="muted" id="turnInfo">Pilih aksi untuk giliranmu.</p>
 </section>
 <div class="footer">VNXY PET ARENA · PVE UPDATE 0.2.0 · Made for creature trainers</div>
 </main>
+<script type="module">
+import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js';
+import { OrbitControls } from 'https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/controls/OrbitControls.js';
+(()=>{
+const host=document.getElementById('threeArena');if(!host)return;
+let renderer,scene,camera,controls,petMeshes=[],animId=0,clock=new THREE.Clock();
+const mats={};
+function mat(color,roughness=.55,metalness=.08){return new THREE.MeshStandardMaterial({color,roughness,metalness})}
+function addMesh(parent,geo,material,pos,scale,rot){const m=new THREE.Mesh(geo,material);m.position.set(...pos);m.scale.set(...scale);if(rot)m.rotation.set(...rot);m.castShadow=true;m.receiveShadow=true;parent.add(m);return m}
+function sphere(parent,material,pos,scale){return addMesh(parent,new THREE.SphereGeometry(1,24,18),material,pos,scale)}
+function cone(parent,material,pos,scale,rot){return addMesh(parent,new THREE.ConeGeometry(1,1.8,18),material,pos,scale,rot)}
+function limb(parent,material,a,b,r){const A=new THREE.Vector3(...a),B=new THREE.Vector3(...b),d=B.clone().sub(A);const mesh=new THREE.Mesh(new THREE.CylinderGeometry(r*.72,r,d.length(),12),material);mesh.position.copy(A.add(B).multiplyScalar(.5));mesh.quaternion.setFromUnitVectors(new THREE.Vector3(0,1,0),d.normalize());mesh.castShadow=true;parent.add(mesh);return mesh}
+function eye(parent,x,y,z,side){sphere(parent,mat('#101927',.18),[x+side*.27,y,z+.43],[.085,.11,.055]);sphere(parent,mat('#e9fbff',.1),[x+side*.29,y+.025,z+.48],[.025,.03,.018])}
+function buildPet(type){
+const g=new THREE.Group();let main,light,accent;
+if(type==='Flarefox'){main=mat('#e87932');light=mat('#ffcb75');accent=mat('#7c3427');
+sphere(g,main,[0,.92,0],[.58,.66,.78]);sphere(g,light,[0,.72,.59],[.38,.34,.25]);sphere(g,main,[0,1.72,.12],[.48,.48,.46]);cone(g,main,[-.29,2.16,.1],[.18,.42,.18],[0,0,.18]);cone(g,main,[.29,2.16,.1],[.18,.42,.18],[0,0,-.18]);sphere(g,light,[0,1.56,.51],[.27,.19,.16]);eye(g,0,1.82,.48,-1);eye(g,0,1.82,.48,1);sphere(g,accent,[0,1.61,.67],[.07,.05,.05]);const tail=cone(g,light,[0,.94,-.98],[.32,.95,.32],[Math.PI/2,0,0]);tail.rotation.x=1.25;cone(g,mat('#ff9a38'),[0,1.5,-1.2],[.2,.48,.2],[Math.PI/2,0,0]);}
+else if(type==='Aquafin'){main=mat('#269ecb');light=mat('#8deaff');accent=mat('#17638f');
+sphere(g,main,[0,1.05,0],[.52,.62,.95]);sphere(g,light,[0,.92,.62],[.36,.3,.3]);sphere(g,main,[0,1.78,.12],[.43,.43,.43]);sphere(g,light,[0,1.65,.48],[.3,.2,.2]);cone(g,main,[0,2.25,-.12],[.16,.4,.16],[Math.PI,0,0]);limb(g,accent,[-.4,1.1,0],[-.83,1.42,-.12],.12);limb(g,accent,[.4,1.1,0],[.83,1.42,-.12],.12);cone(g,light,[0,.9,-1.0],[.42,.65,.14],[Math.PI/2,0,0]);eye(g,0,1.84,.39,-1);eye(g,0,1.84,.39,1);}
+else{main=mat('#579b57');light=mat('#a4dc79');accent=mat('#315e46');
+sphere(g,main,[0,.94,0],[.72,.72,.82]);sphere(g,light,[0,.76,.65],[.46,.34,.26]);sphere(g,main,[0,1.72,.16],[.48,.5,.48]);cone(g,main,[0,2.22,.08],[.25,.42,.25],[0,0,0]);cone(g,light,[0,2.4,.08],[.11,.24,.11],[0,0,0]);eye(g,0,1.82,.53,-1);eye(g,0,1.82,.53,1);sphere(g,accent,[0,1.59,.67],[.1,.07,.06]);for(let i=0;i<3;i++){cone(g,light,[-.48+i*.48,1.45,-.32],[.12,.34,.12],[0,0,(i-1)*.3])}}
+for(const x of [-.32,.32]){limb(g,main,[x,.58,.18],[x,.13,.3],.14);sphere(g,accent,[x,.1,.34],[.19,.11,.25])}
+g.userData.baseY=0;g.userData.phase=Math.random()*Math.PI*2;return g;
+}
+function init(){
+try{
+renderer=new THREE.WebGLRenderer({antialias:true,alpha:true});renderer.setPixelRatio(Math.min(devicePixelRatio,2));renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;renderer.outputColorSpace=THREE.SRGBColorSpace;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.15;host.innerHTML='';host.appendChild(renderer.domElement);
+scene=new THREE.Scene();scene.fog=new THREE.Fog(0x061525,10,25);
+camera=new THREE.PerspectiveCamera(38,1,.1,100);camera.position.set(0,5.8,10.5);
+controls=new OrbitControls(camera,renderer.domElement);controls.target.set(0,1,0);controls.enableDamping=true;controls.minDistance=7;controls.maxDistance=15;controls.maxPolarAngle=Math.PI*.48;
+scene.add(new THREE.HemisphereLight(0x9deaff,0x13243a,2));
+const key=new THREE.DirectionalLight(0xffffff,3.2);key.position.set(-4,8,6);key.castShadow=true;key.shadow.mapSize.set(1024,1024);scene.add(key);
+const rim=new THREE.PointLight(0x19cfff,22,15);rim.position.set(4,4,-3);scene.add(rim);
+const floor=addMesh(scene,new THREE.CylinderGeometry(5.8,5.8,.28,64),mat('#12344a',.7,.25),[0,-.16,0],[1,1,1]);floor.receiveShadow=true;
+const ring=new THREE.Mesh(new THREE.TorusGeometry(4.7,.035,10,100),mat('#24cfff',.25,.7));ring.rotation.x=Math.PI/2;ring.position.y=.02;scene.add(ring);
+const grid=new THREE.GridHelper(9,18,0x1b91b9,0x17405a);grid.position.y=.01;scene.add(grid);
+for(let i=0;i<12;i++){const a=i/12*Math.PI*2;const p=sphere(scene,mat(i%2?'#2bd8ff':'#85ffbd',.3,.4),[Math.cos(a)*4.35,.14,Math.sin(a)*4.35],[.07,.07,.07]);}
+resize();window.addEventListener('resize',resize);animate();
+}catch(e){host.innerHTML='<div style="padding:24px;color:#ffd68a">3D belum dapat dimuat. Periksa koneksi internet atau dukungan WebGL browser.</div>';console.error(e)}
+}
+function resize(){if(!renderer||!camera)return;const w=host.clientWidth||640,h=host.clientHeight||360;renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix()}
+function syncBattle(roster){
+if(!scene)return;petMeshes.forEach(p=>scene.remove(p));petMeshes=[];
+(roster||[]).forEach((p,i)=>{const model=buildPet(p.pet);model.position.set(i===0?-2.05:2.05,0,.2);model.rotation.y=i===0?.22:-.22;scene.add(model);petMeshes.push(model)});
+}
+function playAction(move,petName,attackerId,targetId){
+if(!scene)return;const idx=petMeshes.findIndex((_,i)=>true);const attackerIndex=attackerId==='ai'?1:0;const targetIndex=attackerIndex===0?1:0;const model=petMeshes[attackerIndex];if(!model)return;
+const start=model.position.x;const targetX=targetIndex===0?-2.05:2.05;const t0=performance.now();const duration=move==='guard'?650:850;
+function step(now){const t=Math.min(1,(now-t0)/duration);const bump=Math.sin(t*Math.PI);model.position.x=start+(move==='guard'?0:(targetX-start)*.24*bump);model.position.y=move==='guard'?.08*bump:.38*bump;model.rotation.z=(move==='guard'?-.08:.18)*bump;
+if(t<1)requestAnimationFrame(step);else{model.position.x=start;model.position.y=0;model.rotation.z=0}}
+requestAnimationFrame(step);
+const c=petName==='Flarefox'?0xff8a32:petName==='Aquafin'?0x35dfff:0x92ff70;
+const geo=move==='guard'?new THREE.TorusGeometry(1,.055,8,48):new THREE.SphereGeometry(.18,16,12);
+const fx=new THREE.Mesh(geo,new THREE.MeshBasicMaterial({color:move==='guard'?0x7cecff:c,wireframe:move!=='guard'}));fx.position.set(targetX,1.2,.25);scene.add(fx);const f0=performance.now();
+function fade(now){const q=Math.min(1,(now-f0)/600);fx.scale.setScalar(.5+q*3);fx.material.opacity=1-q;fx.material.transparent=true;if(q<1)requestAnimationFrame(fade);else{scene.remove(fx);fx.geometry.dispose();fx.material.dispose()}}
+requestAnimationFrame(fade);
+}
+function animate(){animId=requestAnimationFrame(animate);const t=clock.getElapsedTime();petMeshes.forEach((p,i)=>{p.position.y=Math.sin(t*2.2+p.userData.phase)*.055;p.rotation.y=(i===0?.18:-.18)+Math.sin(t*.8+p.userData.phase)*.06});controls?.update();renderer.render(scene,camera)}
+window.VNXY3D={syncBattle,playAction};
+init();
+})();
+</script>
 <script>
 (()=>{
 const $=id=>document.getElementById(id), pets={Flarefox:{emoji:'🦊',hp:100,attack:18},Aquafin:{emoji:'🐬',hp:90,attack:21},Mossling:{emoji:'🐲',hp:125,attack:14}};
@@ -75,7 +146,7 @@ function resetNetwork(){try{if(conn)conn.close();if(peer)peer.destroy()}catch(e)
 async function createRoom(){resetNetwork();isHost=true;mode='multi';$('createBtn').disabled=true;status('CONNECTING...');try{const id=await makePeer();roomId=id;players=[{id,name:name(),pet:selected}];$('roomCode').textContent=id;$('lobbyTitle').textContent='Room '+id;show('lobby');renderPlayers();status('ROOM HOST · ONLINE')}catch(e){status('CONNECTION ERROR');alert('Tidak bisa membuat Room: '+e.message+'. Coba lagi atau periksa koneksi internet.')}finally{$('createBtn').disabled=false}}
 async function joinRoom(){const id=$('roomInput').value.trim();if(!id)return alert('Masukkan kode Room.');resetNetwork();isHost=false;mode='multi';status('JOINING ROOM...');try{await makePeer();conn=peer.connect(id,{reliable:true});await new Promise((res,rej)=>{const timer=setTimeout(()=>rej(new Error('Room tidak merespons')),12000);conn.on('open',()=>{clearTimeout(timer);res()});conn.on('error',rej)});conn.on('data',data=>{if(data.type==='welcome'){roomId=data.roomId;players=data.players||[];if(players.length>=4){alert('Room penuh.');return}players.push({id:myId,name:name(),pet:selected});send({type:'hello',player:players[players.length-1]});$('roomCode').textContent=roomId;$('lobbyTitle').textContent='Room '+roomId;show('lobby');renderPlayers();status('CONNECTED TO ROOM')}if(data.type==='players'){players=data.players||[];if(!players.some(p=>p.id===myId))players.push({id:myId,name:name(),pet:selected});renderPlayers()}if(data.type==='start'){battle=data.battle;show('battle');renderBattle();setLog('Host memulai pertandingan!')}if(data.type==='battle'){battle=data.battle;renderBattle();setLog(data.message||'Battle diperbarui.')}if(data.type==='error')alert(data.message)});conn.on('close',()=>{status('DISCONNECTED');alert('Koneksi ke host terputus.')})}catch(e){status('JOIN FAILED');alert('Gagal bergabung: '+e.message+'. Pastikan kode benar dan host masih online.');resetNetwork()}}
 function startBattle(){if(!isHost||players.length<1)return;const roster=players.map((p,i)=>({...p,hp:pets[p.pet].hp,maxHp:pets[p.pet].hp,alive:true}));battle={roster,turn:0,round:1,finished:false};broadcast({type:'start',battle});show('battle');renderBattle();setLog('Battle dimulai! Giliran '+roster[0].name)}
-function renderBattle(){if(!battle)return;renderProgress();$('fighters').innerHTML=battle.roster.map(p=>'<div class="fighter" data-fighter-id="'+esc(p.id)+'"><div class="creature">'+(pets[p.pet]?.emoji||'🐾')+'</div><strong>'+esc(p.name)+'</strong><div class="muted">'+esc(p.pet)+'</div><div class="hp"><i style="width:'+Math.max(0,p.hp/p.maxHp*100)+'%"></i></div><small>'+Math.max(0,p.hp)+' / '+p.maxHp+' HP</small></div>').join('');$('turnInfo').textContent=battle.finished?'Battle selesai':(battle.roster[battle.turn]?.name||'Pemain')+' mendapat giliran.'}
+function renderBattle(){if(!battle)return;renderProgress();if(window.VNXY3D)window.VNXY3D.syncBattle(battle.roster);$('fighters').innerHTML=battle.roster.map(p=>'<div class="fighter" data-fighter-id="'+esc(p.id)+'"><div class="creature">'+(pets[p.pet]?.emoji||'🐾')+'</div><strong>'+esc(p.name)+'</strong><div class="muted">'+esc(p.pet)+'</div><div class="hp"><i style="width:'+Math.max(0,p.hp/p.maxHp*100)+'%"></i></div><small>'+Math.max(0,p.hp)+' / '+p.maxHp+' HP</small></div>').join('');$('turnInfo').textContent=battle.finished?'Battle selesai':(battle.roster[battle.turn]?.name||'Pemain')+' mendapat giliran.'}
 function action(move){if(!battle||battle.finished||turnBusy)return;if(mode==='multi'&&!isHost){send({type:'move',move,playerId:myId});$('turnInfo').textContent='Aksi dikirim ke host...';return}performMove(mode==='solo'?'local':myId,move)}
 
 function showMoveFx(move,petName,attackerId,targetId){
@@ -98,7 +169,7 @@ if(!active||active.id!==playerId)return;
 const target=battle.roster.find(p=>p.id!==active.id&&p.alive&&p.hp>0);
 if(!target)return finishBattle(active);
 let msg='';
-showMoveFx(move,active.pet,active.id,target.id);
+showMoveFx(move,active.pet,active.id,target.id);if(window.VNXY3D)window.VNXY3D.playAction(move,active.pet,active.id,target.id);
 if(move==='guard'){
 active.hp=Math.min(active.maxHp,active.hp+8);
 msg=active.name+' menggunakan Guard (+8 HP).';
