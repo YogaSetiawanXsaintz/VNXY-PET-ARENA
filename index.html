@@ -172,10 +172,37 @@ controls=new OrbitControls(camera,renderer.domElement);controls.target.set(0,1,0
 scene.add(new THREE.HemisphereLight(0x9deaff,0x13243a,2));
 const key=new THREE.DirectionalLight(0xffffff,3.2);key.position.set(-4,8,6);key.castShadow=true;key.shadow.mapSize.set(1024,1024);scene.add(key);
 const rim=new THREE.PointLight(0x19cfff,22,15);rim.position.set(4,4,-3);scene.add(rim);
-const floor=addMesh(scene,new THREE.CylinderGeometry(5.8,5.8,.28,64),mat('#12344a',.7,.25),[0,-.16,0],[1,1,1]);floor.receiveShadow=true;
-const ring=new THREE.Mesh(new THREE.TorusGeometry(4.7,.035,10,100),mat('#24cfff',.25,.7));ring.rotation.x=Math.PI/2;ring.position.y=.02;scene.add(ring);
-const grid=new THREE.GridHelper(9,18,0x1b91b9,0x17405a);grid.position.y=.01;scene.add(grid);
-for(let i=0;i<12;i++){const a=i/12*Math.PI*2;const p=sphere(scene,mat(i%2?'#2bd8ff':'#85ffbd',.3,.4),[Math.cos(a)*4.35,.14,Math.sin(a)*4.35],[.07,.07,.07]);}
+const floor=addMesh(scene,new THREE.CylinderGeometry(5.8,5.8,.34,80),mat('#102d43',.62,.32),[0,-.18,0],[1,1,1]);floor.receiveShadow=true;
+// Layered arena dais, concentric energy tracks and inlaid floor rings
+for(const [radius,tube,color,y] of [[5.35,.055,'#1689ae',-.005],[4.65,.045,'#36dfff',.025],[3.25,.025,'#236b91',.012],[1.35,.018,'#2b829e',.012]]){
+ const track=new THREE.Mesh(new THREE.TorusGeometry(radius,tube,10,120),mat(color,.28,.72));track.rotation.x=Math.PI/2;track.position.y=y;scene.add(track);
+}
+const grid=new THREE.GridHelper(10,24,0x1b91b9,0x12364e);grid.position.y=.012;scene.add(grid);
+// Raised outer rim and radial floor markings
+const rimWall=addMesh(scene,new THREE.CylinderGeometry(5.82,5.82,.18,80,1,true),mat('#14516b',.38,.5),[0,-.05,0],[1,1,1]);rimWall.material.side=THREE.DoubleSide;
+for(let i=0;i<24;i++){
+ const a=i/24*Math.PI*2;
+ const mark=addMesh(scene,new THREE.BoxGeometry(.42,.018,.035),mat(i%2?'#1a7898':'#38cfff',.3,.65),[Math.cos(a)*3.95,.025,Math.sin(a)*3.95],[1,1,1],[0,-a,0]);
+}
+// Four sculpted energy pylons around the fighting platform
+const decor=[];
+for(let i=0;i<4;i++){
+ const a=Math.PI*.25+i*Math.PI*.5,x=Math.cos(a)*5.05,z=Math.sin(a)*5.05;
+ const base=addMesh(scene,new THREE.CylinderGeometry(.3,.42,.48,8),mat('#173d58',.4,.55),[x,.2,z],[1,1,1]);
+ const pillar=addMesh(scene,new THREE.CylinderGeometry(.13,.22,1.55,8),mat('#24617a',.32,.55),[x,1.15,z],[1,1,1]);
+ const cap=addMesh(scene,new THREE.OctahedronGeometry(.34,1),mat('#3bdcff',.22,.45),[x,2.12,z],[.8,1.35,.8]);
+ const halo=new THREE.PointLight(i%2?0x80ffbd:0x28d7ff,5,5);halo.position.set(x,2.2,z);scene.add(halo);
+ decor.push({cap,phase:i*1.7,halo});
+}
+// Floating crystal shards and distant vertical light columns
+for(let i=0;i<8;i++){
+ const a=i/8*Math.PI*2,x=Math.cos(a)*6.4,z=Math.sin(a)*6.4;
+ const crystal=addMesh(scene,new THREE.OctahedronGeometry(.38,0),mat(i%2?'#38cfff':'#80ffb0',.2,.55),[x,1.3+(i%3)*.45,z],[.55,1.7,.55],[0,0,a]);
+ decor.push({crystal,phase:i*.8});
+}
+const backArch=new THREE.Mesh(new THREE.TorusGeometry(6.7,.075,10,100,Math.PI),mat('#167da0',.28,.65));backArch.position.set(0,2.5,-2.4);backArch.rotation.z=Math.PI;scene.add(backArch);
+for(let i=0;i<12;i++){const a=i/12*Math.PI*2;sphere(scene,mat(i%2?'#2bd8ff':'#85ffbd',.3,.4),[Math.cos(a)*4.35,.14,Math.sin(a)*4.35],[.07,.07,.07]);}
+window.VNXYArenaDecor=decor;
 resize();window.addEventListener('resize',resize);animate();
 }catch(e){host.innerHTML='<div style="padding:24px;color:#ffd68a">3D belum dapat dimuat. Periksa koneksi internet atau dukungan WebGL browser.</div>';console.error(e)}
 }
@@ -196,7 +223,7 @@ const fx=new THREE.Mesh(geo,new THREE.MeshBasicMaterial({color:move==='guard'?0x
 function fade(now){const q=Math.min(1,(now-f0)/600);fx.scale.setScalar(.5+q*3);fx.material.opacity=1-q;fx.material.transparent=true;if(q<1)requestAnimationFrame(fade);else{scene.remove(fx);fx.geometry.dispose();fx.material.dispose()}}
 requestAnimationFrame(fade);
 }
-function animate(){animId=requestAnimationFrame(animate);const t=clock.getElapsedTime();petMeshes.forEach((p,i)=>{p.position.y=Math.sin(t*2.2+p.userData.phase)*.055;p.rotation.y=(p.userData.facing??(i===0?Math.PI/2:-Math.PI/2))+Math.sin(t*.8+p.userData.phase)*.035});controls?.update();renderer.render(scene,camera)}
+function animate(){animId=requestAnimationFrame(animate);const t=clock.getElapsedTime();petMeshes.forEach((p,i)=>{p.position.y=Math.sin(t*2.2+p.userData.phase)*.055;p.rotation.y=(p.userData.facing??(i===0?Math.PI/2:-Math.PI/2))+Math.sin(t*.8+p.userData.phase)*.035});(window.VNXYArenaDecor||[]).forEach((d,i)=>{if(d.cap){d.cap.rotation.y=t*.65+d.phase;d.cap.position.y=2.12+Math.sin(t*1.4+d.phase)*.09;d.halo.intensity=4.5+Math.sin(t*2+d.phase)*1.2}if(d.crystal){d.crystal.rotation.y=t*.45+d.phase;d.crystal.position.y=1.3+(i%3)*.45+Math.sin(t*1.1+d.phase)*.16}});controls?.update();renderer.render(scene,camera)}
 window.VNXY3D={syncBattle,playAction};
 window.addEventListener('vnxy-battle-update',e=>syncBattle(e.detail));
 init();
