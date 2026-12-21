@@ -47,7 +47,7 @@
 <div class="panel"><h2>⚔️ Pilih Monster</h2><p class="muted">Pilih pet yang akan mewakilimu di arena.</p><div class="petgrid" id="petPicker">
 <div class="pet selected" data-pet="Flarefox"><div class="creature">🦊</div><strong>Flarefox</strong><small>Fire · Balanced</small></div>
 <div class="pet" data-pet="Aquafin"><div class="creature">🐬</div><strong>Aquafin</strong><small>Water · Agile</small></div>
-<div class="pet" data-pet="Mossling"><div class="creature">🐲</div><strong>Mossling</strong><small>Nature · Tank</small></div></div>
+<div class="pet" data-pet="Mossling"><div class="creature">🐲</div><strong>Mossling</strong><small>Nature · Tank</small></div><div class="pet" data-pet="Robot"><div class="creature">🤖</div><strong>Robot</strong><small>Tech · Prototype</small></div></div>
 <div class="divider"></div><div class="player" style="margin-bottom:12px"><strong>🏆 PROGRES TRAINER</strong><div id="homeProgress" class="muted">Level 1 · 0 XP · 0 koin</div><div id="homeRecord" class="muted">Menang 0 · Kalah 0</div></div><label>Nama pemain</label><input id="playerName" class="field" maxlength="18" placeholder="Masukkan nama..." value="Player"><div class="actions"><button class="primary" id="soloBtn">Main Solo vs AI</button></div></div>
 <div class="panel"><h2>🌐 Multiplayer Room</h2><p class="muted">Buat Room sebagai host atau bergabung memakai kode teman.</p><label>Room ID / kode teman</label><input id="roomInput" class="field" maxlength="30" placeholder="Contoh: VNXY-4821"><div class="actions"><button class="primary" id="createBtn">＋ Buat Room</button><button id="joinBtn">Gabung Room</button></div><p class="notice">Room memakai koneksi peer-to-peer WebRTC melalui layanan signaling PeerJS publik. Koneksi membutuhkan internet dan layanan signaling pihak ketiga.</p></div>
 </section>
@@ -56,7 +56,7 @@
 </section>
 <section id="battle" class="panel hidden">
 <div class="top"><div><div class="tag">BATTLE SESSION</div><h2 id="battleTitle">Arena Battle</h2></div><button id="exitBattleBtn">Kembali</button></div>
-<div class="player" style="margin-bottom:12px;text-align:left"><strong id="battleProgress">LEVEL 1</strong><div class="hp"><i id="xpBar" style="width:0%"></i></div><small id="xpText" class="muted">0 / 100 XP</small></div><div class="arena"><div class="three-hint">VNXY 3D BATTLE ARENA · DRAG TO ROTATE</div><div id="threeArena" aria-label="3D battle arena"></div><div class="fighters" id="fighters"></div><div class="log" id="battleLog">Pertandingan dimulai!</div></div><div class="actions" style="justify-content:center;margin-top:14px"><button class="primary move" data-move="strike">⚡ Strike</button><button class="move" data-move="skill">✨ Special Skill</button><button class="move" data-move="guard">🛡️ Guard</button></div><p class="muted" id="turnInfo">Pilih aksi untuk giliranmu.</p>
+<div class="player" style="margin-bottom:12px;text-align:left"><strong id="battleProgress">LEVEL 1</strong><div class="hp"><i id="xpBar" style="width:0%"></i></div><small id="xpText" class="muted">0 / 100 XP</small></div><div class="arena"><div class="three-hint">VNXY 3D BATTLE ARENA · DRAG TO ROTATE</div><div id="threeArena" aria-label="3D battle arena"></div><div class="fighters" id="fighters"></div><div class="log" id="battleLog">Pertandingan dimulai!</div></div><div class="actions" style="justify-content:center;margin-top:14px"><button class="primary move" data-move="strike" id="strikeBtn">⚡ Laser Strike</button><button class="move" data-move="skill" id="skillBtn">✨ Overdrive</button><button class="move" data-move="guard">🛡️ Energy Shield</button></div><p class="muted" id="turnInfo">Pilih aksi untuk giliranmu.</p>
 </section>
 <div class="footer">VNXY PET ARENA · PVE UPDATE 0.2.0 · Made for creature trainers</div>
 </main>
@@ -64,9 +64,13 @@
 <script type="module">
 import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js';
 import { OrbitControls } from 'https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/controls/OrbitControls.js';
+import { GLTFLoader } from 'https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/loaders/GLTFLoader.js';
 (()=>{
 const host=document.getElementById('threeArena');if(!host)return;
 let renderer,scene,camera,controls,petMeshes=[],animId=0,clock=new THREE.Clock();
+const gltfLoader=new GLTFLoader();let robotTemplate=null,robotLoading=false;
+function loadRobot(){if(robotTemplate||robotLoading)return;robotLoading=true;gltfLoader.load('./assets/robot.glb',g=>{robotTemplate=g.scene;robotTemplate.traverse(o=>{if(o.isMesh){o.castShadow=true;o.receiveShadow=true;if(o.material){o.material=o.material.clone();o.material.needsUpdate=true;}}});petMeshes.forEach(p=>{if(p.userData.petType==='Robot'&&!p.userData.hasRobot){const replacement=makeRobotModel();replacement.position.copy(p.position);replacement.rotation.copy(p.rotation);replacement.userData={...p.userData,hasRobot:true};scene.remove(p);scene.add(replacement);petMeshes[petMeshes.indexOf(p)]=replacement;}});robotLoading=false;},undefined,e=>{robotLoading=false;console.error('Robot GLB gagal dimuat:',e);});}
+function makeRobotModel(){const root=new THREE.Group();const model=robotTemplate.clone(true);const box=new THREE.Box3().setFromObject(model);const size=box.getSize(new THREE.Vector3());const center=box.getCenter(new THREE.Vector3());model.position.sub(center);const h=Math.max(size.y,.001);model.scale.setScalar(2.25/h);root.add(model);root.userData.hasRobot=true;return root;}
 const mats={};
 function mat(color,roughness=.55,metalness=.08){return new THREE.MeshStandardMaterial({color,roughness,metalness})}
 function addMesh(parent,geo,material,pos,scale,rot){const m=new THREE.Mesh(geo,material);m.position.set(...pos);m.scale.set(...scale);if(rot)m.rotation.set(...rot);m.castShadow=true;m.receiveShadow=true;parent.add(m);return m}
@@ -253,7 +257,7 @@ function syncBattle(roster){
  if(same)return;
  clearBattleEffects();
  petMeshes.forEach(p=>{scene.remove(p);p.traverse(o=>{if(o.geometry)o.geometry.dispose();if(o.material){if(Array.isArray(o.material))o.material.forEach(m=>m.dispose());else o.material.dispose()}})});petMeshes=[];
- list.forEach((p,i)=>{const model=buildPet(p.pet);model.position.set(i===0?-2.05:2.05,0,.2);model.rotation.y=i===0?Math.PI/2:-Math.PI/2;model.userData.facing=i===0?Math.PI/2:-Math.PI/2;model.userData.battleId=p.id;model.userData.petType=p.pet;model.userData.action=null;scene.add(model);petMeshes.push(model)});
+ list.forEach((p,i)=>{const model=p.pet==='Robot'&&robotTemplate?makeRobotModel():buildPet(p.pet);model.position.set(i===0?-2.05:2.05,0,.2);model.rotation.y=i===0?Math.PI/2:-Math.PI/2;model.userData.facing=i===0?Math.PI/2:-Math.PI/2;model.userData.battleId=p.id;model.userData.petType=p.pet;model.userData.action=null;scene.add(model);petMeshes.push(model);if(p.pet==='Robot'&&!robotTemplate)loadRobot()});
 }
 function burstAt(position,color,count=18,power=1){
  const group=new THREE.Group();group.position.copy(position);scene.add(group);
@@ -283,7 +287,7 @@ function playAction(move,petName,attackerId,targetId){
  const model=petMeshes.find(p=>p.userData.battleId===attackerId);
  const target=petMeshes.find(p=>p.userData.battleId===targetId);
  if(!model)return;
- const color=petName==='Flarefox'?0xff7a26:petName==='Aquafin'?0x35dfff:0x91ff70;
+ const color=petName==='Robot'?0x36dfff:petName==='Flarefox'?0xff7a26:petName==='Aquafin'?0x35dfff:0x91ff70;
  const origin=model.position.clone();origin.y=.05;
  const impact=target?target.position.clone():new THREE.Vector3(attackerId==='ai'?-2.05:2.05,0,.2);
  impact.y=1.15;impact.z+=.2;
@@ -296,6 +300,7 @@ function playAction(move,petName,attackerId,targetId){
   return;
  }
  const type=move==='skill'?'skill':'strike';
+ if(petName==='Robot'&&move==='skill'){burstAt(new THREE.Vector3(model.position.x,1.3,model.position.z),0x36dfff,34,1.25);const pulse=new THREE.Mesh(new THREE.TorusGeometry(.65,.09,10,36),new THREE.MeshBasicMaterial({color:0x36dfff,emissive:0x087ca8,transparent:true,opacity:.95}));pulse.position.set(model.position.x,1.15,model.position.z);scene.add(pulse);battleEffects.push({kind:'shield',mesh:pulse,life:.8,max:.8});}
  model.userData.action={type,start:performance.now(),duration:move==='skill'?1050:680,origin:origin.clone(),direction:Math.sign(impact.x-origin.x)||1};
  const launch=new THREE.Vector3(origin.x,move==='skill'?1.55:1.05,origin.z);
  const end=new THREE.Vector3(impact.x,impact.y,impact.z);
@@ -322,8 +327,8 @@ init();
 </script>
 <script>
 (()=>{
-const $=id=>document.getElementById(id), pets={Flarefox:{emoji:'🦊',hp:100,attack:18},Aquafin:{emoji:'🐬',hp:90,attack:21},Mossling:{emoji:'🐲',hp:125,attack:14}};
-let selected='Flarefox',peer=null,conn=null,isHost=false,roomId='',players=[],battle=null,mode='solo',myId='',turnBusy=false; 
+const $=id=>document.getElementById(id), pets={Flarefox:{emoji:'🦊',hp:100,attack:18},Aquafin:{emoji:'🐬',hp:90,attack:21},Mossling:{emoji:'🐲',hp:125,attack:14},Robot:{emoji:'🤖',hp:115,attack:19}};
+let selected='Robot',peer=null,conn=null,isHost=false,roomId='',players=[],battle=null,mode='solo',myId='',turnBusy=false; 
 const SAVE_KEY='vnxy_pet_arena_pve_v1'; 
 let progress=loadProgress(); 
 function loadProgress(){try{return Object.assign({level:1,xp:0,coins:0,wins:0,losses:0},JSON.parse(localStorage.getItem(SAVE_KEY)||'{}'))}catch(e){return {level:1,xp:0,coins:0,wins:0,losses:0}}} 
@@ -350,8 +355,8 @@ function action(move){if(!battle||battle.finished||turnBusy)return;if(mode==='mu
 function showMoveFx(move,petName,attackerId,targetId){
 const layer=$('battleFx');if(!layer)return;
 const pet=pets[petName]||{};
-const colorClass=move==='guard'?'fx-guard':petName==='Flarefox'?'fx-fire':petName==='Aquafin'?'fx-water':'fx-nature';
-const title=move==='guard'?'SHIELD GUARD':move==='skill'?(petName==='Flarefox'?'FLAME BURST':petName==='Aquafin'?'AQUA JET':'NATURE CRUSH'):'QUICK STRIKE';
+const colorClass=move==='guard'?'fx-guard':petName==='Robot'?'fx-water':petName==='Flarefox'?'fx-fire':petName==='Aquafin'?'fx-water':'fx-nature';
+const title=move==='guard'?(petName==='Robot'?'ENERGY SHIELD':'SHIELD GUARD'):move==='skill'?(petName==='Robot'?'OVERDRIVE':petName==='Flarefox'?'FLAME BURST':petName==='Aquafin'?'AQUA JET':'NATURE CRUSH'):(petName==='Robot'?'LASER STRIKE':'QUICK STRIKE');
 layer.innerHTML='<div class="fx-ring '+colorClass+'"></div><div class="fx-label '+colorClass+'">'+title+'</div>';
 for(let i=0;i<12;i++){const p=document.createElement('i');p.className='fx-burst '+colorClass;p.style.setProperty('--dx',(Math.cos(i*Math.PI/6)*110)+'px');p.style.setProperty('--dy',(Math.sin(i*Math.PI/6)*75)+'px');layer.appendChild(p)}
 const attacker=document.querySelector('.fighter[data-fighter-id="'+attackerId+'"]');
@@ -413,7 +418,7 @@ if(mode==='multi'&&isHost)broadcast({type:'battle',battle,message:msg});
 }
 function applyRemoteMove(data){const active=battle.roster[battle.turn];if(active&&active.id===data.playerId)performMove(data.playerId,data.move)}
 function finishBattle(winner){if(battle.finished)return;battle.finished=true;if(window.VNXY3D)window.VNXY3D.showResult(winner?.id);if(mode==='solo')grantReward(winner?.id==='local');renderBattle();$('turnInfo').textContent='Pemenang: '+(winner?.name||'Tidak ada');if(mode!=='solo')setLog('🏆 '+(winner?.name||'Tidak ada pemenang')+' memenangkan pertandingan!');if(mode==='multi'&&isHost)broadcast({type:'battle',battle,message:'🏆 '+(winner?.name||'')+' menang!'});document.querySelectorAll('.move').forEach(b=>b.disabled=true)}
-function solo(){resetNetwork();mode='solo';const myMax=Math.round(pets[selected].hp*(1+(progress.level-1)*.08));const human={id:'local',name:name(),pet:selected,hp:myMax,maxHp:myMax,alive:true};const aiPet=Object.keys(pets).filter(x=>x!==selected)[Math.floor(Math.random()*2)];const enemyLevel=Math.max(1,progress.level+Math.floor(progress.wins/3));const enemyMax=Math.round(pets[aiPet].hp*(1+(enemyLevel-1)*.10));battle={roster:[human,{id:'ai',name:'Arena AI · Lv.'+enemyLevel,pet:aiPet,hp:enemyMax,maxHp:enemyMax,alive:true}],turn:0,round:1,finished:false,rewarded:false};document.querySelectorAll('.move').forEach(b=>b.disabled=false);show('battle');$('battleTitle').textContent='Solo vs AI';renderBattle();setLog('Lawanmu adalah '+aiPet+'. Giliranmu!');status('SOLO MODE')}
+function solo(){resetNetwork();mode='solo';const myMax=Math.round(pets[selected].hp*(1+(progress.level-1)*.08));const human={id:'local',name:name(),pet:selected,hp:myMax,maxHp:myMax,alive:true};const aiPet=Object.keys(pets).filter(x=>x!==selected)[Math.floor(Math.random()*(Object.keys(pets).length-1))];const enemyLevel=Math.max(1,progress.level+Math.floor(progress.wins/3));const enemyMax=Math.round(pets[aiPet].hp*(1+(enemyLevel-1)*.10));battle={roster:[human,{id:'ai',name:'Arena AI · Lv.'+enemyLevel,pet:aiPet,hp:enemyMax,maxHp:enemyMax,alive:true}],turn:0,round:1,finished:false,rewarded:false};document.querySelectorAll('.move').forEach(b=>b.disabled=false);show('battle');$('battleTitle').textContent='Solo vs AI';renderBattle();setLog('Lawanmu adalah '+aiPet+'. Giliranmu!');status('SOLO MODE')}
 function leave(){resetNetwork();show('home');status('OFFLINE / SOLO READY')}
 document.querySelectorAll('.pet').forEach(el=>el.onclick=()=>{document.querySelectorAll('.pet').forEach(x=>x.classList.remove('selected'));el.classList.add('selected');selected=el.dataset.pet});
 renderProgress();$('soloBtn').onclick=solo;$('createBtn').onclick=createRoom;$('joinBtn').onclick=joinRoom;$('startBtn').onclick=startBattle;$('leaveBtn').onclick=leave;$('exitBattleBtn').onclick=leave;$('copyBtn').onclick=()=>navigator.clipboard?.writeText(roomId).then(()=>alert('Kode Room disalin: '+roomId)).catch(()=>alert('Kode Room: '+roomId));document.querySelectorAll('.move').forEach(b=>b.onclick=()=>action(b.dataset.move));
