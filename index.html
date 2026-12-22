@@ -297,6 +297,98 @@ body[data-graphics="high"] #home .pet:hover{transform:translateY(-7px);box-shado
 
 /* Arena selection preview */
 .arena-preview{--arena-a:#a63b7a;--arena-b:#163f64;display:grid;grid-template-columns:145px minmax(0,1fr) auto;gap:15px;align-items:center;margin-top:12px;padding:12px;border:1px solid #286987;border-radius:15px;background:linear-gradient(110deg,#0b1e32,#0b2939);overflow:hidden}.arena-preview[data-arena="volcano"]{--arena-a:#ff663e;--arena-b:#4c1c20}.arena-preview[data-arena="ice"]{--arena-a:#72dfff;--arena-b:#1b4771}.arena-preview[data-arena="desert"]{--arena-a:#e8b75e;--arena-b:#634126}.arena-preview[data-arena="cyber"]{--arena-a:#a17bff;--arena-b:#172b68}.arena-preview-art{height:104px;border-radius:11px;display:grid;place-items:center;position:relative;overflow:hidden;background:radial-gradient(circle at 50% 48%,var(--arena-a),var(--arena-b) 68%,#071523);border:1px solid color-mix(in srgb,var(--arena-a),transparent 35%)}.arena-preview-art span{font-size:54px;filter:drop-shadow(0 5px 9px #0008);z-index:1}.arena-preview-art i{position:absolute;width:130px;height:36px;border:1px solid #ffffff33;border-radius:50%;transform:rotate(-18deg);box-shadow:0 0 22px var(--arena-a)}.arena-preview-copy{min-width:0}.arena-preview-copy strong{display:block;font-size:18px;letter-spacing:1px;margin:4px 0}.arena-preview-copy p{font-size:11px;line-height:1.5;color:#a9c3d4;margin:0 0 8px}.arena-tags{display:flex;gap:5px;flex-wrap:wrap}.arena-tags span{font-size:8px;padding:4px 7px;border-radius:99px;background:#16364b;border:1px solid #2d5d76;color:#c8e8f5}.arena-preview-status{padding-left:12px;border-left:1px solid #28506a;display:flex;flex-direction:column;gap:5px;white-space:nowrap}.arena-preview-status span{font-size:8px;letter-spacing:1px;color:#85a9bf}.arena-preview-status b{font-size:11px;color:#9cffbd}.map-option.active{border-color:#6dffbe;box-shadow:0 0 0 1px #6dffbe55,0 0 18px #28e9a522}@media(max-width:600px){.arena-preview{grid-template-columns:82px minmax(0,1fr);gap:10px;padding:9px}.arena-preview-art{height:86px}.arena-preview-art span{font-size:42px}.arena-preview-copy strong{font-size:14px}.arena-preview-copy p{font-size:10px}.arena-preview-status{grid-column:1/-1;flex-direction:row;justify-content:space-between;padding:8px 2px 0;border-left:0;border-top:1px solid #28506a}}
+
+/* HOME LAYOUT REPAIR — menu only; battle markup and logic remain unchanged */
+#home,#home *{box-sizing:border-box}
+#home{width:100%;min-width:0}
+#home .petgrid{width:100%;grid-template-columns:repeat(4,minmax(0,1fr))}
+#home .pet{min-width:0;width:100%}
+#home .home-map{width:100%;min-width:0}
+#home .map-grid{width:100%;grid-template-columns:repeat(5,minmax(0,1fr))}
+#home .map-option{width:100%;min-width:0;min-height:44px}
+#home .map-option strong{white-space:normal;overflow-wrap:normal;word-break:normal}
+#home .arena-preview{
+ width:100%;min-width:0;max-width:none;
+ grid-template-columns:320px minmax(0,1fr) auto;
+ gap:16px;margin-top:12px;overflow:hidden;
+}
+#home .arena-preview>*{min-width:0}
+#home .arena-preview-art{width:100%;height:auto;aspect-ratio:16/9}
+#home .arena-preview-copy{min-width:300px}
+#home .arena-preview-copy strong{font-size:clamp(20px,2vw,27px);line-height:1.15;overflow-wrap:normal;word-break:normal}
+#home .arena-preview-copy p{
+ width:100%;min-width:0;max-width:none;
+ font-size:13px;line-height:1.55;overflow-wrap:break-word;
+ word-break:normal;white-space:normal;
+}
+#home .arena-tags{display:flex;flex-wrap:wrap;gap:7px}
+#home .arena-tags span{font-size:10px;white-space:nowrap}
+#home .arena-preview-status{align-self:stretch;justify-content:center;padding-left:16px;min-width:90px}
+#home .arena-preview-status b{font-size:14px}
+#home .home-bottom{
+ width:100%;min-width:0;
+ grid-template-columns:minmax(0,1fr) minmax(0,1.05fr) minmax(0,1.5fr);
+ gap:10px;
+}
+#home .home-player,#home .room-tools{min-width:0}
+#home .room-tools{grid-template-columns:minmax(0,1fr) minmax(0,auto) minmax(0,auto)}
+#home .room-tools>*{min-width:0}
+#home .room-btn{min-height:44px}
+#home .home-utility{width:100%}
+#home .quality-panel{margin-left:auto}
+@media(max-width:900px) and (min-width:768px){
+ #home .petgrid{grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+ #home .pet{min-height:250px;padding:8px}
+ #home .pet-art{height:125px}
+ #home .arena-preview{grid-template-columns:minmax(0,260px) minmax(0,1fr) auto;gap:12px}
+ #home .arena-preview-copy{min-width:0}
+ #home .home-bottom{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+ #home .solo-cta{grid-column:2;grid-row:1}
+ #home .room-tools{grid-column:1/-1}
+}
+@media(max-width:767px){
+ html,body{max-width:100%;overflow-x:hidden}
+ body:not(.battle-mode)>.wrap{width:100%;max-width:100%;padding-left:12px;padding-right:12px}
+ #home .petgrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+ #home .pet{min-width:0;min-height:220px;padding:8px}
+ #home .pet-art{height:clamp(100px,29vw,150px)}
+ #home .pet-art .creature{font-size:clamp(64px,17vw,100px)}
+ #home .pet-art img{max-height:100%;max-width:100%}
+ #home .map-heading{align-items:flex-start;flex-direction:column;gap:5px}
+ #home .map-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;overflow:visible}
+ #home .map-option{min-width:0;min-height:48px;justify-content:flex-start;padding:9px}
+ #home .map-option:last-child{grid-column:1/-1}
+ #home .arena-preview{
+  display:grid;width:100%;grid-template-columns:minmax(0,1fr);
+  gap:11px;padding:11px;overflow:visible;
+ }
+ #home .arena-preview-art{width:100%;height:auto;aspect-ratio:16/9}
+ #home .arena-preview-copy{width:100%;min-width:0}
+ #home .arena-preview-copy strong{font-size:20px}
+ #home .arena-preview-copy p{width:100%;min-width:0;font-size:13px;line-height:1.55;overflow-wrap:break-word;word-break:normal}
+ #home .arena-preview-status{
+  grid-column:auto;display:flex;flex-direction:row;align-items:center;
+  justify-content:flex-start;flex-wrap:wrap;gap:8px;
+  min-width:0;padding:9px 0 0;border-left:0;border-top:1px solid #28506a;
+ }
+ #home .arena-preview-status span{font-size:9px}
+ #home .arena-preview-status b{font-size:12px}
+ #home .arena-tags{gap:6px}
+ #home .arena-tags span{font-size:9px}
+ #home .home-bottom{display:flex;flex-direction:column;align-items:stretch;gap:9px;width:100%}
+ #home .solo-cta{order:1;width:100%;min-height:50px}
+ #home .home-player{order:2;width:100%}
+ #home .room-tools{
+  order:3;width:100%;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;
+ }
+ #home .room-tools #roomInput{grid-column:1/-1;width:100%;min-height:46px}
+ #home .room-tools .room-btn{width:100%;min-width:0;min-height:46px;padding:9px 6px;white-space:normal}
+ #home .field{width:100%;min-height:46px}
+ #home .home-utility{justify-content:flex-end;width:100%}
+ #home .quality-panel{margin:0 0 0 auto}
+ #home button{min-height:44px}
+}
+
 </style>
 </head>
 <body><main class="wrap">
@@ -320,6 +412,7 @@ body[data-graphics="high"] #home .pet:hover{transform:translateY(-7px);box-shado
    <button type="button" class="map-option" data-map="ice"><span class="map-icon">❄️</span><strong>Frozen Realm</strong></button>
    <button type="button" class="map-option" data-map="desert"><span class="map-icon">🏜️</span><strong>Desert Ruins</strong></button>
    <button type="button" class="map-option" data-map="cyber"><span class="map-icon">🌌</span><strong>Cyber Grid</strong></button>
+  </div>
   <div class="arena-preview" id="arenaPreview" data-arena="sakura"><div class="arena-preview-art"><span id="arenaPreviewIcon">🌸</span><i></i></div><div class="arena-preview-copy"><span class="tag">ARENA INTEL · SELECTED ENVIRONMENT</span><strong id="arenaPreviewName">SAKURA GARDEN</strong><p id="arenaPreviewDesc">Taman sakura yang tenang dengan kelopak beterbangan. Arena seimbang untuk pertarungan pertama.</p><div class="arena-tags" id="arenaPreviewTags"><span>🌿 NATURE</span><span>⚖️ BALANCED</span><span>☀️ CLEAR</span></div></div><div class="arena-preview-status"><span>ACTIVE ARENA</span><b id="arenaPreviewStatus">READY ✓</b></div></div>
   </div>
  </div>
