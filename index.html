@@ -84,10 +84,11 @@
 .battle-actions .move:disabled{opacity:.62;filter:saturate(.6)}
 .log-skill{color:#b8ff69}.log-value{color:#55e9ff;font-weight:900}
 @media(max-width:600px){
- html,body{height:100%;min-height:0}body{overflow:hidden}
- body.battle-mode .wrap{height:100dvh;min-height:0;padding:env(safe-area-inset-top) 10px env(safe-area-inset-bottom);display:flex;flex-direction:column;overflow:hidden}
+ html,body{height:auto;min-height:100%;overflow-x:hidden;overflow-y:auto}
+ body{overflow-x:hidden;overflow-y:auto;-webkit-overflow-scrolling:touch;touch-action:pan-y}
+ body.battle-mode .wrap{height:auto;min-height:100dvh;padding:env(safe-area-inset-top) 10px env(safe-area-inset-bottom);display:flex;flex-direction:column;overflow:visible}
  body.battle-mode>.wrap>header,body.battle-mode .footer{display:none}
- body.battle-mode #battle{display:flex!important;flex:1;min-height:0;overflow:hidden;flex-direction:column;padding:10px;border-radius:0;border:0;background:linear-gradient(155deg,#0a2036,#061321);gap:0}
+ body.battle-mode #battle{display:flex!important;flex:0 0 auto;min-height:100dvh;overflow:visible;flex-direction:column;padding:10px;border-radius:0;border:0;background:linear-gradient(155deg,#0a2036,#061321);gap:0}
  body.battle-mode #battle .battle-head{flex:none;flex-wrap:nowrap;gap:8px;margin-bottom:7px}
  body.battle-mode #battle .battle-head h2{font-size:19px;margin:0;white-space:nowrap}
  body.battle-mode #battle .battle-head .tag{font-size:8px;letter-spacing:1.5px}
