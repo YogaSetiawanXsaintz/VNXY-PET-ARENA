@@ -281,6 +281,26 @@ if(type==='Flarefox'){
  for(const side of [-1,1])for(let j=0;j<3;j++){
   const line=addMesh(g,new THREE.CapsuleGeometry(.018,.13,3,6),navy,[side*.39,1.38-j*.09,.25],[1,1,1],[0,0,side*.2]);
  }
+}else if(type==='Robot'){
+ // Lightweight robot placeholder: keep the selected Robot visible while its rigged GLB loads.
+ const shell=fur('#c8d9e5'),armor=fur('#637f98'),joint=fur('#26394d'),visor=glow('#26dfff'),accent=glow('#f6b84a');
+ // compact torso and head with matching tech-blue details
+ sphere(g,armor,[0,.91,0],[.48,.57,.34]);
+ sphere(g,shell,[0,1.72,.08],[.48,.43,.39]);
+ sphere(g,joint,[0,1.72,.405],[.34,.22,.055]);
+ for(const x of [-.16,.16])sphere(g,visor,[x,1.74,.46],[.065,.095,.035]);
+ sphere(g,accent,[0,2.2,.06],[.13,.055,.13]);
+ const antenna=addMesh(g,new THREE.CylinderGeometry(.025,.035,.22,8),accent,[0,2.34,.06],[1,1,1]);
+ sphere(g,visor,[0,2.47,.06],[.07,.07,.07]);
+ for(const side of [-1,1]){
+  sphere(g,accent,[side*.53,1.76,.05],[.12,.14,.12]);
+  limb(g,shell,[side*.34,1.18,0],[side*.48,.72,.02],.13);
+  sphere(g,joint,[side*.48,.72,.02],[.14,.14,.14]);
+  limb(g,armor,[side*.22,.58,0],[side*.23,.2,.03],.16);
+  sphere(g,shell,[side*.23,.16,.08],[.19,.12,.24]);
+  sphere(g,armor,[side*.23,.99,-.02],[.16,.19,.16]);
+ }
+ sphere(g,visor,[0,.91,.35],[.1,.08,.035]);
 }else{
  const green=fur('#4f9852'), leaf=fur('#9bd66a'), deep=fur('#285a42'), bark=fur('#765338'), eye=glow('#d9ff9a');
  sphere(g,green,[0,.92,0],[.68,.72,.7]);
