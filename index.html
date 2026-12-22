@@ -52,7 +52,7 @@
 .hp-float.enemy .hp-float-fill{background:linear-gradient(90deg,#d9234e,#ff7180);box-shadow:0 0 8px #ff4b7099}
 .hp-float-value{position:absolute;inset:0;display:grid;place-items:center;font-size:8px;font-weight:900;color:#fff;text-shadow:0 1px 3px #000}
 .hp-energy{height:4px;margin:4px 5px 0;border-radius:99px;overflow:hidden;background:#10243c;border:1px solid #2d8cc477}
-.hp-energy i{display:block;width:72%;height:100%;background:linear-gradient(90deg,#087dff,#5beaff);box-shadow:0 0 7px #27baff}
+.hp-energy i{display:block;width:0;height:100%;background:linear-gradient(90deg,#087dff,#5beaff);box-shadow:0 0 7px #27baff;transition:width .45s}.hp-energy-label{font-size:7px;line-height:1;color:#72dfff;letter-spacing:.5px;margin-top:2px;font-weight:800}
 .hp-float.critical .hp-float-fill{background:linear-gradient(90deg,#ff153d,#ff8b8b)!important;box-shadow:0 0 12px #ff174d!important;animation:hpCritical .65s ease-in-out infinite alternate}
 @keyframes hpCritical{from{opacity:.68}to{opacity:1;filter:brightness(1.55)}}
 #fighters{display:none!important}
@@ -291,14 +291,14 @@ function syncHpOverlay(roster,level=1){
   let node=hpNodes.get(id);
   if(!node){
    node=document.createElement('div');node.className='hp-float';
-   node.innerHTML='<div class="hp-float-name"></div><div class="hp-float-track"><div class="hp-float-fill"></div><span class="hp-float-value"></span></div><div class="hp-energy"><i></i></div>';
+   node.innerHTML='<div class="hp-float-name"></div><div class="hp-float-track"><div class="hp-float-fill"></div><span class="hp-float-value"></span></div><div class="hp-energy"><i></i></div><div class="hp-energy-label">ENERGY 0%</div>';
    hpOverlay.appendChild(node);hpNodes.set(id,node);
   }
   const pct=Math.max(0,Math.min(100,p.hp/Math.max(1,p.maxHp)*100));
   const label=p.id==='ai'?String(p.name).replace(' · ',' '):String(p.name)+' Lv.'+level;
   node.querySelector('.hp-float-name').textContent=label;
   node.querySelector('.hp-float-fill').style.width=pct+'%';
-  node.querySelector('.hp-float-value').textContent=Math.max(0,p.hp)+' / '+p.maxHp;
+  node.querySelector('.hp-float-value').textContent=Math.max(0,p.hp)+' / '+p.maxHp;const energy=Math.max(0,Math.min(100,Number(p.energy)||0));node.querySelector('.hp-energy i').style.width=energy+'%';node.querySelector('.hp-energy-label').textContent='ENERGY '+energy+'%';
   node.classList.toggle('critical',pct<30);
   node.classList.toggle('enemy',p.id==='ai'||hpRoster.indexOf(p)>0);
   node.style.display=p.alive===false&&p.hp<=0?'none':'block';
@@ -420,13 +420,16 @@ function onHostData(data,c){if(!isHost)return;if(data.type==='hello'){if(!player
 function resetNetwork(){try{if(conn)conn.close();if(peer)peer.destroy()}catch(e){}peer=null;conn=null;window.roomConnections=[];players=[];isHost=false;roomId=''}
 async function createRoom(){resetNetwork();isHost=true;mode='multi';$('createBtn').disabled=true;status('CONNECTING...');try{const id=await makePeer();roomId=id;players=[{id,name:name(),pet:selected}];$('roomCode').textContent=id;$('lobbyTitle').textContent='Room '+id;show('lobby');renderPlayers();status('ROOM HOST · ONLINE')}catch(e){status('CONNECTION ERROR');alert('Tidak bisa membuat Room: '+e.message+'. Coba lagi atau periksa koneksi internet.')}finally{$('createBtn').disabled=false}}
 async function joinRoom(){const id=$('roomInput').value.trim();if(!id)return alert('Masukkan kode Room.');resetNetwork();isHost=false;mode='multi';status('JOINING ROOM...');try{await makePeer();conn=peer.connect(id,{reliable:true});await new Promise((res,rej)=>{const timer=setTimeout(()=>rej(new Error('Room tidak merespons')),12000);conn.on('open',()=>{clearTimeout(timer);res()});conn.on('error',rej)});conn.on('data',data=>{if(data.type==='welcome'){roomId=data.roomId;players=data.players||[];if(players.length>=4){alert('Room penuh.');return}players.push({id:myId,name:name(),pet:selected});send({type:'hello',player:players[players.length-1]});$('roomCode').textContent=roomId;$('lobbyTitle').textContent='Room '+roomId;show('lobby');renderPlayers();status('CONNECTED TO ROOM')}if(data.type==='players'){players=data.players||[];if(!players.some(p=>p.id===myId))players.push({id:myId,name:name(),pet:selected});renderPlayers()}if(data.type==='start'){battle=data.battle;show('battle');renderBattle();setLog('Host memulai pertandingan!')}if(data.type==='battle'){battle=data.battle;renderBattle();setLog(data.message||'Battle diperbarui.')}if(data.type==='error')alert(data.message)});conn.on('close',()=>{status('DISCONNECTED');alert('Koneksi ke host terputus.')})}catch(e){status('JOIN FAILED');alert('Gagal bergabung: '+e.message+'. Pastikan kode benar dan host masih online.');resetNetwork()}}
-function startBattle(){if(!isHost||players.length<1)return;const roster=players.map((p,i)=>({...p,hp:pets[p.pet].hp,maxHp:pets[p.pet].hp,alive:true}));battle={roster,turn:0,round:1,finished:false};broadcast({type:'start',battle});show('battle');renderBattle();setLog('Battle dimulai! Giliran '+roster[0].name)}
+function startBattle(){if(!isHost||players.length<1)return;const roster=players.map((p,i)=>({...p,hp:pets[p.pet].hp,maxHp:pets[p.pet].hp,energy:0,skillCooldownUntil:0,alive:true}));battle={roster,turn:0,round:1,finished:false};broadcast({type:'start',battle});show('battle');renderBattle();setLog('Battle dimulai! Giliran '+roster[0].name)}
 function renderBattle(){
  if(!battle)return;
- renderProgress();
+ renderProgress();updateActionButtons();
  $('fighters').innerHTML='';
  $('turnInfo').textContent=battle.finished?'Battle selesai':(battle.roster[battle.turn]?.name||'Pemain')+' mendapat giliran.';
  try{window.dispatchEvent(new CustomEvent('vnxy-battle-update',{detail:battle.roster}));if(window.VNXY3D?.syncBattle)window.VNXY3D.syncBattle(battle.roster);if(window.VNXY3D?.syncHpOverlay)window.VNXY3D.syncHpOverlay(battle.roster,progress.level)}catch(err){console.error('3D sync failed; battle UI continues:',err)}
+}
+function updateActionButtons(){
+ if(!battle)return;const active=battle.roster[battle.turn];if(!active)return;const energy=Math.max(0,Number(active.energy)||0);const skillLeft=Math.max(0,(active.skillCooldownUntil||0)-battle.round);const skill=$('skillBtn'),ultimate=$('ultimateBtn');if(skill){skill.disabled=turnBusy||skillLeft>0;skill.textContent=skillLeft>0?'🛡️ Plasma Shield Dash · CD '+skillLeft:'🛡️ Plasma Shield Dash';}if(ultimate){ultimate.disabled=turnBusy||energy<100;ultimate.textContent=energy<100?'🌩️ Overcharge Nova · '+energy+'%':'🌩️ Overcharge Nova · READY';}const strike=$('strikeBtn'),guard=document.querySelector('[data-move="guard"]');if(strike)strike.disabled=turnBusy;if(guard)guard.disabled=turnBusy;
 }
 function action(move){
  if(!battle||battle.finished||turnBusy)return;
@@ -451,8 +454,12 @@ function performMove(playerId,move){
  if(!active||active.id!==playerId)return;
  const target=battle.roster.find(p=>p.id!==active.id&&p.alive&&p.hp>0);
  if(!target)return finishBattle(active);
+ if(move==='ultimate'&&(Number(active.energy)||0)<100){setLog('Energi belum penuh. Kumpulkan 100% energi sebelum memakai Overcharge Nova.');return}
+ if(move==='skill'&&(active.skillCooldownUntil||0)>battle.round){setLog('Plasma Shield Dash masih cooldown '+(active.skillCooldownUntil-battle.round)+' giliran.');return}
  turnBusy=true;
  let msg='';
+ if(move==='ultimate')active.energy=0;else active.energy=Math.min(100,(Number(active.energy)||0)+(move==='guard'?15:25));
+ if(move==='skill')active.skillCooldownUntil=battle.round+3;
  if(window.VNXY3D)window.VNXY3D.playAction(move,active.pet,active.id,target.id);
  if(move==='guard'){active.hp=Math.min(active.maxHp,active.hp+8);msg=active.name+' menggunakan Guard (+8 HP).'}
  else{
@@ -503,7 +510,7 @@ function performMove(playerId,move){
 function finishSoloAiTurn(msg){if(!battle||battle.finished){turnBusy=false;return}battle.round++;turnBusy=false;renderBattle();setLog(msg+' Giliranmu kembali.')}
 function applyRemoteMove(data){const active=battle.roster[battle.turn];if(active&&active.id===data.playerId)performMove(data.playerId,data.move)}
 function finishBattle(winner){if(battle.finished)return;battle.finished=true;if(window.VNXY3D)window.VNXY3D.showResult(winner?.id);if(mode==='solo')grantReward(winner?.id==='local');renderBattle();$('turnInfo').textContent='Pemenang: '+(winner?.name||'Tidak ada');if(mode!=='solo')setLog('🏆 '+(winner?.name||'Tidak ada pemenang')+' memenangkan pertandingan!');if(mode==='multi'&&isHost)broadcast({type:'battle',battle,message:'🏆 '+(winner?.name||'')+' menang!'});document.querySelectorAll('.move').forEach(b=>b.disabled=true)}
-function solo(){resetNetwork();mode='solo';const myMax=Math.round(pets[selected].hp*(1+(progress.level-1)*.08));const human={id:'local',name:name(),pet:selected,hp:myMax,maxHp:myMax,alive:true};const aiPet=Object.keys(pets).filter(x=>x!==selected)[Math.floor(Math.random()*(Object.keys(pets).length-1))];const enemyLevel=Math.max(1,progress.level+Math.floor(progress.wins/3));const enemyMax=Math.round(pets[aiPet].hp*(1+(enemyLevel-1)*.10));battle={roster:[human,{id:'ai',name:'Arena AI · Lv.'+enemyLevel,pet:aiPet,hp:enemyMax,maxHp:enemyMax,alive:true}],turn:0,round:1,finished:false,rewarded:false};document.querySelectorAll('.move').forEach(b=>b.disabled=false);show('battle');$('battleTitle').textContent='Solo vs AI';renderBattle();setLog('Lawanmu adalah '+aiPet+'. Giliranmu!');status('SOLO MODE')}
+function solo(){resetNetwork();mode='solo';const myMax=Math.round(pets[selected].hp*(1+(progress.level-1)*.08));const human={id:'local',name:name(),pet:selected,hp:myMax,maxHp:myMax,energy:0,skillCooldownUntil:0,alive:true};const aiPet=Object.keys(pets).filter(x=>x!==selected)[Math.floor(Math.random()*(Object.keys(pets).length-1))];const enemyLevel=Math.max(1,progress.level+Math.floor(progress.wins/3));const enemyMax=Math.round(pets[aiPet].hp*(1+(enemyLevel-1)*.10));battle={roster:[human,{id:'ai',name:'Arena AI · Lv.'+enemyLevel,pet:aiPet,hp:enemyMax,maxHp:enemyMax,energy:0,skillCooldownUntil:0,alive:true}],turn:0,round:1,finished:false,rewarded:false};document.querySelectorAll('.move').forEach(b=>b.disabled=false);show('battle');$('battleTitle').textContent='Solo vs AI';renderBattle();setLog('Lawanmu adalah '+aiPet+'. Giliranmu!');status('SOLO MODE')}
 function leave(){resetNetwork();show('home');status('OFFLINE / SOLO READY')}
 const picker=$('petPicker');picker.addEventListener('click',e=>{const card=e.target.closest('.pet[data-pet]');if(!card||!picker.contains(card))return;e.preventDefault();selected=card.dataset.pet;picker.querySelectorAll('.pet').forEach(x=>{const active=x===card;x.classList.toggle('selected',active);x.setAttribute('aria-pressed',String(active))});status('MONSTER DIPILIH: '+selected.toUpperCase())});picker.querySelectorAll('.pet').forEach(x=>{x.setAttribute('role','button');x.setAttribute('tabindex','0');x.setAttribute('aria-pressed',String(x.dataset.pet===selected));x.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();x.click()}})});
 renderProgress();$('soloBtn').onclick=()=>{try{solo()}catch(err){console.error('VNXY start battle failed:',err);status('GAGAL MEMULAI BATTLE');alert('Battle gagal dimulai: '+(err?.message||err))}};$('createBtn').onclick=createRoom;$('joinBtn').onclick=joinRoom;$('startBtn').onclick=startBattle;$('leaveBtn').onclick=leave;$('exitBattleBtn').onclick=leave;$('copyBtn').onclick=()=>navigator.clipboard?.writeText(roomId).then(()=>alert('Kode Room disalin: '+roomId)).catch(()=>alert('Kode Room: '+roomId));document.querySelectorAll('.move').forEach(b=>b.onclick=()=>action(b.dataset.move));
