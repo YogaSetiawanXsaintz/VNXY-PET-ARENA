@@ -167,6 +167,16 @@
  body.battle-mode .battle-actions .move{min-height:40px}
  body.battle-mode .trainer-strip{margin-bottom:4px}
 }
+
+/* Ensure the welcome headline remains readable on small mobile browsers. */
+.hero h1{color:#eafaff;background:none;-webkit-background-clip:border-box;background-clip:border-box;text-shadow:0 0 18px #28cfff55}
+@media(max-width:600px){
+ body:not(.battle-mode) .hero{display:block!important;visibility:visible!important;opacity:1!important;position:relative;padding:22px 8px 17px;margin:0 auto;max-width:100%;overflow:visible}
+ body:not(.battle-mode) .hero .tag{display:block;font-size:9px;letter-spacing:1.5px;color:#59f2d0}
+ body:not(.battle-mode) .hero h1{display:block!important;visibility:visible!important;opacity:1!important;color:#f3fbff!important;background:none!important;-webkit-background-clip:border-box!important;background-clip:border-box!important;font-size:clamp(27px,8vw,38px);line-height:1.08;letter-spacing:-.6px;margin:9px 0 8px;text-shadow:0 0 14px #20cfff66}
+ body:not(.battle-mode) .hero p{display:block!important;color:#b8d6e8;font-size:12px;line-height:1.45;margin:8px auto 0;max-width:340px}
+ body:not(.battle-mode) .wrap{padding-top:max(12px,env(safe-area-inset-top))}
+}
 </style>
 </head>
 <body><main class="wrap">
