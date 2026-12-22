@@ -59,7 +59,7 @@
 .arena .log{position:relative;z-index:8;margin:7px 0 0;min-height:54px;display:flex;align-items:center;justify-content:center;text-align:center;background:linear-gradient(135deg,#04101de8,#09223be8);border:1px solid #2d8dbb88;box-shadow:0 6px 18px #0005;line-height:1.4}
 .move{min-height:46px;border:1px solid #277da2;background:linear-gradient(145deg,#123e5b,#0b2138);box-shadow:0 5px 14px #0004, inset 0 1px #ffffff18}
 .move:hover:not(:disabled){border-color:#4ceaff;box-shadow:0 0 16px #25cfff55,0 7px 18px #0005}
-.move:disabled{filter:saturate(.45);opacity:.55}
+.move:disabled{filter:saturate(.45);opacity:.55}.move.cooldown-active{position:relative;overflow:hidden;background:linear-gradient(110deg,#071827,#10283b);border-color:#315b78;color:#9bb9cb}.move.cooldown-active:before{content:'';position:absolute;inset:0 auto 0 0;width:calc(var(--cd-progress,0)*100%);background:linear-gradient(90deg,#163e5d99,#2b719066);pointer-events:none}.move.cooldown-active{box-shadow:inset 0 0 12px #07111b,0 0 8px #1e8fbd22}
 </style>
 </head>
 <body><main class="wrap">
@@ -429,8 +429,9 @@ function renderBattle(){
  try{window.dispatchEvent(new CustomEvent('vnxy-battle-update',{detail:battle.roster}));if(window.VNXY3D?.syncBattle)window.VNXY3D.syncBattle(battle.roster);if(window.VNXY3D?.syncHpOverlay)window.VNXY3D.syncHpOverlay(battle.roster,progress.level)}catch(err){console.error('3D sync failed; battle UI continues:',err)}
 }
 function updateActionButtons(){
- if(!battle)return;const active=battle.roster[battle.turn];if(!active)return;const energy=Math.max(0,Number(active.energy)||0);const skillLeft=Math.max(0,(active.skillCooldownUntil||0)-battle.round);const skill=$('skillBtn'),ultimate=$('ultimateBtn');if(skill){skill.disabled=turnBusy||skillLeft>0;skill.textContent=skillLeft>0?'🛡️ Plasma Shield Dash · CD '+skillLeft:'🛡️ Plasma Shield Dash';}if(ultimate){ultimate.disabled=turnBusy||energy<100;ultimate.textContent=energy<100?'🌩️ Overcharge Nova · '+energy+'%':'🌩️ Overcharge Nova · READY';}const strike=$('strikeBtn'),guard=document.querySelector('[data-move="guard"]');if(strike)strike.disabled=turnBusy;if(guard)guard.disabled=turnBusy;
+ if(!battle)return;const active=battle.roster.find(p=>p.id===(mode==='solo'?'local':myId))||battle.roster[battle.turn];if(!active)return;const energy=Math.max(0,Number(active.energy)||0);const skillLeft=Math.max(0,((active.skillCooldownUntil||0)-Date.now())/1000);const skill=$('skillBtn'),ultimate=$('ultimateBtn');if(skill){const seconds=Math.ceil(skillLeft);skill.disabled=turnBusy||skillLeft>0;skill.textContent=skillLeft>0?'🛡️ Plasma Shield Dash · '+seconds+'s':'🛡️ Plasma Shield Dash';skill.style.setProperty('--cd-progress',skillLeft>0?Math.max(0,Math.min(1,skillLeft/12000)):0);skill.classList.toggle('cooldown-active',skillLeft>0);}if(ultimate){ultimate.disabled=turnBusy||energy<100;ultimate.textContent=energy<100?'🌩️ Overcharge Nova · '+energy+'%':'🌩️ Overcharge Nova · READY';}const strike=$('strikeBtn'),guard=document.querySelector('[data-move="guard"]');if(strike)strike.disabled=turnBusy;if(guard)guard.disabled=turnBusy;
 }
+setInterval(()=>{if(battle&&!battle.finished)updateActionButtons()},200);
 function action(move){
  if(!battle||battle.finished||turnBusy)return;
  if(mode==='multi'&&!isHost){const active=battle.roster[battle.turn];if(!active||active.id!==myId)return;turnBusy=true;send({type:'move',move,playerId:myId});$('turnInfo').textContent='Aksi dikirim ke host...';setTimeout(()=>{turnBusy=false},900);return}
@@ -455,11 +456,11 @@ function performMove(playerId,move){
  const target=battle.roster.find(p=>p.id!==active.id&&p.alive&&p.hp>0);
  if(!target)return finishBattle(active);
  if(move==='ultimate'&&(Number(active.energy)||0)<100){setLog('Energi belum penuh. Kumpulkan 100% energi sebelum memakai Overcharge Nova.');return}
- if(move==='skill'&&(active.skillCooldownUntil||0)>battle.round){setLog('Plasma Shield Dash masih cooldown '+(active.skillCooldownUntil-battle.round)+' giliran.');return}
+ if(move==='skill'&&(active.skillCooldownUntil||0)>Date.now()){setLog('Plasma Shield Dash masih cooldown '+Math.ceil((active.skillCooldownUntil-Date.now())/1000)+' detik.');return}
  turnBusy=true;
  let msg='';
  if(move==='ultimate')active.energy=0;else active.energy=Math.min(100,(Number(active.energy)||0)+(move==='guard'?15:25));
- if(move==='skill')active.skillCooldownUntil=battle.round+3;
+ if(move==='skill')active.skillCooldownUntil=Date.now()+12000;
  if(window.VNXY3D)window.VNXY3D.playAction(move,active.pet,active.id,target.id);
  if(move==='guard'){active.hp=Math.min(active.maxHp,active.hp+8);msg=active.name+' menggunakan Guard (+8 HP).'}
  else{
