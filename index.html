@@ -389,6 +389,28 @@ body[data-graphics="high"] #home .pet:hover{transform:translateY(-7px);box-shado
  #home button{min-height:44px}
 }
 
+/* Monster detail profile modal: information only, battle logic unchanged */
+.monster-detail-overlay{position:fixed;inset:0;z-index:1200;display:grid;place-items:center;padding:16px;background:#020914dd;backdrop-filter:blur(8px)}
+.monster-detail-overlay.hidden{display:none!important}
+.monster-detail-window{position:relative;display:grid;grid-template-columns:minmax(220px,.85fr) minmax(0,1.15fr);gap:20px;width:min(740px,100%);max-height:88vh;overflow:auto;padding:22px;border:1px solid #34718d;border-radius:20px;background:linear-gradient(145deg,#102b43,#071321);box-shadow:0 24px 80px #000b}
+.monster-detail-close{position:absolute;right:12px;top:12px;width:42px;height:42px;border:1px solid #3c6680;border-radius:12px;background:#071827;color:white;font-size:18px;cursor:pointer}
+.monster-detail-visual{display:grid;place-items:center;min-height:260px;border:1px solid #2b5973;border-radius:16px;background:radial-gradient(ellipse,#1b597055,transparent 70%),#061321;font-size:140px;overflow:hidden}
+.monster-detail-visual img{width:100%;height:100%;max-height:300px;object-fit:contain}
+.monster-detail-content{min-width:0;padding:12px 5px}
+.monster-detail-content h2{margin:8px 48px 5px 0;font-size:32px}
+.monster-detail-content>strong{font-size:10px;letter-spacing:1px;color:#65dcff}
+.monster-detail-content>p{color:#b4c9d8;font-size:13px;line-height:1.6}
+.monster-detail-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.monster-detail-stats div{padding:10px 5px;border:1px solid #2a4e67;border-radius:11px;background:#071a2a;text-align:center}
+.monster-detail-stats small{display:block;color:#8caabd;font-size:9px}
+.monster-detail-stats b{font-size:21px}
+.monster-detail-lore{margin:12px 0;padding:11px;border-left:3px solid #35d8ee;background:#0a2031}
+.monster-detail-lore b{font-size:9px;color:#66e6ff}
+.monster-detail-lore p{margin:5px 0 0;color:#a9c1d1;font-size:12px;line-height:1.5}
+.monster-detail-select{width:100%;min-height:46px;border:0;border-radius:11px;background:linear-gradient(90deg,#087cba,#13c99b);color:#031321;font-weight:1000;cursor:pointer}
+.collection-detail{width:100%;min-height:42px;margin-top:7px;border:1px solid #3c91b4;border-radius:10px;background:#0b263a;color:#bcefff;font-size:10px;font-weight:900;letter-spacing:1px;cursor:pointer}
+@media(max-width:767px){.monster-detail-overlay{padding:10px}.monster-detail-window{grid-template-columns:minmax(0,1fr);gap:10px;padding:13px;max-height:92vh}.monster-detail-visual{min-height:175px;max-height:200px;font-size:105px}.monster-detail-visual img{max-height:190px}.monster-detail-content{padding:2px}.monster-detail-content h2{font-size:26px}.monster-detail-content>p{font-size:12px;margin:8px 0}}
+
 </style>
 </head>
 <body><main class="wrap">
@@ -430,6 +452,7 @@ body[data-graphics="high"] #home .pet:hover{transform:translateY(-7px);box-shado
    <div class="collection-foot"><span>DATA TERSIMPAN OTOMATIS DI PERANGKAT INI</span><button type="button" id="collectionBackBtn">← KEMBALI KE ARENA</button></div>
   </div>
  </div>
+<div class="monster-detail-overlay hidden" id="monsterDetailModal" role="dialog" aria-modal="true" aria-labelledby="monsterDetailName"><div class="monster-detail-window"><button id="closeMonsterDetail" class="monster-detail-close" type="button" aria-label="Tutup detail">✕</button><div id="monsterDetailVisual" class="monster-detail-visual">🦊</div><div class="monster-detail-content"><span id="monsterDetailElement" class="tag"></span><h2 id="monsterDetailName"></h2><strong id="monsterDetailRarity"></strong><p id="monsterDetailDesc"></p><div id="monsterDetailStats" class="monster-detail-stats"></div><div class="monster-detail-lore"><b>IDENTITY</b><p id="monsterDetailIdentity"></p></div><button id="monsterDetailSelect" class="monster-detail-select" type="button">PILIH MONSTER</button></div></div></div>
 </section>
 <section id="lobby" class="panel hidden">
 <div class="top"><div><div class="tag">MULTIPLAYER LOBBY</div><h2 id="lobbyTitle">Room</h2></div><button id="leaveBtn">Keluar Room</button></div><div class="roomcode" id="roomCode">----</div><p class="muted">Bagikan Room ID ini kepada teman. Maksimal 4 pemain.</p><div class="players" id="playerList"></div><div class="actions"><button class="primary" id="startBtn">START BATTLE</button><button id="copyBtn">Salin kode Room</button></div><p class="notice" id="hostHint">Host mengontrol dimulainya pertandingan.</p>
@@ -961,20 +984,42 @@ const collectionData=[
  {name:'Mossling',element:'NATURE · ALAM',rarity:'RARE',type:'nature',emoji:'🐲',speed:9,role:'Guardian tank'},
  {name:'Robot',element:'TECH · TEKNOLOGI',rarity:'LEGENDARY',type:'tech',emoji:'🤖',speed:13,role:'Prototype fighter'}
 ];
+const monsterDetailModal=$('monsterDetailModal');
+const monsterProfiles={
+ Flarefox:{element:'FIRE · API',rarity:'RARE · BALANCED STRIKER',emoji:'🦊',desc:'Petarung api seimbang yang mengandalkan serangan konsisten dan kelincahan.',identity:'Rubah api pemberani dan setia, cocok untuk trainer yang ingin gaya bertarung serba bisa.'},
+ Aquafin:{element:'WATER · AIR',rarity:'EPIC · AGILE STRIKER',emoji:'🐬',desc:'Petarung air yang mengutamakan kecepatan dan gaya bermain agresif.',identity:'Penjelajah laut yang lincah, aktif, dan selalu bergerak mencari celah.'},
+ Mossling:{element:'NATURE · ALAM',rarity:'RARE · GUARDIAN TANK',emoji:'🐲',desc:'Penjaga alam dengan daya tahan tertinggi di antara roster awal.',identity:'Penjaga hutan yang tenang dan dikenal sebagai pelindung tim.'},
+ Robot:{element:'TECH · TEKNOLOGI',rarity:'LEGENDARY · PROTOTYPE FIGHTER',emoji:'🤖',desc:'Petarung teknologi dengan statistik seimbang untuk berbagai situasi arena.',identity:'Unit mekanis eksperimental VNXY dengan sistem adaptif futuristik.'}
+};
+let activeDetailPet='Flarefox';
+function openMonsterDetail(n){
+ const m=monsterProfiles[n],p=pets[n],meta=collectionData.find(x=>x.name===n);if(!m||!p||!meta)return;
+ activeDetailPet=n;$('monsterDetailElement').textContent=m.element;$('monsterDetailName').textContent=n.toUpperCase();
+ $('monsterDetailRarity').textContent=m.rarity;$('monsterDetailDesc').textContent=m.desc;$('monsterDetailIdentity').textContent=m.identity;
+ $('monsterDetailStats').innerHTML='<div><small>HEALTH</small><b>'+p.hp+'</b></div><div><small>ATTACK</small><b>'+p.attack+'</b></div><div><small>SPEED</small><b>'+meta.speed+'</b></div>';
+ const v=$('monsterDetailVisual');v.innerHTML=n==='Robot'?'<img src="./assets/robot-menu.png" alt="Robot" onerror="this.replaceWith(document.createTextNode(\'🤖\'))">':m.emoji;
+ monsterDetailModal.classList.remove('hidden');document.body.style.overflow='hidden';
+}
+function closeMonsterDetail(){monsterDetailModal.classList.add('hidden');document.body.style.overflow=collectionModal.classList.contains('hidden')?'':'hidden'}
+$('closeMonsterDetail').addEventListener('click',closeMonsterDetail);
+monsterDetailModal.addEventListener('click',e=>{if(e.target===monsterDetailModal)closeMonsterDetail()});
+$('monsterDetailSelect').addEventListener('click',()=>{const c=picker.querySelector('[data-pet="'+activeDetailPet+'"]');if(c)c.click();closeMonsterDetail();if(!collectionModal.classList.contains('hidden'))closeCollection()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!monsterDetailModal.classList.contains('hidden'))closeMonsterDetail()});
+
 function renderCollection(){
  const owned=collectionData.length;
  $('collectionCount').textContent=owned+'/'+collectionData.length;
  $('collectionOwned').textContent=owned+' / '+collectionData.length;
  $('collectionTrainerLevel').textContent='LV. '+progress.level;
  $('collectionWins').textContent=progress.wins;
- collectionGrid.innerHTML=collectionData.map(m=>{const p=pets[m.name];const art=m.name==='Robot'?'<img src="./assets/robot-menu.png" alt="Robot" onerror="this.replaceWith(document.createTextNode(\'🤖\'))">':m.emoji;return '<article class="collection-card '+m.type+'"><div class="collection-art">'+art+'</div><div class="collection-info"><span class="element-label">'+m.element+'</span><strong>'+m.name+'</strong><div class="collection-meta"><span>'+m.rarity+'</span><span>OWNED</span><span>LEVEL '+progress.level+'</span></div><div class="collection-stats"><span>HP <b>'+p.hp+'</b></span><span>ATK <b>'+p.attack+'</b></span><span>SPD <b>'+m.speed+'</b></span></div><div class="muted" style="font-size:9px;margin-top:4px">'+m.role+'</div><button type="button" class="collection-select" data-collection-pet="'+m.name+'">PILIH MONSTER</button></div></article>'}).join('');
+ collectionGrid.innerHTML=collectionData.map(m=>{const p=pets[m.name];const art=m.name==='Robot'?'<img src="./assets/robot-menu.png" alt="Robot" onerror="this.replaceWith(document.createTextNode(\'🤖\'))">':m.emoji;return '<article class="collection-card '+m.type+'"><div class="collection-art">'+art+'</div><div class="collection-info"><span class="element-label">'+m.element+'</span><strong>'+m.name+'</strong><div class="collection-meta"><span>'+m.rarity+'</span><span>OWNED</span><span>LEVEL '+progress.level+'</span></div><div class="collection-stats"><span>HP <b>'+p.hp+'</b></span><span>ATK <b>'+p.attack+'</b></span><span>SPD <b>'+m.speed+'</b></span></div><div class="muted" style="font-size:9px;margin-top:4px">'+m.role+'</div><button type="button" class="collection-detail" data-detail-pet="'+m.name+'">LIHAT DETAIL</button><button type="button" class="collection-select" data-collection-pet="'+m.name+'">PILIH MONSTER</button></div></article>'}).join('');
 }
 function openCollection(){renderCollection();collectionModal.classList.remove('hidden');document.body.style.overflow='hidden'}
 function closeCollection(){collectionModal.classList.add('hidden');document.body.style.overflow=''}
 $('openCollectionBtn').addEventListener('click',openCollection);
 $('closeCollectionBtn').addEventListener('click',closeCollection);
 $('collectionBackBtn').addEventListener('click',closeCollection);
-collectionModal.addEventListener('click',e=>{if(e.target===collectionModal)closeCollection();const b=e.target.closest('[data-collection-pet]');if(!b)return;const petName=b.dataset.collectionPet;const card=picker.querySelector('[data-pet="'+petName+'"]');if(card)card.click();closeCollection()});
+collectionModal.addEventListener('click',e=>{if(e.target===collectionModal)closeCollection();const d=e.target.closest('[data-detail-pet]');if(d){openMonsterDetail(d.dataset.detailPet);return}const b=e.target.closest('[data-collection-pet]');if(!b)return;const petName=b.dataset.collectionPet;const card=picker.querySelector('[data-pet="'+petName+'"]');if(card)card.click();closeCollection()});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!collectionModal.classList.contains('hidden'))closeCollection()});
 const mapPicker=$('mapPicker'),MAP_KEY='vnxy_selected_map',mapNames={sakura:'Sakura Garden',volcano:'Volcano Core',ice:'Frozen Realm',desert:'Desert Ruins',cyber:'Cyber Grid'},arenaInfo={sakura:{icon:'🌸',desc:'Taman sakura yang tenang dengan kelopak beterbangan. Arena seimbang untuk pertarungan pertama.',tags:['🌿 NATURE','⚖️ BALANCED','☀️ CLEAR']},volcano:{icon:'🌋',desc:'Kawah vulkanik dengan aliran lava dan bebatuan panas. Atmosfer agresif dan penuh energi.',tags:['🔥 FIRE','🌡️ HOT ZONE','🌋 VOLCANIC']},ice:{icon:'❄️',desc:'Benteng es dengan kristal beku dan kabut dingin. Lanskap biru yang tajam dan misterius.',tags:['❄️ ICE','💨 FROST','🌌 MYSTIC']},desert:{icon:'🏜️',desc:'Reruntuhan kuno di tengah gurun pasir. Pilar batu dan pasir keemasan membentuk arena klasik.',tags:['🏜️ DESERT','🪨 ANCIENT','☀️ DRY']},cyber:{icon:'🌌',desc:'Grid digital futuristik dengan cahaya neon dan energi teknologi. Markas pertarungan cyber.',tags:['⚡ TECH','💠 DIGITAL','🌃 NEON']}};function renderMapPicker(){const active=(()=>{try{return localStorage.getItem(MAP_KEY)||'sakura'}catch(e){return'sakura'}})(),info=arenaInfo[active]||arenaInfo.sakura;mapPicker?.querySelectorAll('[data-map]').forEach(b=>{const on=b.dataset.map===active;b.classList.toggle('active',on);b.setAttribute('aria-pressed',String(on))});$('mapSelected').textContent='Arena aktif: '+(mapNames[active]||mapNames.sakura);$('arenaPreview').dataset.arena=active;$('arenaPreviewIcon').textContent=info.icon;$('arenaPreviewName').textContent=(mapNames[active]||mapNames.sakura).toUpperCase();$('arenaPreviewDesc').textContent=info.desc;$('arenaPreviewTags').innerHTML=info.tags.map(t=>'<span>'+t+'</span>').join('');$('arenaPreviewStatus').textContent='READY ✓'}renderMapPicker();mapPicker?.addEventListener('click',e=>{const b=e.target.closest('[data-map]');if(!b)return;try{localStorage.setItem(MAP_KEY,b.dataset.map)}catch(err){}renderMapPicker();$('mapSelected').textContent='Arena dipilih: '+mapNames[b.dataset.map]+' · menerapkan map...';try{if(window.VNXYSetMap(b.dataset.map)){$('mapSelected').textContent='Arena aktif: '+mapNames[b.dataset.map]+' ✓'}}catch(err){console.error('Arena switch failed:',err);$('mapSelected').textContent='Gagal mengganti arena. Coba lagi.'}});renderProgress();$('soloBtn').onclick=()=>{try{solo()}catch(err){console.error('VNXY start battle failed:',err);status('GAGAL MEMULAI BATTLE');alert('Battle gagal dimulai: '+(err?.message||err))}};$('createBtn').onclick=createRoom;$('joinBtn').onclick=joinRoom;$('startBtn').onclick=startBattle;$('leaveBtn').onclick=leave;$('exitBattleBtn').onclick=leave;$('copyBtn').onclick=()=>navigator.clipboard?.writeText(roomId).then(()=>alert('Kode Room disalin: '+roomId)).catch(()=>alert('Kode Room: '+roomId));document.querySelectorAll('.move').forEach(b=>b.onclick=()=>action(b.dataset.move));
 })();
