@@ -507,7 +507,7 @@ function buildFrostRuntimeRig(model){
  const addLeg=(side,front)=>{const x=side*.29,z=front?.34:-.32,prefix=(front?'FrostFront':'FrostRear')+(side<0?'L':'R');const upper=addBone(prefix+'Upper',spine,[x,-.04,z]);const lower=addBone(prefix+'Lower',upper,[0,-.37,front?.015:-.025]);const paw=addBone(prefix+'Paw',lower,[0,-.32,front?.015:-.02]);return {upper,lower,paw}};
  const fl=addLeg(-1,true),fr=addLeg(1,true),rl=addLeg(-1,false),rr=addLeg(1,false);
  model.updateMatrixWorld(true);
- const seg=(a,b)=>{const A=new THREE.Vector3(),B=new THREE.Vector3();a.getWorldPosition(A);b.getWorldPosition(B);segments.push({bone:a,A,B,ab:B.clone().sub(A)})};
+ const seg=(a,b)=>{const A=new THREE.Vector3(),B=new THREE.Vector3();a.getWorldPosition(A);b.getWorldPosition(B);model.worldToLocal(A);model.worldToLocal(B);segments.push({bone:a,A,B,ab:B.clone().sub(A)})};
  seg(root,spine);seg(spine,neck);seg(neck,head);seg(spine,tail);seg(tail,tailMid);seg(tailMid,tailTip);
  [fl,fr,rl,rr].forEach(l=>{seg(l.upper,l.lower);seg(l.lower,l.paw)});
  const boneList=Object.values(bones),boneIndex=new Map(boneList.map((b,i)=>[b,i]));
@@ -516,7 +516,7 @@ function buildFrostRuntimeRig(model){
   const skinIndex=new Uint16Array(pos.count*4),skinWeight=new Float32Array(pos.count*4);
   const v=new THREE.Vector3();
   for(let i=0;i<pos.count;i++){
-   v.fromBufferAttribute(pos,i);const nearest=[];
+   v.fromBufferAttribute(pos,i);mesh.localToWorld(v);model.worldToLocal(v);const nearest=[];
    for(const sg of segments){const ab=sg.ab,den=ab.lengthSq();const t=den?THREE.MathUtils.clamp(v.clone().sub(sg.A).dot(ab)/den,0,1):0;const d2=v.distanceToSquared(sg.A.clone().addScaledVector(ab,t));nearest.push({idx:boneIndex.get(sg.bone),d2})}
    nearest.sort((a,b)=>a.d2-b.d2);let total=0;
    for(let k=0;k<4;k++){const item=nearest[k],w=1/Math.max(item.d2,.0004);skinIndex[i*4+k]=item.idx;skinWeight[i*4+k]=w;total+=w}
