@@ -451,62 +451,54 @@ function showMoveFx(move,petName,attackerId,targetId){
 }
 function performMove(playerId,move){
  if(!battle||battle.finished||turnBusy)return;
- const active=battle.roster[battle.turn];
+ const active=battle.roster[battle.turn],target=battle.roster.find(p=>p.id!==active?.id&&p.alive&&p.hp>0);
  if(!active||active.id!==playerId)return;
- const target=battle.roster.find(p=>p.id!==active.id&&p.alive&&p.hp>0);
  if(!target)return finishBattle(active);
  if(move==='ultimate'&&(Number(active.energy)||0)<100){setLog('Energi belum penuh. Kumpulkan 100% energi sebelum memakai Overcharge Nova.');return}
  if(move==='skill'&&(active.skillCooldownUntil||0)>Date.now()){setLog('Plasma Shield Dash masih cooldown '+Math.ceil((active.skillCooldownUntil-Date.now())/1000)+' detik.');return}
  turnBusy=true;
- let msg='';
  if(move==='ultimate')active.energy=0;else active.energy=Math.min(100,(Number(active.energy)||0)+(move==='guard'?15:25));
  if(move==='skill')active.skillCooldownUntil=Date.now()+12000;
+ const victims=move==='ultimate'?battle.roster.filter(p=>p.id!==active.id&&p.alive&&p.hp>0):[target];
+ const scale=mode==='solo'&&active.id==='local'?1+(progress.level-1)*.07:1;
+ const dmg=move==='guard'?0:Math.round(pets[active.pet].attack*scale*(move==='ultimate'?3.25:move==='skill'?1.8:1)*(0.85+Math.random()*.3));
  if(window.VNXY3D)window.VNXY3D.playAction(move,active.pet,active.id,target.id);
- if(move==='guard'){active.hp=Math.min(active.maxHp,active.hp+8);msg=active.name+' menggunakan Guard (+8 HP).'}
- else{
-  const playerScale=mode==='solo'&&active.id==='local'?1+(progress.level-1)*.07:1;
-  const multiplier=move==='ultimate'?3.25:move==='skill'?1.8:1;
-  const dmg=Math.round(pets[active.pet].attack*playerScale*multiplier*(0.85+Math.random()*.3));
-  const victims=move==='ultimate'?battle.roster.filter(p=>p.id!==active.id&&p.alive&&p.hp>0):[target];
-  for(const victim of victims){victim.hp=Math.max(0,victim.hp-dmg);if(victim.hp===0)victim.alive=false;if(move==='skill')victim.stunnedUntil=(battle.round||1)+2}
-  msg=active.name+(move==='ultimate'?' melancarkan Overcharge Nova':move==='skill'?' memakai Plasma Shield Dash':' menembakkan Thunder Laser')+' dan memberi '+dmg+' damage'+(victims.length>1?' ke semua musuh':' ke '+target.name)+'.'+(move==='skill'?' Musuh terkena stun.':'');
- }
- if(mode==='solo'){
-  if(!battle.roster.some(p=>p.id!==active.id&&p.alive&&p.hp>0)){turnBusy=false;finishBattle(active);renderBattle();setLog(msg+' '+active.name+' menang!');return}
-  renderBattle();setLog(msg+' Seranganmu selesai. AI bersiap membalas...');
-  const ai=battle.roster.find(p=>p.id==='ai');
-  const playerActionMs=active.pet==='Robot'?(move==='ultimate'?3250:move==='skill'?1850:2300):(move==='skill'?1450:950);
-  setTimeout(()=>{
-   if(!battle||battle.finished){turnBusy=false;return}
-   if(ai&&ai.alive&&ai.hp>0){
-    if((ai.stunnedUntil||0)>=battle.round){ai.stunnedUntil=0;msg+=' '+ai.name+' terkena stun dan kehilangan giliran.'}
-    else{
-     const aiChoice=Math.random();
-     if(aiChoice<.18&&ai.hp<ai.maxHp*.65){
-      const heal=Math.min(12,ai.maxHp-ai.hp);
-      if(window.VNXY3D)window.VNXY3D.playAction('guard',ai.pet,ai.id,active.id);
-      setTimeout(()=>{if(!battle||battle.finished){turnBusy=false;return}ai.hp=Math.min(ai.maxHp,ai.hp+heal);msg+=' '+ai.name+' memakai Guard dan pulih '+heal+' HP.';finishSoloAiTurn(msg)},850);
-      return;
-     }else{
-      const aiPower=pets[ai.pet].attack*(1+(Math.max(1,progress.level+Math.floor(progress.wins/3))-1)*.08);
-      const dmg=Math.round(aiPower*(aiChoice>.72?1.55:1)*(0.9+Math.random()*.2));
-      if(window.VNXY3D)window.VNXY3D.playAction(aiChoice>.72?'skill':'strike',ai.pet,ai.id,active.id);
-      setLog(msg+' '+ai.name+' sedang menyerang...');
-      const aiAnimMs=ai.pet==='Robot'?(aiChoice>.72?1850:2300):1050;setTimeout(()=>{if(!battle||battle.finished){turnBusy=false;return}active.hp=Math.max(0,active.hp-dmg);msg+=' '+ai.name+(aiChoice>.72?' memakai Skill':' menyerang')+' dan memberi '+dmg+' damage.';if(active.hp<=0){active.alive=false;turnBusy=false;finishBattle(ai);renderBattle();setLog(msg+' Kamu kalah.');return}finishSoloAiTurn(msg)},aiAnimMs);
-      return;
-     }
+ const animMs=active.pet==='Robot'?(move==='strike'?2050:move==='skill'?1600:move==='ultimate'?3100:760):(move==='skill'?1150:move==='ultimate'?1050:760);
+ renderBattle();
+ setLog(move==='guard'?active.name+' mengaktifkan pertahanan...':active.name+' melancarkan serangan... tunggu hingga mengenai target!');
+ setTimeout(()=>{
+  if(!battle||battle.finished)return;
+  if(move==='guard'){active.hp=Math.min(active.maxHp,active.hp+8)}else{
+   for(const victim of victims){victim.hp=Math.max(0,victim.hp-dmg);if(victim.hp===0)victim.alive=false;if(move==='skill')victim.stunnedUntil=(battle.round||1)+2}
+  }
+  const msg=move==='guard'?active.name+' menggunakan Guard (+8 HP).':active.name+(move==='ultimate'?' melancarkan Overcharge Nova':move==='skill'?' memakai Plasma Shield Dash':' menembakkan Thunder Laser')+' dan memberi '+dmg+' damage'+(victims.length>1?' ke semua musuh':' ke '+target.name)+'.'+(move==='skill'?' Musuh terkena stun.':'');
+  renderBattle();setLog(move==='guard'?msg:'💥 Serangan mengenai target! '+msg);
+  if(mode==='solo'){
+   if(!battle.roster.some(p=>p.id!==active.id&&p.alive&&p.hp>0)){turnBusy=false;finishBattle(active);renderBattle();setLog(msg+' '+active.name+' menang!');return}
+   const ai=battle.roster.find(p=>p.id==='ai');
+   setTimeout(()=>{
+    if(!battle||battle.finished)return;
+    if(!ai||!ai.alive||ai.hp<=0){finishSoloAiTurn(msg);return}
+    if((ai.stunnedUntil||0)>=battle.round){ai.stunnedUntil=0;finishSoloAiTurn(msg+' '+ai.name+' terkena stun dan kehilangan giliran.');return}
+    const choice=Math.random();
+    if(choice<.18&&ai.hp<ai.maxHp*.65){
+     const heal=Math.min(12,ai.maxHp-ai.hp);if(window.VNXY3D)window.VNXY3D.playAction('guard',ai.pet,ai.id,active.id);
+     setTimeout(()=>{if(!battle||battle.finished)return;ai.hp=Math.min(ai.maxHp,ai.hp+heal);finishSoloAiTurn(msg+' '+ai.name+' memakai Guard dan pulih '+heal+' HP.')},850);return;
     }
-   }
-   finishSoloAiTurn(msg);
-  },playerActionMs);
-  return;
- }
- battle.turn=(battle.turn+1)%battle.roster.length;
- let loops=0;
- while(loops++<battle.roster.length&&(!battle.roster[battle.turn].alive||battle.roster[battle.turn].hp<=0||((battle.roster[battle.turn].stunnedUntil||0)>battle.round))){const skipped=battle.roster[battle.turn];if(skipped.alive&&skipped.hp>0&&(skipped.stunnedUntil||0)>battle.round){msg+=' '+skipped.name+' terkena stun dan kehilangan giliran.';skipped.stunnedUntil=0}battle.turn=(battle.turn+1)%battle.roster.length}
- if(battle.roster.filter(p=>p.alive&&p.hp>0).length<=1){const winner=battle.roster.find(p=>p.alive&&p.hp>0);turnBusy=false;finishBattle(winner)}
- battle.round++;turnBusy=false;renderBattle();setLog(msg);
- if(mode==='multi'&&isHost)broadcast({type:'battle',battle,message:msg});
+    const power=pets[ai.pet].attack*(1+(Math.max(1,progress.level+Math.floor(progress.wins/3))-1)*.08);
+    const aiDmg=Math.round(power*(choice>.72?1.55:1)*(0.9+Math.random()*.2));
+    if(window.VNXY3D)window.VNXY3D.playAction(choice>.72?'skill':'strike',ai.pet,ai.id,active.id);
+    setLog(msg+' '+ai.name+' melancarkan serangan...');
+    const aiMs=ai.pet==='Robot'?(choice>.72?1600:2050):(choice>.72?1150:760);
+    setTimeout(()=>{if(!battle||battle.finished)return;active.hp=Math.max(0,active.hp-aiDmg);const result=msg+' '+ai.name+(choice>.72?' memakai Skill':' menyerang')+' dan memberi '+aiDmg+' damage.';renderBattle();if(active.hp<=0){active.alive=false;turnBusy=false;finishBattle(ai);renderBattle();setLog(result+' Kamu kalah.');return}finishSoloAiTurn(result)},aiMs);
+   },450);
+   return;
+  }
+  battle.turn=(battle.turn+1)%battle.roster.length;let loops=0;
+  while(loops++<battle.roster.length&&(!battle.roster[battle.turn].alive||battle.roster[battle.turn].hp<=0||((battle.roster[battle.turn].stunnedUntil||0)>battle.round))){const skipped=battle.roster[battle.turn];if(skipped.alive&&skipped.hp>0&&(skipped.stunnedUntil||0)>battle.round){skipped.stunnedUntil=0}battle.turn=(battle.turn+1)%battle.roster.length}
+  if(battle.roster.filter(p=>p.alive&&p.hp>0).length<=1){const winner=battle.roster.find(p=>p.alive&&p.hp>0);turnBusy=false;finishBattle(winner)}
+  battle.round++;turnBusy=false;renderBattle();setLog(msg);if(mode==='multi'&&isHost)broadcast({type:'battle',battle,message:msg});
+ },animMs);
 }
 function finishSoloAiTurn(msg){if(!battle||battle.finished){turnBusy=false;return}battle.round++;turnBusy=false;renderBattle();setLog(msg+' Giliranmu kembali.')}
 function applyRemoteMove(data){const active=battle.roster[battle.turn];if(active&&active.id===data.playerId)performMove(data.playerId,data.move)}
