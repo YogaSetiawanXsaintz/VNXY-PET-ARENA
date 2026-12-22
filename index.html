@@ -400,7 +400,7 @@ for(const victim of victims){victim.hp=Math.max(0,victim.hp-dmg);if(victim.hp===
 msg=active.name+(move==='ultimate'?' melancarkan Overcharge Nova':move==='skill'?' memakai Plasma Shield Dash':' menembakkan Thunder Laser')+' dan memberi '+dmg+' damage'+(victims.length>1?' ke semua musuh':' ke '+target.name)+'.'+(move==='skill'?' Musuh terkena stun 1 giliran.':'');
 }
 if(mode==='solo'){
-if(target.hp<=0){finishBattle(active);renderBattle();setLog(msg+' '+active.name+' menang!');return;}
+if(battle.roster.filter(p=>p.id!==active.id&&p.alive&&p.hp>0).length===0){finishBattle(active);renderBattle();setLog(msg+' '+active.name+' menang!');return;}
 const ai= battle.roster.find(p=>p.id==='ai');
 if(ai&&ai.hp>0&&(ai.stunnedUntil||0)<battle.round){
 const aiChoice=Math.random();
@@ -416,7 +416,7 @@ active.hp=Math.max(0,active.hp-dmg);
 msg+=' '+ai.name+(aiChoice>.72?' memakai Skill':' menyerang')+' dan memberi '+dmg+' damage.';
 if(active.hp<=0){active.alive=false;finishBattle(ai);renderBattle();setLog(msg+' Kamu kalah.');return;}
 }
-}else if(ai&&ai.hp>0){ai.stunnedUntil=0;msg+=' '+ai.name+' terkena stun dan não bisa membalas.';}
+}else if(ai&&ai.hp>0){ai.stunnedUntil=0;msg+=' '+ai.name+' terkena stun dan tidak bisa membalas.';}
 }
 if((active.stunnedUntil||0)>battle.round){active.stunnedUntil=0;msg+=' Kamu terkena stun dan kehilangan giliran berikutnya.';battle.turn=0;}else battle.turn=0;
 }else{
