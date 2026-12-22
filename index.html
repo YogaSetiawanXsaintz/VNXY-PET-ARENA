@@ -366,73 +366,76 @@ function resetNetwork(){try{if(conn)conn.close();if(peer)peer.destroy()}catch(e)
 async function createRoom(){resetNetwork();isHost=true;mode='multi';$('createBtn').disabled=true;status('CONNECTING...');try{const id=await makePeer();roomId=id;players=[{id,name:name(),pet:selected}];$('roomCode').textContent=id;$('lobbyTitle').textContent='Room '+id;show('lobby');renderPlayers();status('ROOM HOST · ONLINE')}catch(e){status('CONNECTION ERROR');alert('Tidak bisa membuat Room: '+e.message+'. Coba lagi atau periksa koneksi internet.')}finally{$('createBtn').disabled=false}}
 async function joinRoom(){const id=$('roomInput').value.trim();if(!id)return alert('Masukkan kode Room.');resetNetwork();isHost=false;mode='multi';status('JOINING ROOM...');try{await makePeer();conn=peer.connect(id,{reliable:true});await new Promise((res,rej)=>{const timer=setTimeout(()=>rej(new Error('Room tidak merespons')),12000);conn.on('open',()=>{clearTimeout(timer);res()});conn.on('error',rej)});conn.on('data',data=>{if(data.type==='welcome'){roomId=data.roomId;players=data.players||[];if(players.length>=4){alert('Room penuh.');return}players.push({id:myId,name:name(),pet:selected});send({type:'hello',player:players[players.length-1]});$('roomCode').textContent=roomId;$('lobbyTitle').textContent='Room '+roomId;show('lobby');renderPlayers();status('CONNECTED TO ROOM')}if(data.type==='players'){players=data.players||[];if(!players.some(p=>p.id===myId))players.push({id:myId,name:name(),pet:selected});renderPlayers()}if(data.type==='start'){battle=data.battle;show('battle');renderBattle();setLog('Host memulai pertandingan!')}if(data.type==='battle'){battle=data.battle;renderBattle();setLog(data.message||'Battle diperbarui.')}if(data.type==='error')alert(data.message)});conn.on('close',()=>{status('DISCONNECTED');alert('Koneksi ke host terputus.')})}catch(e){status('JOIN FAILED');alert('Gagal bergabung: '+e.message+'. Pastikan kode benar dan host masih online.');resetNetwork()}}
 function startBattle(){if(!isHost||players.length<1)return;const roster=players.map((p,i)=>({...p,hp:pets[p.pet].hp,maxHp:pets[p.pet].hp,alive:true}));battle={roster,turn:0,round:1,finished:false};broadcast({type:'start',battle});show('battle');renderBattle();setLog('Battle dimulai! Giliran '+roster[0].name)}
-function renderBattle(){if(!battle)return;renderProgress();$('fighters').innerHTML=battle.roster.map(p=>'<div class="fighter" data-fighter-id="'+esc(p.id)+'"><div class="creature">'+(pets[p.pet]?.emoji||'🐾')+'</div><strong>'+esc(p.name)+'</strong><div class="muted">'+esc(p.pet)+'</div><div class="hp"><i style="width:'+Math.max(0,p.hp/p.maxHp*100)+'%"></i></div><small>'+Math.max(0,p.hp)+' / '+p.maxHp+' HP</small></div>').join('');$('turnInfo').textContent=battle.finished?'Battle selesai':(battle.roster[battle.turn]?.name||'Pemain')+' mendapat giliran.';try{window.dispatchEvent(new CustomEvent('vnxy-battle-update',{detail:battle.roster}));if(window.VNXY3D?.syncBattle)window.VNXY3D.syncBattle(battle.roster)}catch(err){console.error('3D sync failed; battle UI continues:',err)}}
-function action(move){if(!battle||battle.finished||turnBusy)return;if(mode==='multi'&&!isHost){send({type:'move',move,playerId:myId});$('turnInfo').textContent='Aksi dikirim ke host...';return}performMove(mode==='solo'?'local':myId,move)}
-
+function renderBattle(){
+ if(!battle)return;
+ renderProgress();
+ $('fighters').innerHTML=battle.roster.map(p=>{
+  const pct=Math.max(0,Math.min(100,p.hp/p.maxHp*100));
+  const barColor=pct<=25?'linear-gradient(90deg,#ff3d66,#ff8a70)':pct<=50?'linear-gradient(90deg,#ff9f43,#ffd166)':'linear-gradient(90deg,#16c784,#a8ff75)';
+  return '<div class="fighter" data-fighter-id="'+esc(p.id)+'"><div class="creature">'+(pets[p.pet]?.emoji||'🐾')+'</div><strong>'+esc(p.name)+'</strong><div class="muted">'+esc(p.pet)+'</div><div class="hp" role="progressbar" aria-valuemin="0" aria-valuemax="'+p.maxHp+'" aria-valuenow="'+Math.max(0,p.hp)+'"><i style="width:'+pct+'%;background:'+barColor+'"></i></div><small class="hp-label">'+Math.max(0,p.hp)+' / '+p.maxHp+' HP · '+Math.round(pct)+'%</small></div>';
+ }).join('');
+ $('turnInfo').textContent=battle.finished?'Battle selesai':(battle.roster[battle.turn]?.name||'Pemain')+' mendapat giliran.';
+ try{window.dispatchEvent(new CustomEvent('vnxy-battle-update',{detail:battle.roster}));if(window.VNXY3D?.syncBattle)window.VNXY3D.syncBattle(battle.roster)}catch(err){console.error('3D sync failed; battle UI continues:',err)}
+}
+function action(move){
+ if(!battle||battle.finished||turnBusy)return;
+ if(mode==='multi'&&!isHost){const active=battle.roster[battle.turn];if(!active||active.id!==myId)return;turnBusy=true;send({type:'move',move,playerId:myId});$('turnInfo').textContent='Aksi dikirim ke host...';setTimeout(()=>{turnBusy=false},900);return}
+ performMove(mode==='solo'?'local':myId,move);
+}
 function showMoveFx(move,petName,attackerId,targetId){
-const layer=$('battleFx');if(!layer)return;
-const pet=pets[petName]||{};
-const colorClass=move==='guard'?'fx-guard':petName==='Robot'?'fx-water':petName==='Flarefox'?'fx-fire':petName==='Aquafin'?'fx-water':'fx-nature';
-const title=move==='guard'?(petName==='Robot'?'ENERGY SHIELD':'SHIELD GUARD'):move==='ultimate'&&petName==='Robot'?'OVERCHARGE NOVA':move==='skill'?(petName==='Robot'?'PLASMA SHIELD DASH':petName==='Flarefox'?'FLAME BURST':petName==='Aquafin'?'AQUA JET':'NATURE CRUSH'):(petName==='Robot'?'THUNDER LASER':'QUICK STRIKE');
-layer.innerHTML='<div class="fx-ring '+colorClass+'"></div><div class="fx-label '+colorClass+'">'+title+'</div>';
-for(let i=0;i<12;i++){const p=document.createElement('i');p.className='fx-burst '+colorClass;p.style.setProperty('--dx',(Math.cos(i*Math.PI/6)*110)+'px');p.style.setProperty('--dy',(Math.sin(i*Math.PI/6)*75)+'px');layer.appendChild(p)}
-const attacker=document.querySelector('.fighter[data-fighter-id="'+attackerId+'"]');
-const target=document.querySelector('.fighter[data-fighter-id="'+targetId+'"]');
-if(attacker)attacker.classList.add('attacking');
-if(target&&move!=='guard')target.classList.add('hit');
-setTimeout(()=>{if(attacker)attacker.classList.remove('attacking');if(target)target.classList.remove('hit');layer.innerHTML=''},850);
+ const layer=$('battleFx');if(!layer)return;
+ const colorClass=move==='guard'?'fx-guard':petName==='Robot'?'fx-water':petName==='Flarefox'?'fx-fire':petName==='Aquafin'?'fx-water':'fx-nature';
+ const title=move==='guard'?(petName==='Robot'?'ENERGY SHIELD':'SHIELD GUARD'):move==='ultimate'&&petName==='Robot'?'OVERCHARGE NOVA':move==='skill'?(petName==='Robot'?'PLASMA SHIELD DASH':petName==='Flarefox'?'FLAME BURST':petName==='Aquafin'?'AQUA JET':'NATURE CRUSH'):(petName==='Robot'?'THUNDER LASER':'QUICK STRIKE');
+ layer.innerHTML='<div class="fx-ring '+colorClass+'"></div><div class="fx-label '+colorClass+'">'+title+'</div>';
+ for(let i=0;i<12;i++){const p=document.createElement('i');p.className='fx-burst '+colorClass;p.style.setProperty('--dx',(Math.cos(i*Math.PI/6)*110)+'px');p.style.setProperty('--dy',(Math.sin(i*Math.PI/6)*75)+'px');layer.appendChild(p)}
+ const attacker=document.querySelector('.fighter[data-fighter-id="'+attackerId+'"]');
+ const target=document.querySelector('.fighter[data-fighter-id="'+targetId+'"]');
+ if(attacker)attacker.classList.add('attacking');
+ if(target&&move!=='guard')target.classList.add('hit');
+ setTimeout(()=>{if(attacker)attacker.classList.remove('attacking');if(target)target.classList.remove('hit');layer.innerHTML=''},850);
 }
 function performMove(playerId,move){
-if(!battle||battle.finished)return;
-const active=battle.roster[battle.turn];
-if(!active||active.id!==playerId)return;
-const target=battle.roster.find(p=>p.id!==active.id&&p.alive&&p.hp>0);
-if(!target)return finishBattle(active);
-let msg='';
-if(window.VNXY3D)window.VNXY3D.playAction(move,active.pet,active.id,target.id);
-if(move==='guard'){
-active.hp=Math.min(active.maxHp,active.hp+8);
-msg=active.name+' menggunakan Guard (+8 HP).';
-}else{
-const playerScale=mode==='solo'&&active.id==='local'?1+(progress.level-1)*.07:1;
-const multiplier=move==='ultimate'?3.25:move==='skill'?1.8:1;
-const dmg=Math.round(pets[active.pet].attack*playerScale*multiplier*(0.85+Math.random()*.3));
-const victims=move==='ultimate'?battle.roster.filter(p=>p.id!==active.id&&p.alive&&p.hp>0):[target];
-for(const victim of victims){victim.hp=Math.max(0,victim.hp-dmg);if(victim.hp===0)victim.alive=false;if(move==='skill')victim.stunnedUntil=(battle.round||1)+2;}
-msg=active.name+(move==='ultimate'?' melancarkan Overcharge Nova':move==='skill'?' memakai Plasma Shield Dash':' menembakkan Thunder Laser')+' dan memberi '+dmg+' damage'+(victims.length>1?' ke semua musuh':' ke '+target.name)+'.'+(move==='skill'?' Musuh terkena stun 1 giliran.':'');
-}
-if(mode==='solo'){
-if(battle.roster.filter(p=>p.id!==active.id&&p.alive&&p.hp>0).length===0){finishBattle(active);renderBattle();setLog(msg+' '+active.name+' menang!');return;}
-const ai= battle.roster.find(p=>p.id==='ai');
-if(ai&&ai.hp>0&&(ai.stunnedUntil||0)<battle.round){
-const aiChoice=Math.random();
-if(aiChoice<.18&&ai.hp<ai.maxHp*.65){
-const heal=Math.min(12,ai.maxHp-ai.hp);ai.hp+=heal;
-if(window.VNXY3D)window.VNXY3D.playAction('guard',ai.pet,ai.id,active.id);
-msg+=' '+ai.name+' memakai Guard dan pulih '+heal+' HP.';
-}else{
-const aiPower=pets[ai.pet].attack*(1+(Math.max(1,progress.level+Math.floor(progress.wins/3))-1)*.08);
-const dmg=Math.round(aiPower*(aiChoice>.72?1.55:1)*(0.9+Math.random()*.2));
-if(window.VNXY3D)window.VNXY3D.playAction(aiChoice>.72?'skill':'strike',ai.pet,ai.id,active.id);
-active.hp=Math.max(0,active.hp-dmg);
-msg+=' '+ai.name+(aiChoice>.72?' memakai Skill':' menyerang')+' dan memberi '+dmg+' damage.';
-if(active.hp<=0){active.alive=false;finishBattle(ai);renderBattle();setLog(msg+' Kamu kalah.');return;}
-}
-}else if(ai&&ai.hp>0){ai.stunnedUntil=0;msg+=' '+ai.name+' terkena stun dan tidak bisa membalas.';}
-if((active.stunnedUntil||0)>battle.round){active.stunnedUntil=0;msg+=' Kamu terkena stun dan kehilangan giliran berikutnya.';battle.turn=0;}else battle.turn=0;
-}else{
-battle.turn=(battle.turn+1)%battle.roster.length;
-let loops=0;
-while(loops++<battle.roster.length&&(!battle.roster[battle.turn].alive||battle.roster[battle.turn].hp<=0||((battle.roster[battle.turn].stunnedUntil||0)>battle.round))) {const skipped=battle.roster[battle.turn];if(skipped.alive&&skipped.hp>0&&(skipped.stunnedUntil||0)>battle.round){msg+=' '+skipped.name+' terkena stun dan kehilangan giliran.';skipped.stunnedUntil=0;}battle.turn=(battle.turn+1)%battle.roster.length;}
-if(battle.roster.filter(p=>p.alive&&p.hp>0).length<=1){
-const winner=battle.roster.find(p=>p.alive&&p.hp>0);
-finishBattle(winner);
-}
-}
-battle.round++;
-renderBattle();
-setLog(msg);
-if(mode==='multi'&&isHost)broadcast({type:'battle',battle,message:msg});
+ if(!battle||battle.finished||turnBusy)return;
+ const active=battle.roster[battle.turn];
+ if(!active||active.id!==playerId)return;
+ const target=battle.roster.find(p=>p.id!==active.id&&p.alive&&p.hp>0);
+ if(!target)return finishBattle(active);
+ turnBusy=true;
+ let msg='';
+ if(window.VNXY3D)window.VNXY3D.playAction(move,active.pet,active.id,target.id);
+ if(move==='guard'){active.hp=Math.min(active.maxHp,active.hp+8);msg=active.name+' menggunakan Guard (+8 HP).'}
+ else{
+  const playerScale=mode==='solo'&&active.id==='local'?1+(progress.level-1)*.07:1;
+  const multiplier=move==='ultimate'?3.25:move==='skill'?1.8:1;
+  const dmg=Math.round(pets[active.pet].attack*playerScale*multiplier*(0.85+Math.random()*.3));
+  const victims=move==='ultimate'?battle.roster.filter(p=>p.id!==active.id&&p.alive&&p.hp>0):[target];
+  for(const victim of victims){victim.hp=Math.max(0,victim.hp-dmg);if(victim.hp===0)victim.alive=false;if(move==='skill')victim.stunnedUntil=(battle.round||1)+2}
+  msg=active.name+(move==='ultimate'?' melancarkan Overcharge Nova':move==='skill'?' memakai Plasma Shield Dash':' menembakkan Thunder Laser')+' dan memberi '+dmg+' damage'+(victims.length>1?' ke semua musuh':' ke '+target.name)+'.'+(move==='skill'?' Musuh terkena stun.':'');
+ }
+ if(mode==='solo'){
+  if(!battle.roster.some(p=>p.id!==active.id&&p.alive&&p.hp>0)){turnBusy=false;finishBattle(active);renderBattle();setLog(msg+' '+active.name+' menang!');return}
+  renderBattle();setLog(msg+' Menunggu giliran AI...');
+  const ai=battle.roster.find(p=>p.id==='ai');
+  setTimeout(()=>{
+   if(!battle||battle.finished){turnBusy=false;return}
+   if(ai&&ai.alive&&ai.hp>0){
+    if((ai.stunnedUntil||0)>=battle.round){ai.stunnedUntil=0;msg+=' '+ai.name+' terkena stun dan kehilangan giliran.'}
+    else{
+     const aiChoice=Math.random();
+     if(aiChoice<.18&&ai.hp<ai.maxHp*.65){const heal=Math.min(12,ai.maxHp-ai.hp);ai.hp+=heal;if(window.VNXY3D)window.VNXY3D.playAction('guard',ai.pet,ai.id,active.id);msg+=' '+ai.name+' memakai Guard dan pulih '+heal+' HP.'}
+     else{const aiPower=pets[ai.pet].attack*(1+(Math.max(1,progress.level+Math.floor(progress.wins/3))-1)*.08);const dmg=Math.round(aiPower*(aiChoice>.72?1.55:1)*(0.9+Math.random()*.2));if(window.VNXY3D)window.VNXY3D.playAction(aiChoice>.72?'skill':'strike',ai.pet,ai.id,active.id);active.hp=Math.max(0,active.hp-dmg);msg+=' '+ai.name+(aiChoice>.72?' memakai Skill':' menyerang')+' dan memberi '+dmg+' damage.';if(active.hp<=0){active.alive=false;turnBusy=false;finishBattle(ai);renderBattle();setLog(msg+' Kamu kalah.');return}}
+    }
+   }
+   battle.round++;turnBusy=false;renderBattle();setLog(msg+' Giliranmu kembali.');
+  },1000);
+  return;
+ }
+ battle.turn=(battle.turn+1)%battle.roster.length;
+ let loops=0;
+ while(loops++<battle.roster.length&&(!battle.roster[battle.turn].alive||battle.roster[battle.turn].hp<=0||((battle.roster[battle.turn].stunnedUntil||0)>battle.round))){const skipped=battle.roster[battle.turn];if(skipped.alive&&skipped.hp>0&&(skipped.stunnedUntil||0)>battle.round){msg+=' '+skipped.name+' terkena stun dan kehilangan giliran.';skipped.stunnedUntil=0}battle.turn=(battle.turn+1)%battle.roster.length}
+ if(battle.roster.filter(p=>p.alive&&p.hp>0).length<=1){const winner=battle.roster.find(p=>p.alive&&p.hp>0);turnBusy=false;finishBattle(winner)}
+ battle.round++;turnBusy=false;renderBattle();setLog(msg);
+ if(mode==='multi'&&isHost)broadcast({type:'battle',battle,message:msg});
 }
 function applyRemoteMove(data){const active=battle.roster[battle.turn];if(active&&active.id===data.playerId)performMove(data.playerId,data.move)}
 function finishBattle(winner){if(battle.finished)return;battle.finished=true;if(window.VNXY3D)window.VNXY3D.showResult(winner?.id);if(mode==='solo')grantReward(winner?.id==='local');renderBattle();$('turnInfo').textContent='Pemenang: '+(winner?.name||'Tidak ada');if(mode!=='solo')setLog('🏆 '+(winner?.name||'Tidak ada pemenang')+' memenangkan pertandingan!');if(mode==='multi'&&isHost)broadcast({type:'battle',battle,message:'🏆 '+(winner?.name||'')+' menang!'});document.querySelectorAll('.move').forEach(b=>b.disabled=true)}
