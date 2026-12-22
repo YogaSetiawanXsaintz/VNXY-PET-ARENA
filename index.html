@@ -311,7 +311,7 @@ return g;
 }
 function init(){
 try{
-renderer=new THREE.WebGLRenderer({antialias:true,alpha:true});renderer.setPixelRatio(Math.min(devicePixelRatio,2));renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;renderer.outputColorSpace=THREE.SRGBColorSpace;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.15;host.innerHTML='';host.style.position='relative';host.appendChild(renderer.domElement);hpOverlay=document.createElement('div');hpOverlay.id='hpFloatLayer';hpOverlay.setAttribute('aria-hidden','true');host.appendChild(hpOverlay);
+const lowEndMobile=window.matchMedia('(max-width: 700px)').matches;renderer=new THREE.WebGLRenderer({antialias:!lowEndMobile,alpha:true,powerPreference:'low-power'});renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,lowEndMobile?1:1.5));renderer.shadowMap.enabled=!lowEndMobile;if(!lowEndMobile)renderer.shadowMap.type=THREE.PCFSoftShadowMap;renderer.outputColorSpace=THREE.SRGBColorSpace;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.15;host.innerHTML='';host.style.position='relative';host.appendChild(renderer.domElement);hpOverlay=document.createElement('div');hpOverlay.id='hpFloatLayer';hpOverlay.setAttribute('aria-hidden','true');host.appendChild(hpOverlay);
 scene=new THREE.Scene();scene.fog=new THREE.Fog(0x061525,10,25);
 camera=new THREE.PerspectiveCamera(32,1,.1,100);camera.position.set(0,4.8,8.5);
 controls=new OrbitControls(camera,renderer.domElement);controls.target.set(0,1.05,0);controls.enableDamping=true;controls.minDistance=5.2;controls.maxDistance=12;controls.maxPolarAngle=Math.PI*.48;
@@ -376,7 +376,7 @@ const moteGeo=new THREE.BufferGeometry();moteGeo.setAttribute('position',new THR
 const motes=new THREE.Points(moteGeo,new THREE.PointsMaterial({color:0x6deaff,size:.045,transparent:true,opacity:.72,depthWrite:false,sizeAttenuation:true}));
 scene.add(motes);decor.push({motes});
 window.VNXYArenaDecor=decor;
-resize();window.addEventListener('resize',resize);animate();
+resize();window.addEventListener('resize',resize);if(!window.__vnxyArenaVisibilityBound){window.__vnxyArenaVisibilityBound=true;document.addEventListener('visibilitychange',()=>{if(document.hidden){if(animId)cancelAnimationFrame(animId);animId=0}else if(renderer&&scene&&!animId)animate()})}animate();
 }catch(e){host.innerHTML='<div style="padding:24px;color:#ffd68a">3D belum dapat dimuat. Periksa koneksi internet atau dukungan WebGL browser.</div>';console.error(e)}
 }
 function resize(){if(!renderer||!camera)return;const w=host.clientWidth||640,h=host.clientHeight||360;renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix()}
