@@ -419,7 +419,6 @@ msg+=' '+ai.name+(aiChoice>.72?' memakai Skill':' menyerang')+' dan memberi '+dm
 if(active.hp<=0){active.alive=false;finishBattle(ai);renderBattle();setLog(msg+' Kamu kalah.');return;}
 }
 }else if(ai&&ai.hp>0){ai.stunnedUntil=0;msg+=' '+ai.name+' terkena stun dan tidak bisa membalas.';}
-}
 if((active.stunnedUntil||0)>battle.round){active.stunnedUntil=0;msg+=' Kamu terkena stun dan kehilangan giliran berikutnya.';battle.turn=0;}else battle.turn=0;
 }else{
 battle.turn=(battle.turn+1)%battle.roster.length;
