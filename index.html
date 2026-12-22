@@ -484,7 +484,7 @@ function performMove(playerId,move){
       const dmg=Math.round(aiPower*(aiChoice>.72?1.55:1)*(0.9+Math.random()*.2));
       if(window.VNXY3D)window.VNXY3D.playAction(aiChoice>.72?'skill':'strike',ai.pet,ai.id,active.id);
       setLog(msg+' '+ai.name+' sedang menyerang...');
-      setTimeout(()=>{if(!battle||battle.finished){turnBusy=false;return}active.hp=Math.max(0,active.hp-dmg);msg+=' '+ai.name+(aiChoice>.72?' memakai Skill':' menyerang')+' dan memberi '+dmg+' damage.';if(active.hp<=0){active.alive=false;turnBusy=false;finishBattle(ai);renderBattle();setLog(msg+' Kamu kalah.');return}finishSoloAiTurn(msg)},1050);
+      const aiAnimMs=ai.pet==='Robot'?(aiChoice>.72?1850:2300):1050;setTimeout(()=>{if(!battle||battle.finished){turnBusy=false;return}active.hp=Math.max(0,active.hp-dmg);msg+=' '+ai.name+(aiChoice>.72?' memakai Skill':' menyerang')+' dan memberi '+dmg+' damage.';if(active.hp<=0){active.alive=false;turnBusy=false;finishBattle(ai);renderBattle();setLog(msg+' Kamu kalah.');return}finishSoloAiTurn(msg)},aiAnimMs);
       return;
      }
     }
