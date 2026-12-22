@@ -390,7 +390,7 @@ body[data-graphics="high"] #home .pet:hover{transform:translateY(-7px);box-shado
 }
 
 /* Monster detail profile modal: information only, battle logic unchanged */
-.monster-detail-overlay{position:fixed;inset:0;z-index:1200;display:grid;place-items:center;padding:16px;background:#020914dd;backdrop-filter:blur(8px)}
+.monster-detail-overlay{position:fixed;inset:0;z-index:99999!important;display:grid;place-items:center;padding:16px;background:#020914ee;backdrop-filter:blur(8px);isolation:isolate}
 .monster-detail-overlay.hidden{display:none!important}
 .monster-detail-window{position:relative;display:grid;grid-template-columns:minmax(220px,.85fr) minmax(0,1.15fr);gap:20px;width:min(740px,100%);max-height:88vh;overflow:auto;padding:22px;border:1px solid #34718d;border-radius:20px;background:linear-gradient(145deg,#102b43,#071321);box-shadow:0 24px 80px #000b}
 .monster-detail-close{position:absolute;right:12px;top:12px;width:42px;height:42px;border:1px solid #3c6680;border-radius:12px;background:#071827;color:white;font-size:18px;cursor:pointer}
@@ -985,6 +985,8 @@ const collectionData=[
  {name:'Robot',element:'TECH · TEKNOLOGI',rarity:'LEGENDARY',type:'tech',emoji:'🤖',speed:13,role:'Prototype fighter'}
 ];
 const monsterDetailModal=$('monsterDetailModal');
+// Keep the detail modal outside the home/collection stacking contexts so it always overlays every character card.
+if(monsterDetailModal && monsterDetailModal.parentElement!==document.body)document.body.appendChild(monsterDetailModal);
 const monsterProfiles={
  Flarefox:{element:'FIRE · API',rarity:'RARE · BALANCED STRIKER',emoji:'🦊',desc:'Petarung api seimbang yang mengandalkan serangan konsisten dan kelincahan.',identity:'Rubah api pemberani dan setia, cocok untuk trainer yang ingin gaya bertarung serba bisa.'},
  Aquafin:{element:'WATER · AIR',rarity:'EPIC · AGILE STRIKER',emoji:'🐬',desc:'Petarung air yang mengutamakan kecepatan dan gaya bermain agresif.',identity:'Penjelajah laut yang lincah, aktif, dan selalu bergerak mencari celah.'},
