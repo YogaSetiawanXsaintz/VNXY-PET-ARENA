@@ -208,6 +208,7 @@ body:not(.battle-mode)>.wrap{max-width:1440px;padding:18px clamp(14px,2.6vw,38px
 .roster-heading h2{margin:3px 0 0;font-size:22px}
 .roster-note{font-size:10px;letter-spacing:1.4px;color:#7898ae}
 #home .petgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+@media(min-width:901px){#home .petgrid{grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}#home .pet{padding:10px;min-height:300px}#home .pet-art{height:170px}}
 #home .pet{position:relative;display:flex;flex-direction:column;min-width:0;min-height:310px;padding:13px;text-align:left;overflow:hidden;border:1px solid #29475e;border-radius:19px;background:linear-gradient(155deg,#10243a,#071321 78%);opacity:.7;transform:translateY(0);transition:transform .18s ease,opacity .18s ease,border-color .18s ease,box-shadow .18s ease;touch-action:manipulation}
 #home .pet:before{content:"";position:absolute;inset:0 0 auto;height:4px;background:var(--element);opacity:.8}
 #home .pet.element-fire{--element:#ff923f;--element-soft:#ff923f22;background:linear-gradient(155deg,#392419 0%,#142033 58%,#071321)}
@@ -411,7 +412,7 @@ body[data-graphics="high"] #home .pet:hover{transform:translateY(-7px);box-shado
 .monster-detail-content h2{margin:8px 48px 5px 0;font-size:32px}
 .monster-detail-content>strong{font-size:10px;letter-spacing:1px;color:#65dcff}
 .monster-detail-content>p{color:#b4c9d8;font-size:13px;line-height:1.6}
-.monster-detail-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.monster-detail-stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
 .monster-detail-stats div{padding:10px 5px;border:1px solid #2a4e67;border-radius:11px;background:#071a2a;text-align:center}
 .monster-detail-stats small{display:block;color:#8caabd;font-size:9px}
 .monster-detail-stats b{font-size:21px}
@@ -431,13 +432,13 @@ body[data-graphics="high"] #home .pet:hover{transform:translateY(-7px);box-shado
  <div class="trainer-mini"><div class="trainer-mini-label">TRAINER PROGRESS</div><strong id="homeProgress">Level 1 · 0 XP · 0 koin</strong><div id="homeRecord">Menang 0 · Kalah 0</div></div>
 </section>
 <section id="home" class="home-screen">
- <div class="roster-heading"><div><span class="tag">CHOOSE YOUR CHAMPION</span><h2>Pilih Monster</h2></div><div class="roster-tools"><span class="roster-note">4 CREATURES · 4 ELEMENTS</span><button type="button" class="collection-open" id="openCollectionBtn">▦ MONSTER COLLECTION <b id="collectionCount">4/4</b></button></div></div>
+ <div class="roster-heading"><div><span class="tag">CHOOSE YOUR CHAMPION</span><h2>Pilih Monster</h2></div><div class="roster-tools"><span class="roster-note">5 CREATURES · 5 ELEMENTS</span><button type="button" class="collection-open" id="openCollectionBtn">▦ MONSTER COLLECTION <b id="collectionCount">4/4</b></button></div></div>
  <div class="petgrid" id="petPicker">
   <div class="pet element-fire" data-pet="Flarefox"><div class="pet-art"><div class="creature">🦊</div></div><div class="pet-copy"><span class="element-label">API · FIRE</span><strong>Flarefox</strong><small>Balanced striker</small><div class="pet-stats"><span>HP <b>100</b></span><span>ATK <b>18</b></span><span>SPD <b>14</b></span></div></div><span class="picked-label">DIPILIH</span></div>
   <div class="pet element-water" data-pet="Aquafin"><div class="pet-art"><div class="creature">🐬</div></div><div class="pet-copy"><span class="element-label">AIR · WATER</span><strong>Aquafin</strong><small>Agile striker</small><div class="pet-stats"><span>HP <b>90</b></span><span>ATK <b>21</b></span><span>SPD <b>19</b></span></div></div><span class="picked-label">DIPILIH</span></div>
   <div class="pet element-nature" data-pet="Mossling"><div class="pet-art"><div class="creature">🐲</div></div><div class="pet-copy"><span class="element-label">ALAM · NATURE</span><strong>Mossling</strong><small>Guardian tank</small><div class="pet-stats"><span>HP <b>125</b></span><span>ATK <b>14</b></span><span>SPD <b>9</b></span></div></div><span class="picked-label">DIPILIH</span></div>
   <div class="pet element-tech selected" data-pet="Robot"><div class="pet-art"><div class="creature"><img src="./assets/robot-menu.png" alt="Robot character" loading="eager" onerror="this.style.display='none';this.parentElement.textContent='🤖'"></div></div><div class="pet-copy"><span class="element-label">TEKNOLOGI · TECH</span><strong>Robot</strong><small>Prototype fighter</small><div class="pet-stats"><span>HP <b>115</b></span><span>ATK <b>19</b></span><span>SPD <b>13</b></span></div></div><span class="picked-label">DIPILIH</span></div>
-  <div class="pet element-ice" data-pet="FROSTVNXY"><div class="pet-art"><div class="creature"><img src="./assets/frostvnxy-menu.png" alt="FROSTVNXY" loading="lazy" onerror="this.replaceWith(document.createTextNode('❄️'))"></div></div><div class="pet-copy"><span class="element-label">ES · ICE</span><strong>FROSTVNXY</strong><small>Frost speed striker</small><div class="pet-stats"><span>HP <b>145</b></span><span>ATK <b>28</b></span><span>SPD <b>34</b></span></div></div><span class="picked-label">DIPILIH</span></div>
+  <div class="pet element-ice" data-pet="FROSTVNXY"><div class="pet-art"><div class="creature"><img src="./assets/frostvnxy-menu.png" alt="FROSTVNXY" loading="lazy" onerror="this.replaceWith(document.createTextNode('❄️'))"></div></div><div class="pet-copy"><span class="element-label">ES · ICE</span><strong>FROSTVNXY</strong><small>Frost speed striker</small><div class="pet-stats"><span>HP <b>145</b></span><span>ATK <b>28</b></span><span>SPD <b>34</b></span><span>DEF <b>18</b></span></div></div><span class="picked-label">DIPILIH</span></div>
  </div>
  <div class="map-panel home-map"><div class="map-heading"><div><span class="tag">BATTLE ENVIRONMENT</span><strong>🗺️ Pilih Arena</strong></div><span class="map-selected" id="mapSelected">Arena aktif: Sakura Garden</span></div>
   <div class="map-grid" id="mapPicker">
@@ -1039,7 +1040,7 @@ function openMonsterDetail(n){
  const m=monsterProfiles[n],p=pets[n],meta=collectionData.find(x=>x.name===n);if(!m||!p||!meta)return;
  activeDetailPet=n;$('monsterDetailElement').textContent=m.element;$('monsterDetailName').textContent=n.toUpperCase();
  $('monsterDetailRarity').textContent=m.rarity;$('monsterDetailDesc').textContent=m.desc;$('monsterDetailIdentity').textContent=m.identity;
- $('monsterDetailStats').innerHTML='<div><small>HEALTH</small><b>'+p.hp+'</b></div><div><small>ATTACK</small><b>'+p.attack+'</b></div><div><small>SPEED</small><b>'+meta.speed+'</b></div>';
+ $('monsterDetailStats').innerHTML='<div><small>HEALTH</small><b>'+p.hp+'</b></div><div><small>ATTACK</small><b>'+p.attack+'</b></div><div><small>SPEED</small><b>'+meta.speed+'</b></div>'+(p.defense?'<div><small>DEFENSE</small><b>'+p.defense+'</b></div>':'');
  const v=$('monsterDetailVisual');v.innerHTML=n==='Robot'?'<img src="./assets/robot-menu.png" alt="Robot" onerror="this.replaceWith(document.createTextNode(\'🤖\'))">':n==='FROSTVNXY'?'<img src="./assets/frostvnxy-menu.png" alt="FROSTVNXY" onerror="this.replaceWith(document.createTextNode(\'❄️\'))">':m.emoji;
  monsterDetailModal.classList.remove('hidden');document.body.style.overflow='hidden';
 }
@@ -1055,7 +1056,7 @@ function renderCollection(){
  $('collectionOwned').textContent=owned+' / '+collectionData.length;
  $('collectionTrainerLevel').textContent='LV. '+progress.level;
  $('collectionWins').textContent=progress.wins;
- collectionGrid.innerHTML=collectionData.map(m=>{const p=pets[m.name];const art=m.name==='Robot'?'<img src="./assets/robot-menu.png" alt="Robot" onerror="this.replaceWith(document.createTextNode(\'🤖\'))">':m.name==='FROSTVNXY'?'<img src="./assets/frostvnxy-menu.png" alt="FROSTVNXY" onerror="this.replaceWith(document.createTextNode(\'❄️\'))">':m.emoji;return '<article class="collection-card '+m.type+'"><div class="collection-art">'+art+'</div><div class="collection-info"><span class="element-label">'+m.element+'</span><strong>'+m.name+'</strong><div class="collection-meta"><span>'+m.rarity+'</span><span>OWNED</span><span>LEVEL '+progress.level+'</span></div><div class="collection-stats"><span>HP <b>'+p.hp+'</b></span><span>ATK <b>'+p.attack+'</b></span><span>SPD <b>'+m.speed+'</b></span></div><div class="muted" style="font-size:9px;margin-top:4px">'+m.role+'</div><button type="button" class="collection-detail" data-detail-pet="'+m.name+'">LIHAT DETAIL</button><button type="button" class="collection-select" data-collection-pet="'+m.name+'">PILIH MONSTER</button></div></article>'}).join('');
+ collectionGrid.innerHTML=collectionData.map(m=>{const p=pets[m.name];const art=m.name==='Robot'?'<img src="./assets/robot-menu.png" alt="Robot" onerror="this.replaceWith(document.createTextNode(\'🤖\'))">':m.name==='FROSTVNXY'?'<img src="./assets/frostvnxy-menu.png" alt="FROSTVNXY" onerror="this.replaceWith(document.createTextNode(\'❄️\'))">':m.emoji;return '<article class="collection-card '+m.type+'"><div class="collection-art">'+art+'</div><div class="collection-info"><span class="element-label">'+m.element+'</span><strong>'+m.name+'</strong><div class="collection-meta"><span>'+m.rarity+'</span><span>OWNED</span><span>LEVEL '+progress.level+'</span></div><div class="collection-stats"><span>HP <b>'+p.hp+'</b></span><span>ATK <b>'+p.attack+'</b></span><span>SPD <b>'+m.speed+'</b></span>'+(p.defense?'<span>DEF <b>'+p.defense+'</b></span>':'')+'</div><div class="muted" style="font-size:9px;margin-top:4px">'+m.role+'</div><button type="button" class="collection-detail" data-detail-pet="'+m.name+'">LIHAT DETAIL</button><button type="button" class="collection-select" data-collection-pet="'+m.name+'">PILIH MONSTER</button></div></article>'}).join('');
  // Bind detail actions directly after cards render; this avoids delegated-click conflicts.
  collectionGrid.querySelectorAll('[data-detail-pet]').forEach(btn=>{btn.addEventListener('click',e=>{e.preventDefault();e.stopPropagation();openMonsterDetail(btn.dataset.detailPet)})});
 }
