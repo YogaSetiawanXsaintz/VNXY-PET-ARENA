@@ -482,7 +482,7 @@ function scheduleAttackLunge(attackerId,targetId,impactDelay){
  const originX=model.userData.action?.origin?.x??model.position.x;
  const direction=Math.sign(target.position.x-originX)||1;
  const distance=qualityLevel==='low'?.24:qualityLevel==='high'?.86:.62;
- model.userData.quickAttack={start:performance.now()+Math.max(0,impactDelay-400),duration:400,originX,direction,distance};
+ model.userData.quickAttack={start:performance.now()+Math.max(0,impactDelay-200),duration:400,originX,direction,distance};
 }
 function triggerImpact(targetId,critical=false,attackerId=null){
  const model=petMeshes.find(p=>String(p.userData.battleId)===String(targetId));
