@@ -122,6 +122,50 @@
  body.battle-mode .arena .log{min-height:45px;max-height:58px}
  body.battle-mode .battle-actions .move{min-height:44px}
 }
+
+/* Portrait battle: prioritize a large full-bleed 3D stage and compact overlays. */
+@media(max-width:600px){
+ body.battle-mode .wrap{padding-left:0;padding-right:0}
+ body.battle-mode #battle{padding:7px 0 5px}
+ body.battle-mode #battle .battle-head,
+ body.battle-mode .trainer-strip,
+ body.battle-mode .battle-actions,
+ body.battle-mode #turnInfo{margin-left:10px;margin-right:10px}
+ body.battle-mode #battle .battle-head{margin-bottom:4px}
+ body.battle-mode #battle .battle-head h2{font-size:17px}
+ body.battle-mode .trainer-strip{margin-top:0;margin-bottom:5px;padding:5px 8px;min-height:34px}
+ body.battle-mode .trainer-avatar{width:27px;height:27px;font-size:15px}
+ body.battle-mode .trainer-line{flex-wrap:nowrap;white-space:nowrap;gap:6px}
+ body.battle-mode .trainer-line strong{font-size:10px}
+ body.battle-mode .trainer-coins{font-size:9px}
+ body.battle-mode .trainer-line small{font-size:8px;overflow:hidden;text-overflow:ellipsis}
+ body.battle-mode .trainer-xp{margin-top:4px;height:4px}
+ body.battle-mode .arena{position:relative;flex:0 0 46vh;width:100%;height:46vh;min-height:380px;max-height:430px;box-sizing:border-box;margin:0;padding:0;border-radius:0;overflow:hidden;display:block;background:radial-gradient(ellipse at 50% 65%,#123c53,#061525 75%)}
+ body.battle-mode #threeArena{position:absolute;inset:0;width:100%;height:100%;min-height:0;max-height:none;border-radius:0;flex:none;z-index:1;touch-action:pan-y}
+ body.battle-mode #threeArena canvas{width:100%!important;height:100%!important}
+ body.battle-mode .three-hint{display:none}
+ body.battle-mode .battle-hud{position:absolute;top:9px;left:8px;right:8px;z-index:8;display:grid;grid-template-columns:minmax(0,38%) 24px minmax(0,38%);justify-content:space-between;gap:4px;padding:0;pointer-events:none}
+ body.battle-mode .hud-fighter{padding:5px 6px 4px;border-radius:9px;background:#061725c9;backdrop-filter:blur(7px);box-shadow:0 2px 10px #0008}
+ body.battle-mode .hud-name{font-size:clamp(9px,2.5vw,11px);margin-bottom:3px}
+ body.battle-mode .hud-hp{height:13px}
+ body.battle-mode .hud-hp b{font-size:8px}
+ body.battle-mode .hud-energy{height:4px;margin:4px 1px 2px}
+ body.battle-mode .hud-fighter small{font-size:7px}
+ body.battle-mode .hud-vs{width:23px;height:23px;font-size:9px;align-self:center}
+ body.battle-mode #hpFloatLayer{display:none}
+ body.battle-mode #fighters{display:none!important}
+ body.battle-mode .arena .log{position:absolute;left:8px;right:8px;bottom:7px;z-index:9;min-height:0;max-height:34px;height:34px;box-sizing:border-box;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;margin:0;padding:8px 10px;border:1px solid #39bde766;border-radius:8px;background:#04101dcc;backdrop-filter:blur(8px);font-size:10px;line-height:16px;text-align:center}
+ body.battle-mode .battle-actions{margin-top:7px!important;gap:6px}
+ body.battle-mode .battle-actions .move{min-height:44px;padding:5px 7px}
+ body.battle-mode .move-icon{font-size:17px}
+ body.battle-mode .move-label{font-size:10px}
+ body.battle-mode #turnInfo{margin-top:3px;font-size:8px}
+}
+@media(max-width:600px) and (max-height:760px){
+ body.battle-mode .arena{flex-basis:45vh;height:45vh;min-height:350px;max-height:400px}
+ body.battle-mode .battle-actions .move{min-height:40px}
+ body.battle-mode .trainer-strip{margin-bottom:4px}
+}
 </style>
 </head>
 <body><main class="wrap">
@@ -258,8 +302,8 @@ function init(){
 try{
 renderer=new THREE.WebGLRenderer({antialias:true,alpha:true});renderer.setPixelRatio(Math.min(devicePixelRatio,2));renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;renderer.outputColorSpace=THREE.SRGBColorSpace;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.15;host.innerHTML='';host.style.position='relative';host.appendChild(renderer.domElement);hpOverlay=document.createElement('div');hpOverlay.id='hpFloatLayer';hpOverlay.setAttribute('aria-hidden','true');host.appendChild(hpOverlay);
 scene=new THREE.Scene();scene.fog=new THREE.Fog(0x061525,10,25);
-camera=new THREE.PerspectiveCamera(38,1,.1,100);camera.position.set(0,5.8,10.5);
-controls=new OrbitControls(camera,renderer.domElement);controls.target.set(0,1,0);controls.enableDamping=true;controls.minDistance=7;controls.maxDistance=15;controls.maxPolarAngle=Math.PI*.48;
+camera=new THREE.PerspectiveCamera(32,1,.1,100);camera.position.set(0,4.8,8.5);
+controls=new OrbitControls(camera,renderer.domElement);controls.target.set(0,1.05,0);controls.enableDamping=true;controls.minDistance=5.2;controls.maxDistance=12;controls.maxPolarAngle=Math.PI*.48;
 scene.add(new THREE.HemisphereLight(0x9deaff,0x13243a,2));
 const key=new THREE.DirectionalLight(0xffffff,3.2);key.position.set(-4,8,6);key.castShadow=true;key.shadow.mapSize.set(1024,1024);scene.add(key);
 const rim=new THREE.PointLight(0x19cfff,22,15);rim.position.set(4,4,-3);scene.add(rim);
