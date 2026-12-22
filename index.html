@@ -182,18 +182,146 @@
 .arena:before{border-color:#ff9bc966;background:radial-gradient(ellipse,#ff9bc933,transparent 72%);box-shadow:0 0 26px #ff9bc944}
 .arena .log{border-color:#d98db7;background:linear-gradient(135deg,#35243eea,#68415de8)}
 .map-panel{margin:12px 0;padding:12px;border:1px solid #38536e;border-radius:13px;background:linear-gradient(135deg,#101d32,#17243b)}.map-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:7px}.map-option{min-width:0;padding:8px 5px;border:1px solid #43536e;border-radius:10px;background:#0c1729;color:#dce8f8;text-align:center;cursor:pointer}.map-option .map-icon{display:block;font-size:22px;margin-bottom:4px}.map-option strong{display:block;font-size:10px;line-height:1.2}.map-option small{display:block;font-size:8px;color:#9eb1ca;margin-top:4px}.map-option.active{border-color:#f39bc4;box-shadow:0 0 13px #f39bc455;background:linear-gradient(145deg,#38243d,#17243b)}.map-selected{font-size:10px;color:#f5b6d2;margin-top:8px}@media(max-width:600px){.map-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.map-option{padding:9px 4px}}#damageFloatLayer{position:absolute;inset:0;z-index:12;pointer-events:none;overflow:hidden}.damage-float{position:absolute;left:0;top:0;transform:translate3d(-50%,-50%,0);font:1000 27px/1 system-ui,sans-serif;color:#ff405d;-webkit-text-stroke:1px #fff;text-shadow:2px 2px 0 #111,-2px -2px 0 #111,0 3px 8px #000;white-space:nowrap;animation:damageRise .62s ease-out forwards}.damage-float.heal{color:#57ff9a;font-size:26px}.damage-float.critical{color:#ffe34d;font-size:34px;-webkit-text-stroke:1.4px #17120a;animation:damagePop .62s ease-out forwards}.damage-float.miss{color:#c5cbd2;font-size:24px;-webkit-text-stroke:1px #222}.@keyframes damageRise{0%{opacity:0;transform:translate3d(-50%,-50%,0) translate3d(0,10px,0) scale(.8)}12%{opacity:1}100%{opacity:0;transform:translate3d(-50%,-50%,0) translate3d(0,-58px,0) scale(1.04)}}@keyframes damagePop{0%{opacity:0;transform:translate3d(-50%,-50%,0) translate3d(0,10px,0) scale(.55)}15%{opacity:1;transform:translate3d(-50%,-50%,0) scale(1.3)}32%{transform:translate3d(-50%,-50%,0) scale(1)}100%{opacity:0;transform:translate3d(-50%,-50%,0) translate3d(0,-64px,0) scale(1.08)}}
-.arena.vnxy-hit-shake{animation:vnxyHitShake .22s ease-out both}.arena.vnxy-ultimate-shake{animation:vnxyUltimateShake .34s ease-out both}@keyframes vnxyHitShake{0%,100%{transform:translate3d(0,0,0)}25%{transform:translate3d(-2px,1px,0)}50%{transform:translate3d(2px,-1px,0)}75%{transform:translate3d(-1px,0,0)}}@keyframes vnxyUltimateShake{0%,100%{transform:translate3d(0,0,0)}18%{transform:translate3d(-5px,2px,0)}38%{transform:translate3d(5px,-2px,0)}58%{transform:translate3d(-3px,1px,0)}78%{transform:translate3d(2px,-1px,0)}}</style>
+.arena.vnxy-hit-shake{animation:vnxyHitShake .22s ease-out both}.arena.vnxy-ultimate-shake{animation:vnxyUltimateShake .34s ease-out both}@keyframes vnxyHitShake{0%,100%{transform:translate3d(0,0,0)}25%{transform:translate3d(-2px,1px,0)}50%{transform:translate3d(2px,-1px,0)}75%{transform:translate3d(-1px,0,0)}}@keyframes vnxyUltimateShake{0%,100%{transform:translate3d(0,0,0)}18%{transform:translate3d(-5px,2px,0)}38%{transform:translate3d(5px,-2px,0)}58%{transform:translate3d(-3px,1px,0)}78%{transform:translate3d(2px,-1px,0)}}
+/* Monster-card home redesign only. Battle DOM and battle styles remain untouched. */
+body:not(.battle-mode)>.wrap{max-width:1440px;padding:18px clamp(14px,2.6vw,38px)}
+.home-hero{position:relative;display:flex;justify-content:center;align-items:center;min-height:116px;padding:12px 230px 18px}
+.home-title{text-align:center}
+.home-hero h1{font-size:clamp(30px,4vw,48px);line-height:.98;margin:8px 0 0}
+.trainer-mini{position:absolute;right:0;top:12px;min-width:205px;padding:11px 14px;border:1px solid #28536c;border-radius:13px;background:linear-gradient(145deg,#10283d,#091827)}
+.trainer-mini-label{font-size:9px;letter-spacing:1.6px;color:#6fe7ff;font-weight:900}
+.trainer-mini strong{display:block;margin:4px 0;font-size:12px;color:#efffff}
+.trainer-mini div:last-child{font-size:10px;color:#91a9bc}
+.home-screen{display:flex;flex-direction:column;gap:14px}
+.roster-heading{display:flex;align-items:end;justify-content:space-between}
+.roster-heading h2{margin:3px 0 0;font-size:22px}
+.roster-note{font-size:10px;letter-spacing:1.4px;color:#7898ae}
+#home .petgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+#home .pet{position:relative;display:flex;flex-direction:column;min-width:0;min-height:310px;padding:13px;text-align:left;overflow:hidden;border:1px solid #29475e;border-radius:19px;background:linear-gradient(155deg,#10243a,#071321 78%);opacity:.7;transform:translateY(0);transition:transform .18s ease,opacity .18s ease,border-color .18s ease,box-shadow .18s ease;touch-action:manipulation}
+#home .pet:before{content:"";position:absolute;inset:0 0 auto;height:4px;background:var(--element);opacity:.8}
+#home .pet.element-fire{--element:#ff923f;--element-soft:#ff923f22;background:linear-gradient(155deg,#392419 0%,#142033 58%,#071321)}
+#home .pet.element-water{--element:#39bfff;--element-soft:#39bfff22;background:linear-gradient(155deg,#122f4b 0%,#122033 58%,#071321)}
+#home .pet.element-nature{--element:#8be56a;--element-soft:#8be56a22;background:linear-gradient(155deg,#20391f 0%,#142033 58%,#071321)}
+#home .pet.element-tech{--element:#42e8ed;--element-soft:#42e8ed22;background:linear-gradient(155deg,#123b45 0%,#142033 58%,#071321)}
+#home .pet.selected{opacity:1;transform:translateY(-7px);border-color:#7dffae;box-shadow:0 0 0 1px #7dffae,0 0 22px #63ff9b44}
+#home .pet-art{height:188px;display:flex;align-items:center;justify-content:center;margin:-2px -2px 9px;border:1px solid color-mix(in srgb,var(--element) 35%,transparent);border-radius:14px;background:radial-gradient(ellipse at 50% 58%,var(--element-soft),transparent 70%)}
+#home .pet-art .creature{width:100%;height:100%;display:flex;align-items:center;justify-content:center;font-size:clamp(88px,10vw,142px);filter:drop-shadow(0 12px 14px #0009)}
+#home .pet-art img{width:100%;height:100%;max-height:178px;object-fit:contain;filter:drop-shadow(0 8px 12px #0009)}
+#home .pet-copy{display:flex;flex-direction:column;gap:3px}
+#home .element-label{font-size:9px;letter-spacing:1.3px;color:var(--element);font-weight:950}
+#home .pet-copy strong{font-size:21px;line-height:1.15;color:#f2fbff}
+#home .pet-copy small{font-size:11px;color:#92a9bc}
+#home .pet-stats{display:flex;justify-content:space-between;gap:5px;margin-top:9px;padding-top:8px;border-top:1px solid #ffffff18}
+#home .pet-stats span{font-size:9px;color:#8fa9bb;letter-spacing:.4px}
+#home .pet-stats b{font-size:11px;color:#efffff;margin-left:3px}
+#home .picked-label{display:none;position:absolute;top:12px;right:12px;padding:5px 8px;border-radius:99px;background:#72ffad;color:#062218;font-size:9px;font-weight:1000;letter-spacing:.7px}
+#home .pet.selected .picked-label{display:block}
+#home .pet:focus-visible{outline:2px solid #72ffad;outline-offset:3px}
+.home-map{margin:0;padding:12px 14px;background:linear-gradient(110deg,#0d2033,#0a1727);border-color:#23465e}
+.map-heading{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:9px}
+.map-heading>div{display:flex;align-items:center;gap:10px}
+.map-heading .tag{font-size:9px}
+.map-heading strong{font-size:13px}
+#home .map-selected{margin:0;color:#9ac9dc;font-size:10px}
+#home .map-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
+#home .map-option{display:flex;align-items:center;justify-content:center;gap:8px;min-width:0;padding:9px 8px;border:1px solid #2a4860;border-radius:10px;background:#0a1929;text-align:left}
+#home .map-option .map-icon{font-size:19px;margin:0}
+#home .map-option strong{font-size:10px;white-space:nowrap}
+#home .map-option.active{border-color:#69f7a5;background:linear-gradient(120deg,#123a32,#10283a);box-shadow:0 0 13px #5dff9a33;color:#eafff2}
+.home-bottom{display:grid;grid-template-columns:minmax(145px,.7fr) minmax(230px,1.05fr) minmax(360px,1.6fr);align-items:end;gap:12px}
+.home-player label{display:block;margin:0 0 5px;color:#a7bfd0;font-size:10px}
+#home .field{margin:0;min-width:0;padding:12px 13px;background:#071625;border-color:#24465f}
+.solo-cta{min-height:48px;font-size:16px;letter-spacing:.2px;background:linear-gradient(110deg,#087e55,#16a765);border:1px solid #6dffad;box-shadow:0 0 18px #26e98533}
+.room-tools{display:grid;grid-template-columns:minmax(110px,1fr) auto auto;gap:7px}
+.room-btn{min-height:44px;padding:9px 12px;font-size:11px;white-space:nowrap}
+.home-utility{display:flex;justify-content:flex-end}
+#home .quality-panel{display:flex;align-items:center;gap:8px;margin:0;padding:5px 8px;border:0;background:transparent;box-shadow:none}
+#home .quality-panel>strong{font-size:9px;color:#7896aa}
+#home .quality-options{gap:3px}
+#home .quality-btn{min-width:40px;padding:5px 7px;font-size:9px}
+#home #qualityHint{font-size:9px;color:#718da2;white-space:nowrap}
+body[data-graphics="low"] #home .pet{box-shadow:none;transition:opacity .15s ease,border-color .15s ease}
+body[data-graphics="low"] #home .pet:hover{transform:none;box-shadow:none}
+body[data-graphics="medium"] #home .pet:hover{transform:translateY(-4px)}
+body[data-graphics="high"] #home .pet.selected{box-shadow:0 0 0 1px #7dffae,0 0 32px #63ff9b77}
+body[data-graphics="high"] #home .pet:hover{transform:translateY(-7px);box-shadow:0 0 20px var(--element-soft)}
+@media(max-width:900px){
+ body:not(.battle-mode)>.wrap{padding:12px}
+ .home-hero{min-height:0;padding:12px 0 14px;justify-content:center}
+ .home-hero h1{font-size:clamp(26px,6vw,38px)}
+ .trainer-mini{position:static;min-width:0;padding:8px 10px;margin-left:auto}
+ .trainer-mini strong{font-size:10px}
+ #home .petgrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+ #home .pet{min-height:260px;padding:10px}
+ #home .pet-art{height:150px}
+ #home .pet-art .creature{font-size:clamp(76px,16vw,112px)}
+ #home .pet-art img{max-height:142px}
+ #home .pet-copy strong{font-size:18px}
+ .home-bottom{grid-template-columns:1fr 1.2fr;gap:9px}
+ .room-tools{grid-column:1/-1;grid-template-columns:minmax(90px,1fr) auto auto}
+ .home-utility{justify-content:flex-end}
+}
+@media(max-width:560px){
+ .home-hero{align-items:flex-start;gap:8px}
+ .home-title{text-align:left;min-width:0}
+ .home-hero h1{font-size:clamp(23px,6.5vw,31px)}
+ .home-hero .tag{font-size:8px}
+ .trainer-mini{max-width:142px;margin:0;padding:7px 8px}
+ .trainer-mini-label{font-size:7px;letter-spacing:1px}
+ .trainer-mini strong{font-size:9px;line-height:1.35}
+ .trainer-mini div:last-child{font-size:8px}
+ .roster-heading h2{font-size:19px}
+ .roster-note{font-size:8px}
+ #home .pet{min-height:228px;padding:8px;border-radius:15px}
+ #home .pet-art{height:124px;margin-bottom:7px}
+ #home .pet-art .creature{font-size:clamp(70px,19vw,96px)}
+ #home .pet-art img{max-height:116px}
+ #home .pet-copy strong{font-size:16px}
+ #home .pet-copy small{font-size:9px}
+ #home .pet-stats{margin-top:6px;padding-top:6px}
+ #home .pet-stats span{font-size:8px}
+ #home .pet-stats b{font-size:9px}
+ .map-heading{align-items:flex-start;flex-direction:column;gap:4px}
+ #home .map-grid{display:flex;overflow-x:auto;gap:7px;padding:2px 1px 7px;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch}
+ #home .map-option{flex:0 0 138px;scroll-snap-align:start}
+ .home-bottom{grid-template-columns:1fr;gap:8px}
+ .solo-cta{grid-row:2;width:100%;min-height:52px}
+ .room-tools{grid-column:auto;grid-template-columns:minmax(0,1fr) auto auto}
+ .room-btn{padding:8px 9px;font-size:10px}
+ #home .quality-panel{padding:3px 0;gap:6px}
+ #home #qualityHint{display:none}
+}
+</style>
 </head>
 <body><main class="wrap">
 <header class="top"><div><div class="brand">VNXY <span>PET ARENA</span></div><div class="tag">CREATURE BATTLE NETWORK</div></div><div class="status" id="connection">● OFFLINE / SOLO READY</div></header>
-<section class="hero"><div class="tag">WELCOME TO THE ARENA</div><h1>BUILD YOUR TEAM.<br>ENTER THE BATTLE.</h1><p>Pilih monster, buat Room bersama teman, atau tantang AI. Dirancang untuk HP dan desktop.</p></section>
-<section id="home" class="grid">
-<div class="panel"><h2>⚔️ Pilih Monster</h2><p class="muted">Pilih pet yang akan mewakilimu di arena.</p><div class="petgrid" id="petPicker">
-<div class="pet" data-pet="Flarefox"><div class="creature">🦊</div><strong>Flarefox</strong><small>Fire · Balanced</small></div>
-<div class="pet" data-pet="Aquafin"><div class="creature">🐬</div><strong>Aquafin</strong><small>Water · Agile</small></div>
-<div class="pet" data-pet="Mossling"><div class="creature">🐲</div><strong>Mossling</strong><small>Nature · Tank</small></div><div class="pet selected" data-pet="Robot"><div class="creature"><img src="./assets/robot-menu.png" alt="Robot character" loading="eager" onerror="this.style.display='none';this.parentElement.textContent='🤖'"></div><strong>Robot</strong><small>Tech · Prototype</small></div></div>
-<div class="divider"></div><div class="player" style="margin-bottom:12px"><strong>🏆 PROGRES TRAINER</strong><div id="homeProgress" class="muted">Level 1 · 0 XP · 0 koin</div><div id="homeRecord" class="muted">Menang 0 · Kalah 0</div></div><div class="map-panel"><strong>🗺️ PILIH ARENA</strong><p class="muted" style="margin:5px 0 9px">Pilih dunia pertarungan favoritmu.</p><div class="map-grid" id="mapPicker"><button type="button" class="map-option" data-map="sakura"><span class="map-icon">🌸</span><strong>Sakura Garden</strong><small>Japan · Sunset</small></button><button type="button" class="map-option" data-map="volcano"><span class="map-icon">🌋</span><strong>Volcano Core</strong><small>Lava · Ash</small></button><button type="button" class="map-option" data-map="ice"><span class="map-icon">❄️</span><strong>Frozen Citadel</strong><small>Ice · Aurora</small></button><button type="button" class="map-option" data-map="desert"><span class="map-icon">🏜️</span><strong>Desert Ruins</strong><small>Sand · Temple</small></button><button type="button" class="map-option" data-map="cyber"><span class="map-icon">🌌</span><strong>Cyber Nexus</strong><small>Neon · Future</small></button></div><div class="map-selected" id="mapSelected">Arena aktif: Sakura Garden</div></div><div class="quality-panel"><div><strong>⚙️ Grafik</strong><small id="qualityHint">LOW · paling ringan untuk HP</small></div><div class="quality-options"><button type="button" class="quality-btn" data-quality="low">LOW</button><button type="button" class="quality-btn" data-quality="medium">MEDIUM</button><button type="button" class="quality-btn" data-quality="high">HIGH</button></div></div><label>Nama pemain</label><input id="playerName" class="field" maxlength="18" placeholder="Masukkan nama..." value="Player"><div class="actions"><button class="primary" id="soloBtn">Main Solo vs AI</button></div></div>
-<div class="panel"><h2>🌐 Multiplayer Room</h2><p class="muted">Buat Room sebagai host atau bergabung memakai kode teman.</p><label>Room ID / kode teman</label><input id="roomInput" class="field" maxlength="30" placeholder="Contoh: VNXY-4821"><div class="actions"><button class="primary" id="createBtn">＋ Buat Room</button><button id="joinBtn">Gabung Room</button></div><p class="notice">Room memakai koneksi peer-to-peer WebRTC melalui layanan signaling PeerJS publik. Koneksi membutuhkan internet dan layanan signaling pihak ketiga.</p></div>
+<section class="hero home-hero">
+ <div class="home-title"><div class="tag">VNXY CREATURE SELECT</div><h1>BUILD YOUR TEAM.<br>ENTER THE BATTLE.</h1></div>
+ <div class="trainer-mini"><div class="trainer-mini-label">TRAINER PROGRESS</div><strong id="homeProgress">Level 1 · 0 XP · 0 koin</strong><div id="homeRecord">Menang 0 · Kalah 0</div></div>
+</section>
+<section id="home" class="home-screen">
+ <div class="roster-heading"><div><span class="tag">CHOOSE YOUR CHAMPION</span><h2>Pilih Monster</h2></div><div class="roster-note">4 CREATURES · 4 ELEMENTS</div></div>
+ <div class="petgrid" id="petPicker">
+  <div class="pet element-fire" data-pet="Flarefox"><div class="pet-art"><div class="creature">🦊</div></div><div class="pet-copy"><span class="element-label">API · FIRE</span><strong>Flarefox</strong><small>Balanced striker</small><div class="pet-stats"><span>HP <b>100</b></span><span>ATK <b>18</b></span><span>SPD <b>14</b></span></div></div><span class="picked-label">DIPILIH</span></div>
+  <div class="pet element-water" data-pet="Aquafin"><div class="pet-art"><div class="creature">🐬</div></div><div class="pet-copy"><span class="element-label">AIR · WATER</span><strong>Aquafin</strong><small>Agile striker</small><div class="pet-stats"><span>HP <b>90</b></span><span>ATK <b>21</b></span><span>SPD <b>19</b></span></div></div><span class="picked-label">DIPILIH</span></div>
+  <div class="pet element-nature" data-pet="Mossling"><div class="pet-art"><div class="creature">🐲</div></div><div class="pet-copy"><span class="element-label">ALAM · NATURE</span><strong>Mossling</strong><small>Guardian tank</small><div class="pet-stats"><span>HP <b>125</b></span><span>ATK <b>14</b></span><span>SPD <b>9</b></span></div></div><span class="picked-label">DIPILIH</span></div>
+  <div class="pet element-tech selected" data-pet="Robot"><div class="pet-art"><div class="creature"><img src="./assets/robot-menu.png" alt="Robot character" loading="eager" onerror="this.style.display='none';this.parentElement.textContent='🤖'"></div></div><div class="pet-copy"><span class="element-label">TEKNOLOGI · TECH</span><strong>Robot</strong><small>Prototype fighter</small><div class="pet-stats"><span>HP <b>115</b></span><span>ATK <b>19</b></span><span>SPD <b>13</b></span></div></div><span class="picked-label">DIPILIH</span></div>
+ </div>
+ <div class="map-panel home-map"><div class="map-heading"><div><span class="tag">BATTLE ENVIRONMENT</span><strong>🗺️ Pilih Arena</strong></div><span class="map-selected" id="mapSelected">Arena aktif: Sakura Garden</span></div>
+  <div class="map-grid" id="mapPicker">
+   <button type="button" class="map-option" data-map="sakura"><span class="map-icon">🌸</span><strong>Sakura Garden</strong></button>
+   <button type="button" class="map-option" data-map="volcano"><span class="map-icon">🌋</span><strong>Volcano Core</strong></button>
+   <button type="button" class="map-option" data-map="ice"><span class="map-icon">❄️</span><strong>Frozen Realm</strong></button>
+   <button type="button" class="map-option" data-map="desert"><span class="map-icon">🏜️</span><strong>Desert Ruins</strong></button>
+   <button type="button" class="map-option" data-map="cyber"><span class="map-icon">🌌</span><strong>Cyber Grid</strong></button>
+  </div>
+ </div>
+ <div class="home-bottom">
+  <div class="home-player"><label for="playerName">Nama Trainer</label><input id="playerName" class="field" maxlength="18" placeholder="Nama pemain..." value="Player"></div>
+  <button class="primary solo-cta" id="soloBtn">⚔️ Main Solo vs AI</button>
+  <div class="room-tools"><input id="roomInput" class="field" maxlength="30" placeholder="Kode Room"><button class="room-btn" id="createBtn">＋ Buat Room</button><button class="room-btn" id="joinBtn">Gabung</button></div>
+ </div>
+ <div class="home-utility"><div class="quality-panel"><strong>⚙️ Grafik</strong><div class="quality-options"><button type="button" class="quality-btn" data-quality="low">LOW</button><button type="button" class="quality-btn" data-quality="medium">MEDIUM</button><button type="button" class="quality-btn" data-quality="high">HIGH</button></div><small id="qualityHint">MEDIUM · seimbang</small></div></div>
 </section>
 <section id="lobby" class="panel hidden">
 <div class="top"><div><div class="tag">MULTIPLAYER LOBBY</div><h2 id="lobbyTitle">Room</h2></div><button id="leaveBtn">Keluar Room</button></div><div class="roomcode" id="roomCode">----</div><p class="muted">Bagikan Room ID ini kepada teman. Maksimal 4 pemain.</p><div class="players" id="playerList"></div><div class="actions"><button class="primary" id="startBtn">START BATTLE</button><button id="copyBtn">Salin kode Room</button></div><p class="notice" id="hostHint">Host mengontrol dimulainya pertandingan.</p>
@@ -606,7 +734,7 @@ let progress=loadProgress();
 function loadProgress(){try{return Object.assign({level:1,xp:0,coins:0,wins:0,losses:0},JSON.parse(localStorage.getItem(SAVE_KEY)||'{}'))}catch(e){return {level:1,xp:0,coins:0,wins:0,losses:0}}} 
 function saveProgress(){try{localStorage.setItem(SAVE_KEY,JSON.stringify(progress))}catch(e){}} 
 function renderProgress(){const need=progress.level*100;$('homeProgress').textContent='Level '+progress.level+' · '+progress.xp+' XP · '+progress.coins+' koin';$('homeRecord').textContent='Menang '+progress.wins+' · Kalah '+progress.losses;$('battleProgress').textContent='TRAINER LEVEL '+progress.level;$('battleCoins').textContent=progress.coins;$('xpBar').style.width=Math.min(100,progress.xp/need*100)+'%';$('xpText').textContent=progress.xp+' / '+need+' XP menuju Level '+(progress.level+1)} 
-const qualityButtons=[...document.querySelectorAll('[data-quality]')];function renderQuality(){const q=(()=>{try{return localStorage.getItem('vnxy_graphics_quality')}catch(e){return null}})()||(matchMedia('(max-width:700px)').matches?'low':'medium');qualityButtons.forEach(b=>{const on=b.dataset.quality===q;b.classList.toggle('active',on);b.setAttribute('aria-pressed',String(on))});const h=$('qualityHint');if(h)h.textContent=q==='low'?'LOW · paling ringan untuk HP':q==='medium'?'MEDIUM · seimbang antara lancar dan detail':'HIGH · detail lebih tinggi, lebih berat'}qualityButtons.forEach(b=>b.addEventListener('click',()=>{const q=b.dataset.quality;try{localStorage.setItem('vnxy_graphics_quality',q)}catch(e){}if(window.VNXY3D?.setQuality)window.VNXY3D.setQuality(q);renderQuality()}));renderQuality();function grantReward(won){if(!battle||battle.rewarded)return;battle.rewarded=true;if(won){const gained=50+progress.level*10;progress.xp+=gained;progress.coins+=25+progress.level*5;while(progress.xp>=progress.level*100){progress.xp-=progress.level*100;progress.level++;}setLog('🏆 MENANG! +'+gained+' XP dan +'+(25+(progress.level-1)*5)+' koin.');}else{progress.losses++;setLog('💥 Kamu kalah. Coba strategi lain!');}if(won)progress.wins++;saveProgress();renderProgress()}
+const qualityButtons=[...document.querySelectorAll('[data-quality]')];function renderQuality(){const q=(()=>{try{return localStorage.getItem('vnxy_graphics_quality')}catch(e){return null}})()||(matchMedia('(max-width:700px)').matches?'low':'medium');document.body.dataset.graphics=q;qualityButtons.forEach(b=>{const on=b.dataset.quality===q;b.classList.toggle('active',on);b.setAttribute('aria-pressed',String(on))});const h=$('qualityHint');if(h)h.textContent=q==='low'?'LOW · paling ringan untuk HP':q==='medium'?'MEDIUM · seimbang antara lancar dan detail':'HIGH · detail lebih tinggi, lebih berat'}qualityButtons.forEach(b=>b.addEventListener('click',()=>{const q=b.dataset.quality;try{localStorage.setItem('vnxy_graphics_quality',q)}catch(e){}if(window.VNXY3D?.setQuality)window.VNXY3D.setQuality(q);renderQuality()}));renderQuality();function grantReward(won){if(!battle||battle.rewarded)return;battle.rewarded=true;if(won){const gained=50+progress.level*10;progress.xp+=gained;progress.coins+=25+progress.level*5;while(progress.xp>=progress.level*100){progress.xp-=progress.level*100;progress.level++;}setLog('🏆 MENANG! +'+gained+' XP dan +'+(25+(progress.level-1)*5)+' koin.');}else{progress.losses++;setLog('💥 Kamu kalah. Coba strategi lain!');}if(won)progress.wins++;saveProgress();renderProgress()}
 const name=()=>$('playerName').value.trim().slice(0,18)||'Player';
 function status(t){$('connection').textContent='● '+t}
 function show(id){['home','lobby','battle'].forEach(x=>$(x).classList.toggle('hidden',x!==id));document.body.classList.toggle('battle-mode',id==='battle')}
@@ -718,6 +846,6 @@ async function showBattleLoader(roster){const player=roster[0],enemy=roster[1];$
 async function solo(){resetNetwork();mode='solo';const myMax=Math.round(pets[selected].hp*(1+(progress.level-1)*.08));const human={id:'local',name:name(),pet:selected,hp:myMax,maxHp:myMax,energy:0,skillCooldownUntil:0,alive:true};const aiPet=Object.keys(pets).filter(x=>x!==selected)[Math.floor(Math.random()*(Object.keys(pets).length-1))];const enemyLevel=Math.max(1,progress.level+Math.floor(progress.wins/3));const enemyMax=Math.round(pets[aiPet].hp*(1+(enemyLevel-1)*.10));const roster=[human,{id:'ai',name:'Arena AI · Lv.'+enemyLevel,pet:aiPet,hp:enemyMax,maxHp:enemyMax,energy:0,skillCooldownUntil:0,alive:true}];try{await showBattleLoader(roster);battle={roster,turn:0,round:1,finished:false,rewarded:false};document.querySelectorAll('.move').forEach(b=>b.disabled=false);show('battle');$('battleTitle').textContent='Solo vs AI';renderBattle();setLog('Lawanmu adalah '+aiPet+'. Giliranmu!');status('SOLO MODE')}catch(err){hideBattleLoader();status('GAGAL MEMUAT KARAKTER');alert((err?.message||'Persiapan battle gagal.')+'\n\nSilakan coba lagi.');}}
 function leave(){resetNetwork();show('home');status('OFFLINE / SOLO READY')}
 const picker=$('petPicker');picker.addEventListener('click',e=>{const card=e.target.closest('.pet[data-pet]');if(!card||!picker.contains(card))return;e.preventDefault();selected=card.dataset.pet;picker.querySelectorAll('.pet').forEach(x=>{const active=x===card;x.classList.toggle('selected',active);x.setAttribute('aria-pressed',String(active))});status('MONSTER DIPILIH: '+selected.toUpperCase())});picker.querySelectorAll('.pet').forEach(x=>{x.setAttribute('role','button');x.setAttribute('tabindex','0');x.setAttribute('aria-pressed',String(x.dataset.pet===selected));x.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();x.click()}})});
-const mapPicker=$('mapPicker'),MAP_KEY='vnxy_selected_map',mapNames={sakura:'Sakura Garden',volcano:'Volcano Core',ice:'Frozen Citadel',desert:'Desert Ruins',cyber:'Cyber Nexus'};function renderMapPicker(){const active=(()=>{try{return localStorage.getItem(MAP_KEY)||'sakura'}catch(e){return'sakura'}})();mapPicker?.querySelectorAll('[data-map]').forEach(b=>{const on=b.dataset.map===active;b.classList.toggle('active',on);b.setAttribute('aria-pressed',String(on))});$('mapSelected').textContent='Arena aktif: '+(mapNames[active]||mapNames.sakura)}renderMapPicker();mapPicker?.addEventListener('click',e=>{const b=e.target.closest('[data-map]');if(!b)return;try{localStorage.setItem(MAP_KEY,b.dataset.map)}catch(err){}renderMapPicker();$('mapSelected').textContent='Arena dipilih: '+mapNames[b.dataset.map]+' · menerapkan map...';try{if(window.VNXYSetMap(b.dataset.map)){$('mapSelected').textContent='Arena aktif: '+mapNames[b.dataset.map]+' ✓'}}catch(err){console.error('Arena switch failed:',err);$('mapSelected').textContent='Gagal mengganti arena. Coba lagi.'}});renderProgress();$('soloBtn').onclick=()=>{try{solo()}catch(err){console.error('VNXY start battle failed:',err);status('GAGAL MEMULAI BATTLE');alert('Battle gagal dimulai: '+(err?.message||err))}};$('createBtn').onclick=createRoom;$('joinBtn').onclick=joinRoom;$('startBtn').onclick=startBattle;$('leaveBtn').onclick=leave;$('exitBattleBtn').onclick=leave;$('copyBtn').onclick=()=>navigator.clipboard?.writeText(roomId).then(()=>alert('Kode Room disalin: '+roomId)).catch(()=>alert('Kode Room: '+roomId));document.querySelectorAll('.move').forEach(b=>b.onclick=()=>action(b.dataset.move));
+const mapPicker=$('mapPicker'),MAP_KEY='vnxy_selected_map',mapNames={sakura:'Sakura Garden',volcano:'Volcano Core',ice:'Frozen Realm',desert:'Desert Ruins',cyber:'Cyber Grid'};function renderMapPicker(){const active=(()=>{try{return localStorage.getItem(MAP_KEY)||'sakura'}catch(e){return'sakura'}})();mapPicker?.querySelectorAll('[data-map]').forEach(b=>{const on=b.dataset.map===active;b.classList.toggle('active',on);b.setAttribute('aria-pressed',String(on))});$('mapSelected').textContent='Arena aktif: '+(mapNames[active]||mapNames.sakura)}renderMapPicker();mapPicker?.addEventListener('click',e=>{const b=e.target.closest('[data-map]');if(!b)return;try{localStorage.setItem(MAP_KEY,b.dataset.map)}catch(err){}renderMapPicker();$('mapSelected').textContent='Arena dipilih: '+mapNames[b.dataset.map]+' · menerapkan map...';try{if(window.VNXYSetMap(b.dataset.map)){$('mapSelected').textContent='Arena aktif: '+mapNames[b.dataset.map]+' ✓'}}catch(err){console.error('Arena switch failed:',err);$('mapSelected').textContent='Gagal mengganti arena. Coba lagi.'}});renderProgress();$('soloBtn').onclick=()=>{try{solo()}catch(err){console.error('VNXY start battle failed:',err);status('GAGAL MEMULAI BATTLE');alert('Battle gagal dimulai: '+(err?.message||err))}};$('createBtn').onclick=createRoom;$('joinBtn').onclick=joinRoom;$('startBtn').onclick=startBattle;$('leaveBtn').onclick=leave;$('exitBattleBtn').onclick=leave;$('copyBtn').onclick=()=>navigator.clipboard?.writeText(roomId).then(()=>alert('Kode Room disalin: '+roomId)).catch(()=>alert('Kode Room: '+roomId));document.querySelectorAll('.move').forEach(b=>b.onclick=()=>action(b.dataset.move));
 })();
 </script></body></html>
