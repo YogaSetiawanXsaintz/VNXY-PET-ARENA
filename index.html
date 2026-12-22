@@ -425,6 +425,29 @@ body[data-graphics="high"] #home .pet:hover{transform:translateY(-7px);box-shado
 .collection-detail{width:100%;min-height:42px;margin-top:7px;border:1px solid #3c91b4;border-radius:10px;background:#0b263a;color:#bcefff;font-size:10px;font-weight:900;letter-spacing:1px;cursor:pointer}
 @media(max-width:767px){.monster-detail-overlay{padding:10px}.monster-detail-window{grid-template-columns:minmax(0,1fr);gap:10px;padding:13px;max-height:92vh}.monster-detail-visual{min-height:175px;max-height:200px;font-size:105px}.monster-detail-visual img{max-height:190px}.monster-detail-content{padding:2px}.monster-detail-content h2{font-size:26px}.monster-detail-content>p{font-size:12px;margin:8px 0}}
 
+
+/* VNXY lightweight lobby graphics profiles — menu only, safe for low-end Android */
+body[data-graphics="low"] #home .panel,
+body[data-graphics="low"] #home .pet,
+body[data-graphics="low"] #home .map-option,
+body[data-graphics="low"] #home .arena-preview,
+body[data-graphics="low"] #home .solo-cta,
+body[data-graphics="low"] #home .collection-open{
+ box-shadow:none!important;filter:none!important;backdrop-filter:none!important;
+ transition:none!important;
+}
+body[data-graphics="low"] #home .pet-art img{filter:none!important}
+body[data-graphics="low"] #home .pet:before,
+body[data-graphics="low"] #home .pet:after,
+body[data-graphics="low"] #home .arena-preview-art:before,
+body[data-graphics="low"] #home .arena-preview-art:after{animation:none!important;box-shadow:none!important}
+body[data-graphics="medium"] #home .pet,
+body[data-graphics="medium"] #home .map-option{transition:transform .12s ease,border-color .12s ease}
+body[data-graphics="high"] #home .pet-art img{filter:drop-shadow(0 5px 8px #0008)}
+@media(max-width:700px){
+ body[data-graphics="high"] #home .pet.selected{box-shadow:0 0 0 1px #7dffae,0 0 12px #63ff9b44}
+ body[data-graphics="high"] #home .pet:hover{transform:none}
+}
 </style>
 </head>
 <body><main class="wrap">
@@ -658,7 +681,7 @@ function applyQuality(level){
  qualityLevel=['low','medium','high'].includes(level)?level:'low';
  if(!renderer)return qualityLevel;
  const mobile=window.matchMedia('(max-width: 700px)').matches;
- const ratio=qualityLevel==='low'?(mobile?0.7:1):qualityLevel==='medium'?(mobile?0.9:1.25):(mobile?1.15:1.7);
+ const ratio=qualityLevel==='low'?(mobile?0.65:1):qualityLevel==='medium'?(mobile?0.8:1.2):(mobile?1.0:1.6);
  renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,ratio));
  const shadows=qualityLevel==='high'&&!mobile;
  renderer.shadowMap.enabled=shadows;if(keyLight)keyLight.castShadow=shadows;
@@ -933,7 +956,7 @@ let progress=loadProgress();
 function loadProgress(){try{return Object.assign({level:1,xp:0,coins:0,wins:0,losses:0},JSON.parse(localStorage.getItem(SAVE_KEY)||'{}'))}catch(e){return {level:1,xp:0,coins:0,wins:0,losses:0}}} 
 function saveProgress(){try{localStorage.setItem(SAVE_KEY,JSON.stringify(progress))}catch(e){}} 
 function renderProgress(){const need=progress.level*100;$('homeProgress').textContent='Level '+progress.level+' · '+progress.xp+' XP · '+progress.coins+' koin';$('homeRecord').textContent='Menang '+progress.wins+' · Kalah '+progress.losses;$('battleProgress').textContent='TRAINER LEVEL '+progress.level;$('battleCoins').textContent=progress.coins;$('xpBar').style.width=Math.min(100,progress.xp/need*100)+'%';$('xpText').textContent=progress.xp+' / '+need+' XP menuju Level '+(progress.level+1)} 
-const qualityButtons=[...document.querySelectorAll('[data-quality]')];function renderQuality(){const q=(()=>{try{return localStorage.getItem('vnxy_graphics_quality')}catch(e){return null}})()||(matchMedia('(max-width:700px)').matches?'low':'medium');document.body.dataset.graphics=q;qualityButtons.forEach(b=>{const on=b.dataset.quality===q;b.classList.toggle('active',on);b.setAttribute('aria-pressed',String(on))});const h=$('qualityHint');if(h)h.textContent=q==='low'?'LOW · paling ringan untuk HP':q==='medium'?'MEDIUM · seimbang antara lancar dan detail':'HIGH · detail lebih tinggi, lebih berat'}qualityButtons.forEach(b=>b.addEventListener('click',()=>{const q=b.dataset.quality;try{localStorage.setItem('vnxy_graphics_quality',q)}catch(e){}if(window.VNXY3D?.setQuality)window.VNXY3D.setQuality(q);renderQuality()}));renderQuality();function grantReward(won){if(!battle||battle.rewarded)return;battle.rewarded=true;if(won){const gained=50+progress.level*10;progress.xp+=gained;progress.coins+=25+progress.level*5;while(progress.xp>=progress.level*100){progress.xp-=progress.level*100;progress.level++;}setLog('🏆 MENANG! +'+gained+' XP dan +'+(25+(progress.level-1)*5)+' koin.');}else{progress.losses++;setLog('💥 Kamu kalah. Coba strategi lain!');}if(won)progress.wins++;saveProgress();renderProgress()}
+const qualityButtons=[...document.querySelectorAll('[data-quality]')];function renderQuality(){const q=(()=>{try{return localStorage.getItem('vnxy_graphics_quality')}catch(e){return null}})()||(matchMedia('(max-width:700px)').matches?'low':'medium');document.body.dataset.graphics=q;qualityButtons.forEach(b=>{const on=b.dataset.quality===q;b.classList.toggle('active',on);b.setAttribute('aria-pressed',String(on))});const h=$('qualityHint');if(h)h.textContent=q==='low'?'LOW · paling ringan untuk HP':q==='medium'?'MEDIUM · seimbang': 'HIGH · visual maksimal, HP lebih bekerja'}qualityButtons.forEach(b=>b.addEventListener('click',()=>{const q=b.dataset.quality;try{localStorage.setItem('vnxy_graphics_quality',q)}catch(e){}if(window.VNXY3D?.setQuality)window.VNXY3D.setQuality(q);renderQuality()}));renderQuality();function grantReward(won){if(!battle||battle.rewarded)return;battle.rewarded=true;if(won){const gained=50+progress.level*10;progress.xp+=gained;progress.coins+=25+progress.level*5;while(progress.xp>=progress.level*100){progress.xp-=progress.level*100;progress.level++;}setLog('🏆 MENANG! +'+gained+' XP dan +'+(25+(progress.level-1)*5)+' koin.');}else{progress.losses++;setLog('💥 Kamu kalah. Coba strategi lain!');}if(won)progress.wins++;saveProgress();renderProgress()}
 const name=()=>$('playerName').value.trim().slice(0,18)||'Player';
 function status(t){$('connection').textContent='● '+t}
 function show(id){['home','lobby','battle'].forEach(x=>$(x).classList.toggle('hidden',x!==id));document.body.classList.toggle('battle-mode',id==='battle')}
