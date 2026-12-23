@@ -727,6 +727,81 @@ body:not(.battle-mode)>.wrap>.top{background:linear-gradient(100deg,#073778,#0d7
 
 /* Corrected RPG screen visibility and layout */
 .rpg-shell{display:grid;grid-template-columns:118px minmax(0,1fr);gap:12px;min-height:calc(100vh - 110px)}.rpg-sidebar{display:flex;flex-direction:column;gap:9px;padding:12px 8px;border:1px solid #53ddff;border-radius:16px;background:linear-gradient(180deg,#073a82,#03183e);align-self:start;position:sticky;top:8px}.rpg-side-brand{text-align:center;color:#65eaff;font-size:21px;font-weight:1000;padding:8px}.rpg-side-brand strong,.rpg-side-brand small{display:block}.rpg-side-brand small{font-size:8px;letter-spacing:1px}.rpg-tab{display:flex;align-items:center;gap:8px;padding:11px 8px;border:1px solid #4bbce9;border-radius:11px;background:linear-gradient(145deg,#1269b4,#08265a);color:#fff;font-weight:900;cursor:pointer}.rpg-tab b{font-size:21px}.rpg-tab.active{background:linear-gradient(#ffe36a,#ff9f00);color:#402700;border-color:#fff2a2;box-shadow:0 0 15px #ffb92c}.rpg-screen-area{min-width:0}.rpg-screen{display:none;min-width:0}.rpg-screen.active{display:flex;flex-direction:column;gap:12px}.rpg-hud .vnxy-wallet{margin:8px 0;background:linear-gradient(90deg,#0758a5,#092d70);border:1px solid #55dfff;border-radius:13px;padding:10px 14px}.rpg-screen #home{margin:0}.rpg-screen #home .petgrid{grid-template-columns:repeat(6,minmax(0,1fr))!important}.rpg-screen #adventureSection,.rpg-screen #shopSection,.rpg-screen #upgradeNotice{margin:0;min-height:calc(100vh - 155px);padding:20px;border-radius:17px;background:linear-gradient(145deg,#0b438b,#04183f)!important;border:1px solid #53dcff!important}.rpg-screen #adventureSection .vnxy-stage-grid{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:14px}.rpg-screen #adventureSection .vnxy-stage{min-height:260px;justify-content:flex-end;background:linear-gradient(155deg,#2789bb,#0a356c 55%,#06183c)!important;border:1px solid #65dfff!important}.rpg-screen #adventureSection .vnxy-stage .art{font-size:clamp(65px,8vw,115px);text-align:center;padding:38px 8px}.rpg-screen #shopSection .vnxy-shop-grid{grid-template-columns:repeat(5,minmax(0,1fr))!important;gap:12px}.rpg-screen #upgradeNotice{background:radial-gradient(ellipse at 35% 50%,#1263a7,#04183f 75%)!important}.rpg-screen #upgradeNotice h3{font-size:clamp(24px,3vw,40px)}.rpg-screen .home-command{grid-template-columns:1fr 1fr}.rpg-screen .home-command-card{background:linear-gradient(145deg,#0b58a2,#061b48);border:1px solid #55dcff;border-radius:15px}@media(max-width:850px){.rpg-shell{grid-template-columns:74px minmax(0,1fr);gap:7px}.rpg-tab{justify-content:center;padding:9px 3px}.rpg-tab span{display:none}.rpg-side-brand{font-size:15px}.rpg-screen #home .petgrid{grid-template-columns:repeat(3,minmax(0,1fr))!important}}@media(max-width:620px){.rpg-shell{grid-template-columns:1fr}.rpg-sidebar{position:sticky;top:0;z-index:50;flex-direction:row;justify-content:space-around;padding:5px;gap:3px}.rpg-side-brand{display:none}.rpg-tab{flex:1;flex-direction:column;gap:1px;font-size:8px;padding:5px 2px}.rpg-tab span{display:block}.rpg-tab b{font-size:17px}.rpg-screen #home .petgrid{grid-template-columns:repeat(2,minmax(0,1fr))!important}.rpg-screen .home-command{grid-template-columns:1fr}.rpg-screen #adventureSection .vnxy-stage-grid,.rpg-screen #shopSection .vnxy-shop-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}}@media(max-width:900px) and (orientation:landscape){.rpg-shell{grid-template-columns:76px minmax(0,1fr)}.rpg-screen #home .petgrid{grid-template-columns:repeat(6,minmax(0,1fr))!important}.rpg-screen #home .pet{min-height:140px!important}.rpg-screen #adventureSection .vnxy-stage-grid,.rpg-screen #shopSection .vnxy-shop-grid{grid-template-columns:repeat(3,minmax(0,1fr))!important}}
+
+/* VNXY HOME LOBBY V2 — real showcase composition, home-only */
+@media (min-width:901px){
+ body:not(.battle-mode)>.wrap{max-width:1500px;padding:16px 30px 28px}
+ body:not(.battle-mode)>.wrap>.top{padding:8px 14px;border:1px solid #398bc0;border-radius:16px;background:linear-gradient(100deg,#0d3960,#09203e 55%,#123c68);box-shadow:0 8px 26px #001b3b66}
+ .home-hero{min-height:100px;padding:8px 260px 10px}
+ .home-hero h1{font-size:clamp(30px,3vw,42px)}
+ .trainer-mini{right:10px;top:5px;min-width:225px;background:linear-gradient(145deg,#0e4b7c,#08254a);border-color:#55c9ff;box-shadow:0 8px 24px #001b3b66}
+ .home-command{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(290px,.85fr);gap:14px;margin:4px 0 18px}
+ .home-command-card{min-height:155px;padding:17px 20px;border-radius:18px;background:linear-gradient(145deg,#0c4f88,#08264d 68%,#071b39);border:1px solid #48bfff;box-shadow:0 12px 28px #00152d77}
+ .home-command-card h3{font-size:21px;margin:7px 0}
+ .home-screen{gap:12px}
+ #home .petgrid{grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:minmax(205px,auto);gap:12px}
+ #home .pet{min-height:205px;padding:12px;background:linear-gradient(145deg,#174b79,#0b2850 62%,#081b38);border:1px solid #398bc0;opacity:.94;box-shadow:0 8px 20px #00152b66}
+ #home .pet.selected{grid-column:span 2;grid-row:span 2;min-height:430px;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(145px,.85fr);align-items:center;gap:14px;padding:17px;border:2px solid #8af5ff;background:radial-gradient(ellipse at 30% 40%,#258dcc77,transparent 58%),linear-gradient(145deg,#155b91,#092b57 70%,#071b3a);box-shadow:0 0 0 2px #36baff33,0 18px 38px #00152d99,0 0 32px #29bfff33}
+ #home .pet.selected .pet-art{height:100%;min-height:365px;margin:0;border:1px solid #a3edff66;background:radial-gradient(ellipse at 50% 55%,#5bd9ff55,transparent 68%);border-radius:16px}
+ #home .pet.selected .pet-art .creature{font-size:clamp(130px,15vw,220px)}
+ #home .pet.selected .pet-art img{max-height:350px}
+ #home .pet.selected .pet-copy{align-self:center;gap:8px}
+ #home .pet.selected .pet-copy strong{font-size:clamp(27px,3vw,40px)}
+ #home .pet.selected .pet-copy small{font-size:13px}
+ #home .pet.selected .pet-stats{display:grid;grid-template-columns:1fr;gap:8px;margin-top:14px;padding-top:13px}
+ #home .pet.selected .pet-stats span{font-size:12px}
+ #home .pet.selected .pet-stats b{font-size:15px}
+ #home .pet.selected .picked-label{top:16px;right:16px}
+ #home .pet:not(.selected) .pet-art{height:125px;margin-bottom:7px}
+ #home .pet:not(.selected) .pet-art img{max-height:118px}
+ #home .pet:not(.selected) .pet-copy strong{font-size:17px}
+ #home .pet:not(.selected) .pet-stats{margin-top:6px;padding-top:6px}
+ #home .roster-heading h2{font-size:25px;color:#f1fbff}
+ #home .collection-open{background:linear-gradient(120deg,#0879ad,#0b4e8b);border-color:#62d9ff}
+}
+@media (min-width:621px) and (max-width:900px){
+ .home-command{grid-template-columns:1.1fr .9fr;gap:9px}
+ #home .petgrid{grid-template-columns:repeat(3,minmax(0,1fr))!important}
+ #home .pet.selected{grid-column:span 2;grid-row:span 2;min-height:350px;display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:8px}
+ #home .pet.selected .pet-art{height:100%;min-height:290px}
+ #home .pet.selected .pet-art img{max-height:270px}
+}
+@media (max-width:620px){
+ .home-hero{padding:8px 0 12px;min-height:0}
+ .home-title{text-align:left}
+ .home-title h1{font-size:clamp(22px,6vw,30px)}
+ .home-command{display:grid;grid-template-columns:1fr;gap:9px;margin:2px 0 12px}
+ .home-command-card{padding:12px 14px;border-radius:15px;background:linear-gradient(145deg,#12558b,#09264b);border-color:#368fca}
+ .home-command-card h3{font-size:16px;margin:5px 0}
+ .home-command-card p{font-size:11px;line-height:1.4;margin:5px 0}
+ .home-screen{gap:10px}
+ #home .petgrid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:8px}
+ #home .pet{min-height:205px;background:linear-gradient(145deg,#164777,#09264b 72%,#071b38);border-color:#3379aa}
+ #home .pet.selected{grid-column:1/-1;min-height:190px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;gap:8px;padding:10px;border:2px solid #83edff;background:radial-gradient(ellipse at 30% 45%,#238acb66,transparent 65%),linear-gradient(145deg,#155b91,#08284f)}
+ #home .pet.selected .pet-art{height:165px;min-height:0;margin:0}
+ #home .pet.selected .pet-art .creature{font-size:clamp(78px,23vw,130px)}
+ #home .pet.selected .pet-art img{max-height:155px}
+ #home .pet.selected .pet-copy strong{font-size:21px}
+ #home .pet.selected .pet-stats{display:grid;grid-template-columns:1fr;gap:3px;margin-top:7px;padding-top:6px}
+ #home .pet.selected .pet-stats span{font-size:9px}
+ #home .pet.selected .pet-stats b{font-size:10px}
+ #home .pet:not(.selected) .pet-art{height:108px}
+ #home .pet:not(.selected) .pet-art img{max-height:100px}
+ #home .roster-heading{align-items:center}
+ #home .roster-heading h2{font-size:19px}
+ #home .roster-note{display:none}
+}
+@media (max-width:620px) and (orientation:landscape){
+ body:not(.battle-mode)>.wrap{padding:8px 12px}
+ .home-hero{padding:4px 0 7px}
+ .home-command{grid-template-columns:1.1fr .9fr}
+ #home .petgrid{grid-template-columns:repeat(4,minmax(0,1fr))!important}
+ #home .pet.selected{grid-column:span 2;grid-row:span 2;min-height:260px}
+ #home .pet.selected .pet-art{height:235px}
+ #home .pet:not(.selected){min-height:125px}
+ #home .pet:not(.selected) .pet-art{height:70px}
+}
+
 </style>
 </head>
 <body><main class="wrap">
