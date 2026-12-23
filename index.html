@@ -2480,7 +2480,7 @@ import { GLTFLoader } from 'https://cdn.jsdelivr.net/npm/three@0.160.0/examples/
   const quality=qualityNow();
   scene=new THREE.Scene();
   camera=new THREE.PerspectiveCamera(31,Math.max(1,el.clientWidth)/Math.max(1,el.clientHeight),.1,100);
-  camera.position.set(0,2.55,7.15);camera.lookAt(0,.95,0);
+  camera.position.set(0,2.45,6.55);camera.lookAt(0,.98,0);
   renderer=new THREE.WebGLRenderer({canvas:cv,alpha:true,antialias:quality==='high',powerPreference:'high-performance'});
   renderer.setClearColor(0x000000,0);renderer.outputColorSpace=THREE.SRGBColorSpace;
   renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.18;
@@ -2493,11 +2493,11 @@ import { GLTFLoader } from 'https://cdn.jsdelivr.net/npm/three@0.160.0/examples/
   const rim=new THREE.DirectionalLight(0xffffff,1.0);rim.position.set(0,4,5);scene.add(rim);
   // Platform is a real 3D mesh in the same scene as the selected GLB.
   const group=new THREE.Group();
-  const base=new THREE.Mesh(new THREE.CylinderGeometry(1.34,1.34,.12,96),new THREE.MeshStandardMaterial({color:0x087bc4,metalness:.62,roughness:.25,emissive:0x075d9a,emissiveIntensity:.45}));
+  const base=new THREE.Mesh(new THREE.CylinderGeometry(1.08,1.08,.12,96),new THREE.MeshStandardMaterial({color:0x087bc4,metalness:.62,roughness:.25,emissive:0x075d9a,emissiveIntensity:.45}));
   base.position.y=.0;base.castShadow=true;base.receiveShadow=true;group.add(base);
-  const top=new THREE.Mesh(new THREE.CylinderGeometry(1.23,1.28,.025,96),new THREE.MeshStandardMaterial({color:0xbdf8ff,metalness:.5,roughness:.2,emissive:0x39cfff,emissiveIntensity:.75}));
+  const top=new THREE.Mesh(new THREE.CylinderGeometry(.99,1.04,.025,96),new THREE.MeshStandardMaterial({color:0xbdf8ff,metalness:.5,roughness:.2,emissive:0x39cfff,emissiveIntensity:.75}));
   top.position.y=.072;group.add(top);
-  const ring=new THREE.Mesh(new THREE.TorusGeometry(1.29,.035,12,96),new THREE.MeshStandardMaterial({color:0xc5fbff,metalness:.45,roughness:.18,emissive:0x43dfff,emissiveIntensity:1.2}));
+  const ring=new THREE.Mesh(new THREE.TorusGeometry(1.02,.03,12,96),new THREE.MeshStandardMaterial({color:0xc5fbff,metalness:.45,roughness:.18,emissive:0x43dfff,emissiveIntensity:1.2}));
   ring.rotation.x=Math.PI/2;ring.position.y=.09;group.add(ring);
   const glow=new THREE.PointLight(0x55dfff,1.6,4);glow.position.set(0,.5,0);group.add(glow);
   scene.add(group);platform=group;
@@ -2531,7 +2531,7 @@ import { GLTFLoader } from 'https://cdn.jsdelivr.net/npm/three@0.160.0/examples/
    if(mine!==loadToken||!isHome()){loaded.traverse(o=>{if(o.isMesh){o.geometry?.dispose?.();if(o.material){const mats=Array.isArray(o.material)?o.material:[o.material];mats.forEach(m=>m?.dispose?.())}}});return}
    const bounds=new THREE.Box3().setFromObject(loaded);
    const size=bounds.getSize(new THREE.Vector3()),center=bounds.getCenter(new THREE.Vector3());
-   const scale=2.35/Math.max(size.y,.0001),platformTop=.085;
+   const targetHeight=2.15,targetFootprint=1.62;const horizontal=Math.max(size.x,size.z,.0001);const scale=Math.min(targetHeight/Math.max(size.y,.0001),targetFootprint/horizontal),platformTop=.085;
    loaded.scale.setScalar(scale);
    loaded.position.set(-center.x*scale,platformTop-bounds.min.y*scale,-center.z*scale);
    loaded.updateMatrixWorld(true);
@@ -2563,19 +2563,18 @@ import { GLTFLoader } from 'https://cdn.jsdelivr.net/npm/three@0.160.0/examples/
  function onMove(e){
   if(!dragging||pointerId!==e.pointerId||!modelRoot)return;
   const dx=e.clientX-lastX;lastX=e.clientX;
-  modelRoot.rotation.y+=dx*.012;velocity=dx*.018;
+  modelRoot.rotation.y+=dx*.022;velocity=dx*.026;
   console.log('[VNXY HOME] rotation.y =',modelRoot.rotation.y);
   if(!hasRotated){hasRotated=true;hint()?.classList.add('is-hidden')}
   e.preventDefault();
  }
  function onUp(e){
-  if(pointerId!==e.pointerId)return;
-  try{canvas()?.releasePointerCapture(e.pointerId)}catch(_){}
+  if(pointerId===null||pointerId!==e.pointerId)return;
   pointerId=null;dragging=false;canvas()?.classList.remove('vnxy-home-dragging');
  }
  function bind(){
   const cv=canvas();if(!cv||cv.dataset.vnxyBound)return;cv.dataset.vnxyBound='1';
-  cv.addEventListener('pointerdown',onDown);cv.addEventListener('pointermove',onMove);cv.addEventListener('pointerup',onUp);cv.addEventListener('pointercancel',onUp);cv.addEventListener('lostpointercapture',onUp);
+  cv.addEventListener('pointerdown',onDown);window.addEventListener('pointermove',onMove,{passive:false});window.addEventListener('pointerup',onUp);window.addEventListener('pointercancel',onUp);cv.addEventListener('lostpointercapture',onUp);
  }
  window.addEventListener('vnxy-home-character-change',e=>{if(isHome())loadActive(e.detail?.name||'')});
  document.addEventListener('click',e=>{if(e.target.closest('.rpg-tab[data-screen]'))setTimeout(sync,0)});
