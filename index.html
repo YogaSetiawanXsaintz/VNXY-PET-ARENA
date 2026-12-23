@@ -481,6 +481,16 @@ body[data-graphics="high"] #home .pet-art img{filter:drop-shadow(0 5px 8px #0008
  body[data-graphics="high"] #home .pet.selected{box-shadow:0 0 0 1px #7dffae,0 0 12px #63ff9b44}
  body[data-graphics="high"] #home .pet:hover{transform:none}
 }
+
+/* GLB detail viewer: only created when a character detail is opened. */
+.monster-detail-visual{position:relative;min-height:320px;height:clamp(260px,42vh,430px);display:block;touch-action:pan-y;overflow:hidden}
+.monster-detail-visual canvas{display:block;width:100%;height:100%;touch-action:none;outline:none}
+.detail-viewer-loading{position:absolute;inset:0;display:grid;place-items:center;color:#8deaff;font-size:11px;letter-spacing:1.5px;text-align:center;padding:20px}
+.collection-art{width:100%;padding:0;display:grid;place-items:center;cursor:pointer;appearance:none}
+.collection-art:focus-visible{outline:2px solid var(--cyan);outline-offset:3px}
+.collection-art .collection-art-inner{pointer-events:none}
+.collection-art .preview-hint{font-size:8px}
+@media(max-width:767px){.monster-detail-visual{height:clamp(240px,38vh,340px);min-height:240px;max-height:none}}
 </style>
 </head>
 <body><main class="wrap">
@@ -524,7 +534,7 @@ body[data-graphics="high"] #home .pet-art img{filter:drop-shadow(0 5px 8px #0008
    <div class="collection-foot"><span>DATA TERSIMPAN OTOMATIS DI PERANGKAT INI</span><button type="button" id="collectionBackBtn">← KEMBALI KE ARENA</button></div>
   </div>
  </div>
-<div class="monster-detail-overlay hidden" id="monsterDetailModal" role="dialog" aria-modal="true" aria-labelledby="monsterDetailName"><div class="monster-detail-window"><button id="closeMonsterDetail" class="monster-detail-close" type="button" aria-label="Tutup detail">✕</button><div id="monsterDetailVisual" class="monster-detail-visual">🦊</div><div class="monster-detail-content"><span id="monsterDetailElement" class="tag"></span><h2 id="monsterDetailName"></h2><strong id="monsterDetailRarity"></strong><p id="monsterDetailDesc"></p><div id="monsterDetailStats" class="monster-detail-stats"></div><div class="monster-detail-lore"><b>IDENTITY</b><p id="monsterDetailIdentity"></p></div><button id="monsterDetailSelect" class="monster-detail-select" type="button">PILIH MONSTER</button></div></div></div>
+<div class="monster-detail-overlay hidden" id="monsterDetailModal" role="dialog" aria-modal="true" aria-labelledby="monsterDetailName"><div class="monster-detail-window"><button id="closeMonsterDetail" class="monster-detail-close" type="button" aria-label="Tutup detail">✕</button><div id="monsterDetailVisual" class="monster-detail-visual"><div class="detail-viewer-loading">MEMUAT MODEL 3D...</div></div><div class="monster-detail-content"><span id="monsterDetailElement" class="tag"></span><h2 id="monsterDetailName"></h2><strong id="monsterDetailRarity"></strong><p id="monsterDetailDesc"></p><div id="monsterDetailStats" class="monster-detail-stats"></div><div class="monster-detail-lore"><b>IDENTITY</b><p id="monsterDetailIdentity"></p></div><button id="monsterDetailSelect" class="monster-detail-select" type="button">PILIH MONSTER</button></div></div></div>
 </section>
 <section id="lobby" class="panel hidden">
 <div class="top"><div><div class="tag">MULTIPLAYER LOBBY</div><h2 id="lobbyTitle">Room</h2></div><button id="leaveBtn">Keluar Room</button></div><div class="roomcode" id="roomCode">----</div><p class="muted">Bagikan Room ID ini kepada teman. Maksimal 4 pemain.</p><div class="players" id="playerList"></div><div class="actions"><button class="primary" id="startBtn">START BATTLE</button><button id="copyBtn">Salin kode Room</button></div><p class="notice" id="hostHint">Host mengontrol dimulainya pertandingan.</p>
@@ -1173,10 +1183,11 @@ function openMonsterDetail(n){
  activeDetailPet=n;$('monsterDetailElement').textContent=m.element;$('monsterDetailName').textContent=n.toUpperCase();
  $('monsterDetailRarity').textContent=m.rarity;$('monsterDetailDesc').textContent=m.desc;$('monsterDetailIdentity').textContent=m.identity;
  $('monsterDetailStats').innerHTML='<div><small>HEALTH</small><b>'+p.hp+'</b></div><div><small>ATTACK</small><b>'+p.attack+'</b></div><div><small>SPEED</small><b>'+meta.speed+'</b></div>'+(p.defense?'<div><small>DEFENSE</small><b>'+p.defense+'</b></div>':'');
- const v=$('monsterDetailVisual');v.innerHTML=n==='Pyro'?'<img src="./assets/pyro-menu.png" alt="PYRO" onerror="this.replaceWith(document.createTextNode(\'🔥\'))">':n==='Robot'?'<img src="./assets/robot-menu.png" alt="Robot" onerror="this.replaceWith(document.createTextNode(\'🤖\'))">':n==='FROSTVNXY'?'<img src="./assets/frostvnxy-menu.png" alt="FROSTVNXY" onerror="this.replaceWith(document.createTextNode(\'❄️\'))">':m.emoji;
+ const v=$('monsterDetailVisual');v.innerHTML='<div class="detail-viewer-loading">MEMUAT MODEL GLB...</div>';
  monsterDetailModal.classList.remove('hidden');document.body.style.overflow='hidden';
+ if(window.VNXYShowDetailGLB)window.VNXYShowDetailGLB(n,v);
 }
-function closeMonsterDetail(){monsterDetailModal.classList.add('hidden');document.body.style.overflow=collectionModal.classList.contains('hidden')?'':'hidden'}
+function closeMonsterDetail(){monsterDetailModal.classList.add('hidden');if(window.VNXYHideDetailGLB)window.VNXYHideDetailGLB();document.body.style.overflow=collectionModal.classList.contains('hidden')?'':'hidden'}
 $('closeMonsterDetail').addEventListener('click',closeMonsterDetail);
 monsterDetailModal.addEventListener('click',e=>{if(e.target===monsterDetailModal)closeMonsterDetail()});
 $('monsterDetailSelect').addEventListener('click',()=>{const c=picker.querySelector('[data-pet="'+activeDetailPet+'"]');if(c)c.click();closeMonsterDetail();if(!collectionModal.classList.contains('hidden'))closeCollection()});
@@ -1193,17 +1204,12 @@ function renderCollection(){
   const p=pets[m.name],rig=rigStatus[m.name]||'MODEL 3D BELUM ADA';
   const art=m.name==='Pyro'?'<img draggable="false" src="./assets/pyro-menu.png" alt="PYRO" onerror="this.replaceWith(document.createTextNode(\'🔥\'))">':m.name==='Robot'?'<img draggable="false" src="./assets/robot-menu.png" alt="Robot" onerror="this.replaceWith(document.createTextNode(\'🤖\'))">':m.name==='FROSTVNXY'?'<img draggable="false" src="./assets/frostvnxy-menu.png" alt="FROSTVNXY" onerror="this.replaceWith(document.createTextNode(\'❄️\'))">':m.emoji;
   const isSelected=selected===m.name;
-  return '<article class="collection-card '+m.type+(isSelected?' is-selected':'')+'"><div class="collection-art" data-preview-pet="'+m.name+'" role="img" aria-label="Geser untuk memutar preview '+m.name+'"><div class="collection-art-inner">'+art+'</div><span class="preview-hint">↔ 360° PREVIEW</span></div><div class="collection-info"><span class="element-label">'+m.element+'</span><strong>'+m.name+'</strong><div class="collection-meta"><span>'+m.rarity+'</span><span>LEVEL '+progress.level+'</span></div><div class="collection-status"><span class="rig-status '+(rig==='RIGGED'?'rigged':'not-rigged')+'">● '+rig+'</span><span class="owned-status">OWNED</span></div><div class="collection-stats"><span>HP <b>'+p.hp+'</b></span><span>ATK <b>'+p.attack+'</b></span><span>SPD <b>'+m.speed+'</b></span>'+(p.defense?'<span>DEF <b>'+p.defense+'</b></span>':'')+'</div><div class="muted" style="font-size:9px;margin-top:5px">'+m.role+'</div><div class="collection-card-actions"><button type="button" class="collection-detail" data-detail-pet="'+m.name+'">DETAIL</button><button type="button" class="collection-select" data-collection-pet="'+m.name+'">'+(isSelected?'✓ TERPILIH':'PILIH KARAKTER')+'</button></div></div></article>';
+  return '<article class="collection-card '+m.type+(isSelected?' is-selected':'')+'"><button type="button" class="collection-art" data-detail-pet="'+m.name+'" aria-label="Lihat model 3D '+m.name+'"><div class="collection-art-inner">'+art+'</div><span class="preview-hint">◉ LIHAT MODEL GLB</span></button><div class="collection-info"><span class="element-label">'+m.element+'</span><strong>'+m.name+'</strong><div class="collection-meta"><span>'+m.rarity+'</span><span>LEVEL '+progress.level+'</span></div><div class="collection-status"><span class="rig-status '+(rig==='RIGGED'?'rigged':'not-rigged')+'">● '+rig+'</span><span class="owned-status">OWNED</span></div><div class="collection-stats"><span>HP <b>'+p.hp+'</b></span><span>ATK <b>'+p.attack+'</b></span><span>SPD <b>'+m.speed+'</b></span>'+(p.defense?'<span>DEF <b>'+p.defense+'</b></span>':'')+'</div><div class="muted" style="font-size:9px;margin-top:5px">'+m.role+'</div><div class="collection-card-actions"><button type="button" class="collection-detail" data-detail-pet="'+m.name+'">DETAIL</button><button type="button" class="collection-select" data-collection-pet="'+m.name+'">'+(isSelected?'✓ TERPILIH':'PILIH KARAKTER')+'</button></div></div></article>';
  }).join('');
  collectionGrid.querySelectorAll('[data-detail-pet]').forEach(btn=>{btn.addEventListener('click',e=>{e.preventDefault();e.stopPropagation();openMonsterDetail(btn.dataset.detailPet)})});
- // Lightweight pointer-driven 3D tilt: no WebGL renderer or extra model downloads in the collection menu.
- collectionGrid.querySelectorAll('[data-preview-pet]').forEach(stage=>{
-  const inner=stage.querySelector('.collection-art-inner');let dragging=false,lastX=0,rotation=0;
-  stage.addEventListener('pointerdown',e=>{dragging=true;lastX=e.clientX;stage.setPointerCapture?.(e.pointerId);stage.classList.add('dragging')});
-  stage.addEventListener('pointermove',e=>{if(!dragging)return;const dx=e.clientX-lastX;lastX=e.clientX;rotation=((rotation+dx*.85)%360+360)%360;inner.style.transform='perspective(420px) rotateY('+rotation+'deg) rotateX(5deg)'});
-  const stop=()=>{dragging=false;stage.classList.remove('dragging')};
-  stage.addEventListener('pointerup',stop);stage.addEventListener('pointercancel',stop);stage.addEventListener('lostpointercapture',stop);
- });
+ // Tapping the character artwork opens its GLB detail viewer; it never selects the character.
+ collectionGrid.querySelectorAll('.collection-art[data-detail-pet]').forEach(btn=>{btn.addEventListener('click',e=>{e.preventDefault();e.stopPropagation();openMonsterDetail(btn.dataset.detailPet)})});
+
 }
 function openCollection(){renderCollection();collectionModal.classList.remove('hidden');document.body.style.overflow='hidden'}
 function closeCollection(){collectionModal.classList.add('hidden');document.body.style.overflow=''}
@@ -1214,4 +1220,27 @@ collectionModal.addEventListener('click',e=>{if(e.target===collectionModal)close
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!collectionModal.classList.contains('hidden'))closeCollection()});
 const mapPicker=$('mapPicker'),MAP_KEY='vnxy_selected_map',mapNames={sakura:'Sakura Garden',volcano:'Volcano Core',ice:'Frozen Realm',desert:'Desert Ruins',cyber:'Cyber Grid'},arenaInfo={sakura:{icon:'🌸',desc:'Taman sakura yang tenang dengan kelopak beterbangan. Arena seimbang untuk pertarungan pertama.',tags:['🌿 NATURE','⚖️ BALANCED','☀️ CLEAR']},volcano:{icon:'🌋',desc:'Kawah vulkanik dengan aliran lava dan bebatuan panas. Atmosfer agresif dan penuh energi.',tags:['🔥 FIRE','🌡️ HOT ZONE','🌋 VOLCANIC']},ice:{icon:'❄️',desc:'Benteng es dengan kristal beku dan kabut dingin. Lanskap biru yang tajam dan misterius.',tags:['❄️ ICE','💨 FROST','🌌 MYSTIC']},desert:{icon:'🏜️',desc:'Reruntuhan kuno di tengah gurun pasir. Pilar batu dan pasir keemasan membentuk arena klasik.',tags:['🏜️ DESERT','🪨 ANCIENT','☀️ DRY']},cyber:{icon:'🌌',desc:'Grid digital futuristik dengan cahaya neon dan energi teknologi. Markas pertarungan cyber.',tags:['⚡ TECH','💠 DIGITAL','🌃 NEON']}};function renderMapPicker(){const active=(()=>{try{return localStorage.getItem(MAP_KEY)||'sakura'}catch(e){return'sakura'}})(),info=arenaInfo[active]||arenaInfo.sakura;mapPicker?.querySelectorAll('[data-map]').forEach(b=>{const on=b.dataset.map===active;b.classList.toggle('active',on);b.setAttribute('aria-pressed',String(on))});$('mapSelected').textContent='Arena aktif: '+(mapNames[active]||mapNames.sakura);$('arenaPreview').dataset.arena=active;$('arenaPreviewIcon').textContent=info.icon;$('arenaPreviewName').textContent=(mapNames[active]||mapNames.sakura).toUpperCase();$('arenaPreviewDesc').textContent=info.desc;$('arenaPreviewTags').innerHTML=info.tags.map(t=>'<span>'+t+'</span>').join('');$('arenaPreviewStatus').textContent='READY ✓'}renderMapPicker();mapPicker?.addEventListener('click',e=>{const b=e.target.closest('[data-map]');if(!b)return;try{localStorage.setItem(MAP_KEY,b.dataset.map)}catch(err){}renderMapPicker();$('mapSelected').textContent='Arena dipilih: '+mapNames[b.dataset.map]+' · menerapkan map...';try{if(window.VNXYSetMap(b.dataset.map)){$('mapSelected').textContent='Arena aktif: '+mapNames[b.dataset.map]+' ✓'}}catch(err){console.error('Arena switch failed:',err);$('mapSelected').textContent='Gagal mengganti arena. Coba lagi.'}});renderProgress();$('soloBtn').onclick=()=>{try{solo()}catch(err){console.error('VNXY start battle failed:',err);status('GAGAL MEMULAI BATTLE');alert('Battle gagal dimulai: '+(err?.message||err))}};$('createBtn').onclick=createRoom;$('joinBtn').onclick=joinRoom;$('startBtn').onclick=startBattle;$('leaveBtn').onclick=leave;$('exitBattleBtn').onclick=leave;$('copyBtn').onclick=()=>navigator.clipboard?.writeText(roomId).then(()=>alert('Kode Room disalin: '+roomId)).catch(()=>alert('Kode Room: '+roomId));document.querySelectorAll('.move').forEach(b=>b.onclick=()=>action(b.dataset.move));
 })();
-</script></body></html>
+</script>
+<script type="module">
+import * as THREE from 'three';
+import {GLTFLoader} from 'https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/loaders/GLTFLoader.js';
+import {OrbitControls} from 'https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/controls/OrbitControls.js';
+(()=>{
+ const paths={Pyro:'./assets/pyro-rigged.glb',Robot:'./assets/robot-rigged.glb',FROSTVNXY:'./assets/frostvnxy.glb'};
+ let renderer=null,scene=null,camera=null,controls=null,frame=0,resizeObserver=null,currentToken=0;
+ const loader=new GLTFLoader();
+ function dispose(){currentToken++;if(frame)cancelAnimationFrame(frame);frame=0;if(resizeObserver){resizeObserver.disconnect();resizeObserver=null}if(controls){controls.dispose();controls=null}if(renderer){renderer.dispose();renderer.forceContextLoss();renderer.domElement.remove();renderer=null}scene=null;camera=null}
+ function show(name,host){dispose();const token=currentToken;host.innerHTML='';const path=paths[name];if(!path){host.innerHTML='<div class="detail-viewer-loading">MODEL GLB BELUM TERSEDIA<br><small>Karakter ini belum memiliki file GLB di assets.</small></div>';return}
+ const w=Math.max(1,host.clientWidth),h=Math.max(1,host.clientHeight);scene=new THREE.Scene();scene.background=new THREE.Color(0x071827);camera=new THREE.PerspectiveCamera(34,w/h,.1,100);camera.position.set(0,1.1,4.2);
+ renderer=new THREE.WebGLRenderer({antialias:false,alpha:false,powerPreference:'low-power'});renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,1.25));renderer.setSize(w,h,false);renderer.outputColorSpace=THREE.SRGBColorSpace;host.appendChild(renderer.domElement);
+ scene.add(new THREE.HemisphereLight(0xbdeeff,0x18263c,2));const key=new THREE.DirectionalLight(0xffffff,2.1);key.position.set(3,5,4);scene.add(key);const fill=new THREE.DirectionalLight(0x2acfff,.8);fill.position.set(-4,2,-3);scene.add(fill);
+ const floor=new THREE.Mesh(new THREE.CircleGeometry(1.5,40),new THREE.MeshBasicMaterial({color:0x0c3045,transparent:true,opacity:.55}));floor.rotation.x=-Math.PI/2;floor.position.y=-.02;scene.add(floor);
+ controls=new OrbitControls(camera,renderer.domElement);controls.enableDamping=true;controls.dampingFactor=.07;controls.enablePan=false;controls.minDistance=1.5;controls.maxDistance=7;controls.target.set(0,.75,0);
+ loader.load(path,g=>{if(token!==currentToken)return;const model=g.scene;const box=new THREE.Box3().setFromObject(model);const size=box.getSize(new THREE.Vector3());const center=box.getCenter(new THREE.Vector3());const max=Math.max(size.x,size.y,size.z)||1;model.scale.setScalar(2.25/max);model.position.sub(center.multiplyScalar(2.25/max));model.position.y-=box.min.y*(2.25/max);scene.add(model);controls.target.set(0,Math.max(.35,size.y*(2.25/max)*.48),0);controls.update();},undefined,err=>{if(token!==currentToken)return;host.innerHTML='<div class="detail-viewer-loading">GAGAL MEMUAT GLB<br><small>Periksa koneksi lalu buka Detail lagi.</small></div>';console.error('GLB detail load failed',name,err)});
+ resizeObserver=new ResizeObserver(()=>{if(!renderer||!camera)return;const nw=Math.max(1,host.clientWidth),nh=Math.max(1,host.clientHeight);camera.aspect=nw/nh;camera.updateProjectionMatrix();renderer.setSize(nw,nh,false)});resizeObserver.observe(host);
+ const tick=()=>{if(token!==currentToken||!renderer)return;controls.update();renderer.render(scene,camera);frame=requestAnimationFrame(tick)};tick();
+ }
+ window.VNXYShowDetailGLB=show;window.VNXYHideDetailGLB=dispose;
+})();
+</script>
+</body></html>
