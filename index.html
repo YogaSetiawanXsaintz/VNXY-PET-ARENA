@@ -1610,6 +1610,19 @@ body.vnxy-home-active .quality-btn.active{background:#315c7e!important;color:#ff
 }
 body.vnxy-home-active[data-graphics="low"] .vnxy-portal-stone,body.vnxy-home-active[data-graphics="low"] .vnxy-portal-segments,body.vnxy-home-active[data-graphics="low"] .vnxy-home-art .creature,body.vnxy-home-active[data-graphics="low"] .vnxy-foot-shadow{animation:none!important}
 
+
+/* HOME hotfix: force the intended compact portal layout and clickable sidebar. */
+body.vnxy-home-active .rpg-sidebar{z-index:50!important;pointer-events:auto!important}
+body.vnxy-home-active .rpg-tab{position:relative!important;z-index:51!important;pointer-events:auto!important;cursor:pointer!important;touch-action:manipulation!important}
+body.vnxy-home-active .rpg-screen-area{position:relative!important;z-index:1!important;pointer-events:auto!important}
+body.vnxy-home-active .rpg-screen[data-page="home"]{display:grid!important;grid-template-columns:minmax(0,1fr)!important;grid-template-rows:minmax(0,1fr) auto auto!important;grid-template-areas:none!important;align-content:stretch!important}
+body.vnxy-home-active .vnxy-home-layout{min-height:0!important;height:100%!important}
+body.vnxy-home-active .vnxy-home-center,body.vnxy-home-active .vnxy-home-showcase{pointer-events:auto!important}
+body.vnxy-home-active .vnxy-portal-scene{background:transparent!important;border:0!important;box-shadow:none!important}
+body.vnxy-home-active .vnxy-home-art{position:absolute!important;z-index:4!important;pointer-events:auto!important;cursor:grab!important}
+body.vnxy-home-active .vnxy-home-art.dragging{cursor:grabbing!important}
+body.vnxy-home-active .vnxy-home-right{position:relative!important;z-index:5!important}
+body.vnxy-home-active .vnxy-home-battle{position:relative!important;z-index:6!important;pointer-events:auto!important}
 </style>
 </head>
 <body><main class="wrap">
@@ -1722,6 +1735,9 @@ body.vnxy-home-active[data-graphics="low"] .vnxy-portal-stone,body.vnxy-home-act
   const area=document.createElement('div');area.className='rpg-screen-area';
   const pages={};['home','adventure','collection','shop','upgrade'].forEach(k=>{const p=document.createElement('section');p.className='rpg-screen';p.dataset.page=k;area.appendChild(p);pages[k]=p});
   shell.append(nav,area);main.insertBefore(shell,battle);
+  /* Activate Home and bind sidebar immediately, before optional UI setup can fail. */
+
+  show('home');
   /* Home header: keep the existing trainer data IDs, replace only its presentation. */
   top.innerHTML='<div class="vnxy-brand-lockup"><div class="brand">VNXY <span>PET ARENA</span></div><div class="vnxy-brand-sub">CREATURE BATTLE NETWORK</div></div><div class="vnxy-profilebar"><div class="vnxy-profile-avatar" id="vnxyProfileAvatar">P</div><div class="vnxy-profile-info"><strong id="vnxyProfileName">Player</strong><div class="vnxy-profile-level" id="vnxyProfileLevel">LEVEL 1</div><div class="vnxy-profile-exp"><i id="vnxyProfileXpBar"></i></div><small id="vnxyProfileXpText">0 / 100 XP</small><small id="vnxyProfileRecord">W 0 · L 0</small></div><span class="vnxy-currency-pill gold">🪙 <b id="vnxyProfileGold">0</b></span><span class="vnxy-currency-pill diamond">💎 <b id="vnxyProfileDiamond">0</b></span><span class="vnxy-mail-icon" title="Mail">✉</span></div><span class="vnxy-connection" id="connection">● OFFLINE / SOLO READY</span>';
   hero.remove();
