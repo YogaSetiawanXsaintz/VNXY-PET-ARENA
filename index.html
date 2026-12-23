@@ -87,6 +87,11 @@
 .pet.element-ice .element-label,.collection-card.ice .element-label{color:#79efff}
 .pet.element-ice.selected{border-color:#a2f7ff;box-shadow:0 0 22px #31dfff66,inset 0 0 25px #22dfff28}
 .hp-float-status{min-height:11px;margin-top:3px;color:#9df5ff;font-size:8px;font-weight:1000;letter-spacing:.5px;text-align:center;text-shadow:0 0 8px #00cfff;white-space:nowrap}
+/* Interaction recovery: keep lobby/menu controls above decorative layers and tappable on touch devices. */
+#home,#lobby,#battle{position:relative;pointer-events:auto}
+#home:not(.hidden),#lobby:not(.hidden),#battle:not(.hidden){isolation:isolate}
+#home button,#home input,#home .pet,#home .map-option,#lobby button,#lobby input,#battle button{pointer-events:auto;touch-action:manipulation}
+#home .pet,#home .map-option,#home button,#lobby button{position:relative;z-index:2}
 /* MLBB-style circular skill cluster, anchored inside the 3D arena. */
 .battle-skill-cluster{--skill-accent:#39dfff;position:absolute;left:clamp(8px,1.5vw,18px);bottom:58px;width:clamp(176px,22vw,218px);height:clamp(138px,17vw,166px);z-index:7;pointer-events:none}
 .skill-slot{position:absolute;display:flex;flex-direction:column;align-items:center;gap:2px;pointer-events:none}
@@ -573,7 +578,7 @@ body[data-graphics="high"] #home .pet-art img{filter:drop-shadow(0 5px 8px #0008
 <section id="battle" class="panel hidden">
 <div class="top battle-head"><div><div class="tag">BATTLE SESSION</div><h2 id="battleTitle">SOLO VS AI 🤖</h2></div><button id="exitBattleBtn">← Kembali</button></div>
 <div class="trainer-strip"><div class="trainer-avatar">🤖</div><div class="trainer-main"><div class="trainer-line"><strong id="battleProgress">TRAINER LEVEL 1</strong><b class="trainer-coins">🪙 <span id="battleCoins">0</span> Koin</b><small id="xpText">0 / 100 XP menuju Level 2</small></div><div class="trainer-xp"><i id="xpBar" style="width:0%"></i></div></div></div>
-<div class="arena"><div class="three-hint">VNXY 3D BATTLE ARENA · DRAG TO ROTATE</div><div id="threeArena" aria-label="3D battle arena"><div id="damageFloatLayer" aria-hidden="true"></div></div><div class="battle-skill-cluster" id="battleSkillCluster" aria-label="Skill karakter aktif">
+<div class="arena"><div class="three-hint">VNXY 3D BATTLE ARENA · DRAG TO ROTATE</div><div id="threeArena" aria-label="3D battle arena"><div id="damageFloatLayer" aria-hidden="true"></div></div><div id="battleFx" aria-hidden="true"></div><div class="battle-skill-cluster" id="battleSkillCluster" aria-label="Skill karakter aktif">
  <div class="skill-slot skill-ultimate"><button class="move skill-circle ultimate-circle" data-move="ultimate" id="ultimateBtn" type="button"><span class="move-icon">🌟</span><span class="move-short">Ulti</span><span class="move-status"></span><span class="move-charge">0%</span></button><span class="skill-name">Ultimate</span></div>
  <div class="skill-slot skill-s1"><button class="primary move skill-circle" data-move="strike" id="strikeBtn" type="button"><span class="move-icon">⚡</span><span class="move-short">S1</span><span class="move-status"></span></button><span class="skill-name">Strike</span></div>
  <div class="skill-slot skill-s2"><button class="move skill-circle" data-move="skill" id="skillBtn" type="button"><span class="move-icon">🛡️</span><span class="move-short">S2</span><span class="move-status"></span></button><span class="skill-name">Skill</span></div>
