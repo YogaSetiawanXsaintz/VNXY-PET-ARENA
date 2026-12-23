@@ -1460,6 +1460,16 @@ body.vnxy-home-active .rpg-sidebar{min-height:calc(100vh - 110px)!important}
  .rpg-tab,body.vnxy-home-active .rpg-tab{width:64px!important;min-width:64px!important;min-height:54px!important;height:54px!important}
 }
 
+
+/* HOME 3D companion viewer */
+#vnxyHomeArt{position:relative!important;cursor:grab!important;touch-action:pan-y!important;user-select:none!important;-webkit-user-select:none!important}
+#vnxyHomeArt.vnxy-home-dragging{cursor:grabbing!important}
+#vnxyHomeArt .vnxy-home-glb-canvas{position:absolute;inset:0;width:100%!important;height:100%!important;display:block;z-index:3;touch-action:pan-y!important;outline:none}
+#vnxyHomeArt.vnxy-glb-ready>.pet-art{visibility:hidden!important}
+.vnxy-home-rotate-hint{width:max-content;max-width:100%;margin:-1px auto 7px;padding:5px 11px;border:1px solid #ffffffc9;border-radius:99px;background:#e8f8ffdd;color:#28729b;font-size:9px;font-weight:900;letter-spacing:.25px;box-shadow:0 3px 10px #236e9e1c;transition:opacity .25s,transform .25s;pointer-events:none}
+.vnxy-home-rotate-hint.is-hidden{opacity:0;transform:translateY(5px);visibility:hidden}
+@media(max-width:700px){.vnxy-home-rotate-hint{font-size:8px;margin:0 auto 5px;padding:4px 9px}}
+
 </style>
 </head>
 <body><main class="wrap">
@@ -1575,7 +1585,7 @@ body.vnxy-home-active .rpg-sidebar{min-height:calc(100vh - 110px)!important}
   /* Home header: keep the existing trainer data IDs, replace only its presentation. */
   top.innerHTML='<div class="vnxy-brand-lockup"><div class="brand">VNXY <span>PET ARENA</span></div><div class="vnxy-brand-sub">CREATURE BATTLE NETWORK</div></div><div class="vnxy-profilebar"><div class="vnxy-profile-avatar" id="vnxyProfileAvatar">P</div><div class="vnxy-profile-info"><strong id="vnxyProfileName">Player</strong><div class="vnxy-profile-level" id="vnxyProfileLevel">LEVEL 1</div><div class="vnxy-profile-exp"><i id="vnxyProfileXpBar"></i></div><small id="vnxyProfileXpText">0 / 100 XP</small><small id="vnxyProfileRecord">W 0 · L 0</small></div><span class="vnxy-currency-pill gold">🪙 <b id="vnxyProfileGold">0</b></span><span class="vnxy-currency-pill diamond">💎 <b id="vnxyProfileDiamond">0</b></span><span class="vnxy-mail-icon" title="Mail">✉</span></div><span class="vnxy-connection" id="connection">● OFFLINE / SOLO READY</span>';
   hero.remove();
-  const homeShowcase=document.createElement('section');homeShowcase.className='vnxy-home-showcase';homeShowcase.id='vnxyHomeShowcase';homeShowcase.innerHTML='<div class="vnxy-platform-scene"><div class="vnxy-platform-halo"></div><div class="vnxy-platform-ring"></div><div class="vnxy-home-art" id="vnxyHomeArt"></div></div><div class="vnxy-nameplate"><div class="vnxy-nameplate-copy"><span>ACTIVE COMPANION</span><h2 id="vnxyHomeName">Creature</h2><p id="vnxyHomeRole">Selected from Collection</p></div><div class="vnxy-home-stats"><span>HP <b id="vnxyHomeHp">—</b></span><span>ATK <b id="vnxyHomeAtk">—</b></span><span>SPD <b id="vnxyHomeSpd">—</b></span></div></div>';
+  const homeShowcase=document.createElement('section');homeShowcase.className='vnxy-home-showcase';homeShowcase.id='vnxyHomeShowcase';homeShowcase.innerHTML='<div class="vnxy-platform-scene"><div class="vnxy-platform-halo"></div><div class="vnxy-platform-ring"></div><div class="vnxy-home-art" id="vnxyHomeArt"></div></div><div class="vnxy-home-rotate-hint" id="vnxyHomeRotateHint">↔ Geser untuk memutar</div><div class="vnxy-nameplate"><div class="vnxy-nameplate-copy"><span>ACTIVE COMPANION</span><h2 id="vnxyHomeName">Creature</h2><p id="vnxyHomeRole">Selected from Collection</p></div><div class="vnxy-home-stats"><span>HP <b id="vnxyHomeHp">—</b></span><span>ATK <b id="vnxyHomeAtk">—</b></span><span>SPD <b id="vnxyHomeSpd">—</b></span></div></div>';
   const homeLayout=document.createElement('div');homeLayout.className='vnxy-home-layout';
   const homeCenter=document.createElement('section');homeCenter.className='vnxy-home-center';
   homeCenter.append(homeShowcase);
@@ -1634,8 +1644,9 @@ body.vnxy-home-active .rpg-sidebar{min-height:calc(100vh - 110px)!important}
    const host=main.querySelector('#vnxyHomeArt');if(host){host.replaceChildren();if(art)host.append(art)}
    const setHome=(id,value)=>{const el=main.querySelector('#'+id);if(el)el.textContent=value};
    setHome('vnxyHomeName',active.dataset.pet);setHome('vnxyHomeRole',copy?.querySelector('small')?.textContent||'');const nums=Array.from(copy?.querySelectorAll('.pet-stats b')||[]);
-   setHome('vnxyHomeHp',nums[0]?.textContent||'—');setHome('vnxyHomeAtk',nums[1]?.textContent||'—');setHome('vnxyHomeSpd',nums[2]?.textContent||'—');
+   setHome('vnxyHomeHp',nums[0]?.textContent||'—');setHome('vnxyHomeAtk',nums[1]?.textContent||'—');setHome('vnxyHomeSpd',nums[2]?.textContent||'—');window.dispatchEvent(new CustomEvent('vnxy-home-character-change',{detail:{name:active.dataset.pet||''}}));
   }
+  window.VNXYGetCharacterModelPath=(name)=>{const entry=characterRegistry.find(item=>item.name===name);return entry?.model?'./assets/'+entry.model+'-rigged.glb':null};
   picker?.addEventListener('click',()=>setTimeout(()=>{refreshShowcase();refreshHomeCompanion()},0));
   main.querySelector('#vnxyHomeBattle')?.addEventListener('click',()=>document.querySelector('#soloBtn')?.click());
   main.querySelector('#playerName')?.addEventListener('input',()=>{const value=(main.querySelector('#playerName')?.value||'Player').trim().slice(0,18)||'Player';const label=main.querySelector('#vnxyProfileName'),avatar=main.querySelector('#vnxyProfileAvatar');if(label)label.textContent=value;if(avatar)avatar.textContent=(value[0]||'P').toUpperCase()});
@@ -2416,4 +2427,129 @@ import {OrbitControls} from 'https://cdn.jsdelivr.net/npm/three@0.160.0/examples
  window.VNXYShowDetailGLB=show;window.VNXYHideDetailGLB=dispose;
 })();
 </script>
+
+<!-- VNXY_HOME_GLTF_RUNTIME -->
+<script type="module">
+import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js';
+import {GLTFLoader} from 'https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/loaders/GLTFLoader.js';
+(()=>{
+ const host=()=>document.getElementById('vnxyHomeArt');
+ const hint=()=>document.getElementById('vnxyHomeRotateHint');
+ const loader=new GLTFLoader();
+ let renderer=null,scene=null,camera=null,root=null,mixer=null,clock=new THREE.Clock(),raf=0,observer=null,activeName='',token=0;
+ let dragging=false,pointerId=null,startX=0,startY=0,lastX=0,lastTime=0,velocity=0,hasRotated=false,quality='low',resizeObserver=null;
+ const isHome=()=>document.body.classList.contains('vnxy-home-active')&&!document.body.classList.contains('battle-mode')&&!!document.querySelector('.rpg-screen[data-page="home"].active');
+ function qualityNow(){try{return localStorage.getItem('vnxy_graphics_quality')||'low'}catch(e){return'low'}}
+ function releaseModel(){
+  if(mixer){mixer.stopAllAction();mixer.uncacheRoot(root);mixer=null}
+  if(root){scene?.remove(root);root.traverse(o=>{if(o.isMesh){o.geometry?.dispose?.();const mats=Array.isArray(o.material)?o.material:[o.material];mats.forEach(m=>m?.dispose?.())}});root=null}
+ }
+ function stopLoop(){if(raf){cancelAnimationFrame(raf);raf=0}}
+ function disposeViewer(){
+  token++;stopLoop();releaseModel();if(resizeObserver){resizeObserver.disconnect();resizeObserver=null}
+  if(renderer){renderer.dispose();renderer.domElement.remove();renderer=null}
+  scene=null;camera=null;activeName='';
+  const el=host();if(el)el.classList.remove('vnxy-glb-ready','vnxy-home-dragging');
+ }
+ function setup(){
+  const el=host();if(!el||renderer)return;
+  quality=qualityNow();
+  scene=new THREE.Scene();
+  camera=new THREE.PerspectiveCamera(30,Math.max(1,el.clientWidth)/Math.max(1,el.clientHeight),.1,100);
+  camera.position.set(0,1.45,5.8);
+  renderer=new THREE.WebGLRenderer({alpha:true,antialias:quality==='high',powerPreference:'low-power'});
+  renderer.setClearColor(0x000000,0);
+  renderer.outputColorSpace=THREE.SRGBColorSpace;
+  renderer.toneMapping=THREE.ACESFilmicToneMapping;
+  renderer.toneMappingExposure=1.22;
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,quality==='low'?.65:quality==='medium'?.9:1.5));
+  renderer.setSize(Math.max(1,el.clientWidth),Math.max(1,el.clientHeight),false);
+  renderer.domElement.className='vnxy-home-glb-canvas';
+  renderer.domElement.setAttribute('aria-label','Model karakter 3D, geser horizontal untuk memutar');
+  el.appendChild(renderer.domElement);
+  scene.add(new THREE.HemisphereLight(0xe8f8ff,0x8ab6d1,2.0));
+  scene.add(new THREE.AmbientLight(0xffffff,.55));
+  const key=new THREE.DirectionalLight(0xffffff,quality==='high'?3.0:2.35);key.position.set(-3,6,5);key.castShadow=quality==='high';scene.add(key);
+  const fill=new THREE.DirectionalLight(0x9ceaff,1.35);fill.position.set(4,2,-4);scene.add(fill);
+  const rim=new THREE.DirectionalLight(0xffffff,.85);rim.position.set(0,3,5);scene.add(rim);
+  if(window.ResizeObserver){resizeObserver=new ResizeObserver(()=>{if(!renderer||!camera)return;const w=Math.max(1,el.clientWidth),h=Math.max(1,el.clientHeight);camera.aspect=w/h;camera.updateProjectionMatrix();renderer.setSize(w,h,false)});resizeObserver.observe(el)}
+  return el;
+ }
+ function startLoop(){
+  if(raf||!renderer||!root||!isHome())return;
+  clock.start();
+  const tick=()=>{
+   raf=0;if(!renderer||!root||!isHome())return;
+   const dt=Math.min(clock.getDelta(),.05);
+   if(!dragging){root.rotation.y+=velocity*dt;velocity*=Math.pow(.94,dt*60);if(Math.abs(velocity)<.012)velocity=0;if(velocity===0)root.rotation.y+=.16*dt}
+   const t=clock.elapsedTime;root.position.y=.025+Math.sin(t*1.45)*.025;
+   if(mixer)mixer.update(dt);
+   renderer.render(scene,camera);
+   raf=requestAnimationFrame(tick);
+  };raf=requestAnimationFrame(tick);
+ }
+ function loadActive(name){
+  const el=host();if(!el)return;
+  const path=window.VNXYGetCharacterModelPath?.(name);
+  if(name===activeName&&root)return;
+  activeName=name;const myToken=++token;stopLoop();releaseModel();el.classList.remove('vnxy-glb-ready');
+  if(!path){if(renderer){renderer.domElement.style.display='none'}return}
+  if(!setup())return;
+  renderer.domElement.style.display='block';
+  loader.load(path,gltf=>{
+   if(myToken!==token||!isHome())return;
+   root=gltf.scene;
+   root.updateMatrixWorld(true);
+   const box=new THREE.Box3().setFromObject(root);
+   const size=box.getSize(new THREE.Vector3()),height=Math.max(size.y,.001);
+   const targetHeight=2.42,scale=targetHeight/height;
+   root.scale.setScalar(scale);
+   root.position.set(-box.getCenter(new THREE.Vector3()).x*scale,-box.min.y*scale,-box.getCenter(new THREE.Vector3()).z*scale);
+   root.updateMatrixWorld(true);
+   scene.add(root);
+   if(gltf.animations?.length){mixer=new THREE.AnimationMixer(root);const idle=gltf.animations.find(a=>/idle|stand|breath/i.test(a.name))||gltf.animations[0];mixer.clipAction(idle).play()}
+   el.classList.add('vnxy-glb-ready');
+   startLoop();
+  },undefined,error=>{
+   if(myToken!==token)return;
+   console.warn('Home GLB fallback:',name,error);
+   releaseModel();if(renderer)renderer.domElement.style.display='none';el.classList.remove('vnxy-glb-ready');
+  });
+ }
+ function sync(){
+  if(!isHome()){stopLoop();return}
+  const el=host();if(!el)return;
+  const name=document.querySelector('#petPicker .pet.selected')?.dataset.pet||document.querySelector('#vnxyHomeName')?.textContent||'';
+  if(name&&name!==activeName)loadActive(name);
+  else if(root)startLoop();
+ }
+ function pointerDown(e){
+  if(!root||!isHome()||e.button!==undefined&&e.button!==0)return;
+  dragging=false;pointerId=e.pointerId;startX=lastX=e.clientX;startY=e.clientY;lastTime=performance.now();velocity=0;
+ }
+ function pointerMove(e){
+  if(pointerId!==e.pointerId||!root)return;
+  const dx=e.clientX-lastX,dy=e.clientY-startY;
+  if(!dragging){if(Math.abs(e.clientX-startX)<5&&Math.abs(dy)<5)return;if(Math.abs(e.clientX-startX)<=Math.abs(dy))return;dragging=true;host()?.classList.add('vnxy-home-dragging');try{e.currentTarget.setPointerCapture(e.pointerId)}catch(_){}}
+  const now=performance.now(),dt=Math.max(8,now-lastTime);
+  root.rotation.y+=dx*.012;velocity=(dx/dt)*2.5;lastX=e.clientX;lastTime=now;
+  if(!hasRotated){hasRotated=true;hint()?.classList.add('is-hidden')}
+ }
+ function pointerUp(e){
+  if(pointerId!==e.pointerId)return;
+  pointerId=null;if(dragging){try{e.currentTarget.releasePointerCapture(e.pointerId)}catch(_){}}
+  dragging=false;host()?.classList.remove('vnxy-home-dragging');
+ }
+ function bind(){
+  const el=host();if(!el||el.dataset.vnxyDragBound)return;el.dataset.vnxyDragBound='1';
+  el.addEventListener('pointerdown',pointerDown);el.addEventListener('pointermove',pointerMove);el.addEventListener('pointerup',pointerUp);el.addEventListener('pointercancel',pointerUp);el.addEventListener('lostpointercapture',pointerUp);
+ }
+ window.addEventListener('vnxy-home-character-change',e=>{if(isHome())loadActive(e.detail?.name||'')});
+ document.addEventListener('click',e=>{if(e.target.closest('.rpg-tab[data-screen]'))setTimeout(sync,0)});
+ const mo=new MutationObserver(()=>sync());mo.observe(document.body,{attributes:true,attributeFilter:['class'],subtree:true});document.querySelectorAll('.rpg-screen').forEach(p=>mo.observe(p,{attributes:true,attributeFilter:['class']}));
+ const picker=document.getElementById('petPicker');if(picker){const po=new MutationObserver(()=>{if(isHome())setTimeout(sync,0)});po.observe(picker,{subtree:true,attributes:true,attributeFilter:['class']})}
+ const wait=()=>{const el=host();if(el){bind();sync()}else requestAnimationFrame(wait)};wait();
+})();
+</script>
+
 </body></html>
