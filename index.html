@@ -2156,9 +2156,18 @@ function renderCollection(){
   return '<article class="collection-card '+m.type+(isSelected?' is-selected':'')+'"><button type="button" class="collection-art" data-detail-pet="'+m.name+'" aria-label="Lihat model 3D '+m.name+'"><div class="collection-art-inner">'+art+'</div><span class="preview-hint">◉ LIHAT MODEL GLB</span></button><div class="collection-info"><span class="element-label">'+m.element+'</span><strong>'+m.name+'</strong><div class="collection-meta"><span>'+m.rarity+'</span><span>LEVEL '+progress.level+'</span></div><div class="collection-status"><span class="rig-status '+(rig==='RIGGED'?'rigged':'not-rigged')+'">● '+rig+'</span><span class="owned-status">OWNED</span></div><div class="collection-stats"><span>HP <b>'+p.hp+'</b></span><span>ATK <b>'+p.attack+'</b></span><span>SPD <b>'+m.speed+'</b></span>'+(p.defense?'<span>DEF <b>'+p.defense+'</b></span>':'')+'</div><div class="muted" style="font-size:9px;margin-top:5px">'+m.role+'</div><div class="collection-card-actions"><button type="button" class="collection-detail" data-detail-pet="'+m.name+'">DETAIL</button><button type="button" class="collection-select" data-collection-pet="'+m.name+'">'+(isSelected?'✓ TERPILIH':'PILIH KARAKTER')+'</button></div></div></article>';
  }).join('');
  collectionGrid.querySelectorAll('[data-detail-pet]').forEach(btn=>{btn.addEventListener('click',e=>{e.preventDefault();e.stopPropagation();openMonsterDetail(btn.dataset.detailPet)})});
- // Tapping the character artwork opens its GLB detail viewer; it never selects the character.
+ // Pilih karakter dari tombol pada setiap kartu; sinkronkan dengan roster battle dan Home.
+ collectionGrid.querySelectorAll('[data-collection-pet]').forEach(btn=>{btn.addEventListener('click',e=>{
+  e.preventDefault();e.stopPropagation();
+  const petName=btn.dataset.collectionPet;
+  const rosterCard=picker.querySelector('.pet[data-pet="'+petName+'"]');
+  if(!rosterCard)return;
+  rosterCard.click();
+  renderCollection();
+  document.querySelector('[data-screen="home"]')?.click();
+ })});
+ // Artwork/detail hanya membuka preview model, bukan memilih karakter.
  collectionGrid.querySelectorAll('.collection-art[data-detail-pet]').forEach(btn=>{btn.addEventListener('click',e=>{e.preventDefault();e.stopPropagation();openMonsterDetail(btn.dataset.detailPet)})});
-
 }
 function openCollection(){renderCollection();document.querySelector('[data-screen="collection"]')?.click()}
 function closeCollection(){document.querySelector('[data-screen="home"]')?.click();document.body.style.overflow=''}
