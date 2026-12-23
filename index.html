@@ -2517,7 +2517,7 @@ import {GLTFLoader} from 'https://cdn.jsdelivr.net/npm/three@0.160.0/examples/js
   });
  }
  function sync(){
-  if(!isHome()){stopLoop();return}
+  if(!isHome()){stopLoop();if(!root){token++;activeName=''}return}
   const el=host();if(!el)return;
   const name=document.querySelector('#petPicker .pet.selected')?.dataset.pet||document.querySelector('#vnxyHomeName')?.textContent||'';
   if(name&&name!==activeName)loadActive(name);
@@ -2546,6 +2546,7 @@ import {GLTFLoader} from 'https://cdn.jsdelivr.net/npm/three@0.160.0/examples/js
  }
  window.addEventListener('vnxy-home-character-change',e=>{if(isHome())loadActive(e.detail?.name||'')});
  document.addEventListener('click',e=>{if(e.target.closest('.rpg-tab[data-screen]'))setTimeout(sync,0)});
+ document.addEventListener('click',e=>{if(e.target.closest('[data-quality]'))setTimeout(()=>{disposeViewer();sync()},80)});
  const mo=new MutationObserver(()=>sync());mo.observe(document.body,{attributes:true,attributeFilter:['class'],subtree:true});document.querySelectorAll('.rpg-screen').forEach(p=>mo.observe(p,{attributes:true,attributeFilter:['class']}));
  const picker=document.getElementById('petPicker');if(picker){const po=new MutationObserver(()=>{if(isHome())setTimeout(sync,0)});po.observe(picker,{subtree:true,attributes:true,attributeFilter:['class']})}
  const wait=()=>{const el=host();if(el){bind();sync()}else requestAnimationFrame(wait)};wait();
