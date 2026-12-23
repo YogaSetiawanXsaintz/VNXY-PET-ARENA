@@ -1522,7 +1522,7 @@ body.vnxy-home-active .vnxy-home-art.dragging{transition:none!important;cursor:g
 body.vnxy-home-active .vnxy-home-art .pet-art,body.vnxy-home-active .vnxy-home-art .creature{width:100%!important;height:100%!important;display:flex!important;align-items:flex-end!important;justify-content:center!important;padding:0!important;margin:0!important;background:transparent!important;border:0!important;box-shadow:none!important;overflow:visible!important}
 body.vnxy-home-active .vnxy-home-art .creature img{width:100%!important;height:100%!important;max-height:none!important;object-fit:contain!important;object-position:50% calc(100% - var(--foot-offset,0px))!important;filter:drop-shadow(0 8px 8px #15274455)!important;pointer-events:none!important;user-select:none!important;-webkit-user-drag:none!important}
 body.vnxy-home-active .vnxy-home-art .creature{font-size:clamp(130px,19vw,220px)!important}
-body.vnxy-home-active .vnxy-home-art .creature img{animation:vnxyPortraitFloat 2.8s ease-in-out infinite}
+body.vnxy-home-active .vnxy-home-art .creature{animation:vnxyPortraitFloat 2.8s ease-in-out infinite}
 body.vnxy-home-active .vnxy-home-chat{position:absolute!important;left:10%!important;bottom:19%!important;margin:0!important;padding:8px 13px!important;border-radius:99px!important;background:#f4faffdf!important;color:#244b70!important;border:1px solid #fff!important;box-shadow:0 5px 18px #264d7530!important;font-size:11px!important}
 body.vnxy-home-active .vnxy-nameplate{position:relative!important;width:auto!important;max-width:100%!important;display:flex!important;flex-direction:column!important;align-items:center!important;gap:5px!important;margin-top:-3px!important;padding:0!important;background:transparent!important;border:0!important;box-shadow:none!important;text-align:center!important;z-index:4!important}
 body.vnxy-home-active .vnxy-nameplate-copy span{color:#567c9c!important;font-size:9px!important;letter-spacing:3px!important;font-weight:900!important}
@@ -1604,10 +1604,11 @@ body.vnxy-home-active .quality-btn.active{background:#315c7e!important;color:#ff
 @media(prefers-reduced-motion:reduce){
  body.vnxy-home-active .vnxy-portal-stone,body.vnxy-home-active .vnxy-portal-segments,body.vnxy-home-active .vnxy-home-art .creature img,body.vnxy-home-active .vnxy-foot-shadow{animation:none!important}
 }
-@media(max-width:700px),(body.vnxy-home-active[data-graphics="low"]){
+@media(max-width:700px){
  body.vnxy-home-active .vnxy-portal-stone,body.vnxy-home-active .vnxy-portal-segments{animation:none!important}
- body.vnxy-home-active .vnxy-home-art .creature img{animation:none!important}
+ body.vnxy-home-active .vnxy-home-art .creature{animation:none!important}
 }
+body.vnxy-home-active[data-graphics="low"] .vnxy-portal-stone,body.vnxy-home-active[data-graphics="low"] .vnxy-portal-segments,body.vnxy-home-active[data-graphics="low"] .vnxy-home-art .creature,body.vnxy-home-active[data-graphics="low"] .vnxy-foot-shadow{animation:none!important}
 
 </style>
 </head>
