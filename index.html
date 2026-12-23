@@ -2148,8 +2148,8 @@ function renderCollection(){
  collectionGrid.querySelectorAll('.collection-art[data-detail-pet]').forEach(btn=>{btn.addEventListener('click',e=>{e.preventDefault();e.stopPropagation();openMonsterDetail(btn.dataset.detailPet)})});
 
 }
-function openCollection(){renderCollection();collectionModal.classList.remove('hidden');document.body.style.overflow='hidden'}
-function closeCollection(){collectionModal.classList.add('hidden');document.body.style.overflow=''}
+function openCollection(){renderCollection();document.querySelector('[data-screen="collection"]')?.click()}
+function closeCollection(){document.querySelector('[data-screen="home"]')?.click();document.body.style.overflow=''}
 $('openCollectionBtn').addEventListener('click',openCollection);
 $('closeCollectionBtn').addEventListener('click',closeCollection);
 $('collectionBackBtn').addEventListener('click',closeCollection);
