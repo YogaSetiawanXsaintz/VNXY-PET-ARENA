@@ -637,14 +637,64 @@ body[data-graphics="high"] #home .pet-art img{filter:drop-shadow(0 5px 8px #0008
  .vnxy-nav button{min-height:44px}
 }
 
+
+/* VNXY PET ARENA — bright mobile RPG redesign */
+:root{--rpg-blue:#073c91;--rpg-deep:#041b50;--rpg-cyan:#35dcff;--rpg-gold:#ffcb35}
+body{background:radial-gradient(ellipse at 50% 0%,#247bd0 0,#0b3978 34%,#04132f 100%)!important;color:#f4fbff}
+.wrap{max-width:1500px!important;width:min(98%,1500px)!important}
+.top{background:linear-gradient(100deg,#06265d,#0875bb)!important;border:1px solid #56dfff!important;border-radius:18px!important;padding:12px 18px!important;box-shadow:0 8px 28px #00133399}
+.brand{font-weight:1000!important;text-shadow:0 0 14px #38dfff}
+.hero.home-hero{background:linear-gradient(110deg,#073b8d,#0865b5 55%,#123c8a)!important;border:1px solid #5be4ff!important;border-radius:20px!important;box-shadow:0 12px 30px #00102c99!important;padding:22px 24px!important;min-height:150px!important}
+.home-title h1{font-size:clamp(28px,4vw,52px)!important;text-shadow:0 3px 16px #001b48}
+.trainer-mini{background:#041c4be8!important;border:1px solid #4edbff!important;border-radius:16px!important;box-shadow:0 0 20px #18a9ff55}
+#home{background:linear-gradient(140deg,#08285b,#0b3970)!important;border:1px solid #3bbfff!important;border-radius:20px!important;padding:18px!important;box-shadow:0 12px 30px #00112e88}
+.roster-heading h2{font-size:25px!important}
+#home .petgrid{grid-template-columns:repeat(6,minmax(0,1fr))!important;gap:12px!important}
+#home .pet{background:linear-gradient(160deg,#124f91,#071d4b)!important;border:1px solid #4dcfff!important;border-radius:16px!important;min-height:220px!important;box-shadow:0 8px 18px #00133388!important;transition:transform .2s,box-shadow .2s}
+#home .pet:hover{transform:translateY(-5px);box-shadow:0 0 22px #39dfff88!important}
+#home .pet.selected{border:2px solid #55ffbd!important;box-shadow:0 0 22px #2affb777!important}
+#home .pet-art{background:radial-gradient(circle,#3eafff,#0b3474 68%)!important;border-radius:12px!important}
+#home .pet .creature{filter:drop-shadow(0 8px 9px #001b45)}
+.map-panel,.arena-preview{background:linear-gradient(130deg,#0b4385,#071e4b)!important;border:1px solid #42d5ff!important;border-radius:16px!important}
+.vnxy-hub{display:grid;grid-template-columns:1fr!important;gap:16px!important}
+.vnxy-wallet{background:linear-gradient(100deg,#0757a5,#092d70)!important;border:1px solid #56ddff!important;border-radius:16px!important;padding:16px!important}
+.vnxy-nav{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:12px!important;position:sticky;top:4px;z-index:20;background:#041b4beF!important;padding:10px!important;border:1px solid #3acbff!important;border-radius:16px!important;backdrop-filter:blur(12px)}
+.vnxy-nav button{min-height:62px!important;background:linear-gradient(145deg,#1477c8,#07346f)!important;border:1px solid #5ce2ff!important;border-radius:13px!important;color:white!important;font-size:14px!important;font-weight:900!important;box-shadow:0 5px 12px #00133388}
+.vnxy-nav button b{font-size:23px!important;display:block}
+.vnxy-section{background:linear-gradient(145deg,#0b3976,#061b43)!important;border:1px solid #39caff!important;border-radius:18px!important;padding:18px!important;box-shadow:0 10px 26px #00112d99!important;scroll-margin-top:90px}
+.vnxy-section h3{font-size:22px!important;color:#fff!important}
+.vnxy-stage,.vnxy-enemy,.vnxy-price{background:linear-gradient(145deg,#14518c,#071e4a)!important;border:1px solid #4ccfff!important;border-radius:15px!important;box-shadow:0 7px 16px #00133377!important;padding:14px!important}
+.vnxy-stage .art,.vnxy-enemy .art{font-size:48px!important;background:radial-gradient(circle,#2d9be8,#092b64)!important;border-radius:12px!important;padding:12px!important}
+.vnxy-price{min-height:130px!important}
+.home-bottom{background:#08275b!important;border:1px solid #43caff!important;border-radius:16px!important;padding:14px!important}
+.primary,.solo-cta{background:linear-gradient(180deg,#ffe56b,#ff9f00)!important;color:#452600!important;border:2px solid #fff0a1!important;box-shadow:0 0 20px #ffb51caa!important;font-weight:1000!important}
+.home-command{display:grid;grid-template-columns:1.1fr .9fr;gap:14px;margin:12px 0}
+.home-command-card{background:linear-gradient(140deg,#0b56a2,#061c4c);border:1px solid #50dfff;border-radius:17px;padding:16px;box-shadow:0 8px 22px #00133377}
+.home-command-card h3{margin:0 0 12px;font-size:19px}
+.quest-line{display:flex;justify-content:space-between;gap:10px;padding:9px 0;border-bottom:1px solid #ffffff22}
+.quest-line:last-child{border:0}
+.quest-reward{color:#ffe17a;font-weight:900}
+.event-banner{margin-top:10px;padding:12px;border-radius:12px;background:linear-gradient(100deg,#7728c4,#164ba4);border:1px solid #d0a4ff;font-weight:900}
+@media(max-width:1000px){#home .petgrid{grid-template-columns:repeat(3,minmax(0,1fr))!important}}
+@media(max-width:650px){.home-command{grid-template-columns:1fr}.vnxy-nav{grid-template-columns:repeat(2,minmax(0,1fr))!important}.vnxy-nav button{min-height:54px!important}#home .petgrid{grid-template-columns:repeat(2,minmax(0,1fr))!important}.hero.home-hero{padding:15px!important;gap:10px}.trainer-mini{min-width:0!important}}
+@media(max-width:900px) and (orientation:landscape){.wrap{width:99%!important}.hero.home-hero{min-height:100px!important;padding:10px 18px!important}.home-command{grid-template-columns:1.1fr .9fr}#home .petgrid{grid-template-columns:repeat(6,minmax(0,1fr))!important}#home .pet{min-height:160px!important}.vnxy-nav button{min-height:48px!important}}
 </style>
 </head>
 <body><main class="wrap">
 <header class="top"><div><div class="brand">VNXY <span>PET ARENA</span></div><div class="tag">CREATURE BATTLE NETWORK</div></div><div class="status" id="connection">● OFFLINE / SOLO READY</div></header>
 <section class="hero home-hero">
- <div class="home-title"><div class="tag">VNXY CREATURE SELECT</div><h1>BUILD YOUR TEAM.<br>ENTER THE BATTLE.</h1></div>
+ <div class="home-title"><div class="tag">WELCOME, TRAINER</div><h1>BUILD YOUR TEAM.<br>ENTER THE BATTLE.</h1></div>
  <div class="trainer-mini"><div class="trainer-mini-label">TRAINER PROGRESS</div><strong id="homeProgress">Level 1 · 0 XP · 0 koin</strong><div id="homeRecord">Menang 0 · Kalah 0</div></div>
 </section>
+<div class="home-command" aria-label="Trainer home dashboard">
+ <section class="home-command-card"><span class="tag">DAILY QUEST</span><h3>Today's Mission</h3>
+  <div class="quest-line"><span>✓ Win 1 Battle</span><b class="quest-reward">💎 50</b></div>
+  <div class="quest-line"><span>⚡ Upgrade Character</span><b class="quest-reward">🪙 1K</b></div>
+  <div class="quest-line"><span>🗺️ Explore 1 Stage</span><b class="quest-reward">💎 50</b></div>
+  <div class="event-banner">✨ NEW EVENT · Crystal Festival <small style="display:block;font-weight:500">A new adventure is waiting!</small></div>
+ </section>
+ <section class="home-command-card"><span class="tag">YOUR NEXT CHALLENGE</span><h3>Ready to Battle?</h3><p>Choose your champion and enter the arena. Build your team, master its skills, and win rewards.</p><button type="button" class="primary" onclick="document.getElementById('soloBtn')?.click()">⚔️ BATTLE NOW</button></section>
+</div>
 <section id="home" class="home-screen">
  <div class="roster-heading"><div><span class="tag">CHOOSE YOUR CHAMPION</span><h2>Pilih Monster</h2></div><div class="roster-tools"><span class="roster-note">6 CREATURES · 5 ELEMENTS</span><button type="button" class="collection-open" id="openCollectionBtn">▦ MONSTER COLLECTION <b id="collectionCount">4/4</b></button></div></div>
  <div class="petgrid" id="petPicker">
