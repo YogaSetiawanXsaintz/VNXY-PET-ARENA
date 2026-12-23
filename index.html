@@ -110,7 +110,7 @@
 .skill-circle:not(:disabled):active{transform:scale(.92)}
 .skill-circle:disabled{opacity:.78;filter:saturate(.45) brightness(.68);cursor:not-allowed}
 .skill-circle.cooldown-active .move-status,.skill-circle.energy-low .move-status,.skill-circle.turn-locked .move-status{display:flex}
-.skill-circle.cooldown-active .move-status{background:#111923eF;color:#d4dce4}
+.skill-circle.cooldown-active{isolation:isolate}.skill-circle.cooldown-active::after{content:'';position:absolute;inset:0;border-radius:50%;z-index:1;pointer-events:none;background:conic-gradient(from 0deg,#050b15e8 0deg 285deg,#8deaff20 285deg 360deg);animation:skillCooldownSpin 1.8s linear infinite}.skill-circle.cooldown-active .move-status{z-index:2;background:#080f1b38;color:#fff;text-shadow:0 2px 6px #000}@keyframes skillCooldownSpin{to{transform:rotate(360deg)}}
 .skill-circle.energy-low .move-status{background:#101421bd;color:#e7d9ff;font-size:13px}
 .skill-circle.ready-ultimate:not(:disabled){animation:ultimatePulse 1.25s ease-in-out infinite}
 @keyframes ultimatePulse{0%,100%{box-shadow:0 0 9px var(--skill-accent),inset 0 0 12px #06101d}50%{box-shadow:0 0 22px var(--skill-accent),0 0 34px var(--skill-accent),inset 0 0 16px #ffffff20}}
