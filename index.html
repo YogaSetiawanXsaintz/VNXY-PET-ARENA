@@ -522,9 +522,12 @@ body[data-graphics="high"] #home .pet-art img{filter:drop-shadow(0 5px 8px #0008
 @media(max-width:767px){.monster-detail-visual{height:clamp(240px,38vh,340px);min-height:240px;max-height:none}}
 
 /* SHADOW character collection theme */
-.pet.element-shadow{border-color:#9478ff;background:linear-gradient(145deg,#211b3b,#0b1428 65%,#071321);box-shadow:inset 0 0 22px #8d6cff18,0 0 14px #8d6cff20}
-.pet.element-shadow .element-label,.collection-card.shadow .element-label{color:#b8a4ff}
-.pet.element-shadow.selected{border-color:#c4b4ff;box-shadow:0 0 22px #9675ff66,inset 0 0 25px #8e6bff28}
+.pet.element-shadow{--element:#a78bfa;--element-soft:#a78bfa24;border-color:#9478ff;background:linear-gradient(155deg,#30234f 0%,#171a35 58%,#071321);box-shadow:inset 0 0 22px #8d6cff18,0 0 14px #8d6cff20}
+.pet.element-shadow .pet-art{border-color:#a78bfa66;background:radial-gradient(ellipse at 50% 58%,#a78bfa35,transparent 72%)}
+.pet.element-shadow .pet-art img{object-fit:contain;max-height:178px;filter:drop-shadow(0 8px 12px #0009) drop-shadow(0 0 10px #a78bfa55)}
+.pet.element-shadow .element-label,.collection-card.shadow .element-label{color:#c4b5fd}
+.pet.element-shadow.selected{border-color:#c4b5fd;box-shadow:0 0 0 1px #c4b5fd,0 0 22px #9675ff66,inset 0 0 25px #8e6bff28}
+.pet.element-shadow .picked-label{background:#c4b5fd;color:#21143d}
 .collection-card.shadow{--card-accent:#a78bfa;--card-glow:#8b5cf655}
 </style>
 </head>
@@ -543,7 +546,7 @@ body[data-graphics="high"] #home .pet-art img{filter:drop-shadow(0 5px 8px #0008
   <div class="pet element-fire" data-pet="Pyro"><div class="pet-art"><div class="creature"><img src="./assets/pyro-menu.png" alt="PYRO character" loading="eager" onerror="this.replaceWith(document.createTextNode('🔥'))"></div></div><div class="pet-copy"><span class="element-label">API · FIRE</span><strong>PYRO</strong><small>Fire guardian striker</small><div class="pet-stats"><span>HP <b>120</b></span><span>ATK <b>23</b></span><span>SPD <b>22</b></span></div></div><span class="picked-label">DIPILIH</span></div>
   <div class="pet element-tech selected" data-pet="Robot"><div class="pet-art"><div class="creature"><img src="./assets/robot-menu.png" alt="Robot character" loading="eager" onerror="this.style.display='none';this.parentElement.textContent='🤖'"></div></div><div class="pet-copy"><span class="element-label">TEKNOLOGI · TECH</span><strong>Robot</strong><small>Prototype fighter</small><div class="pet-stats"><span>HP <b>115</b></span><span>ATK <b>19</b></span><span>SPD <b>13</b></span></div></div><span class="picked-label">DIPILIH</span></div>
 
-  <div class="pet element-shadow" data-pet="Shadow"><div class="pet-art"><div class="creature"><img src="./assets/shadow-menu.png" alt="SHADOW" loading="lazy" onerror="this.replaceWith(document.createTextNode('🌑'))"></div></div><div class="pet-copy"><span class="element-label">SHADOW · BAYANGAN</span><strong>SHADOW</strong><small>Shadow fighter · skill menyusul</small><div class="pet-stats"><span>HP <b>125</b></span><span>ATK <b>22</b></span><span>SPD <b>24</b></span></div></div><span class="picked-label">DIPILIH</span></div>
+  <div class="pet element-shadow" data-pet="Shadow"><div class="pet-art"><div class="creature"><img src="./assets/shadow-menu.png" alt="SHADOW" loading="lazy" onerror="this.replaceWith(document.createTextNode('🌑'))"></div></div><div class="pet-copy"><span class="element-label">SHADOW · BAYANGAN</span><strong>SHADOW</strong><small>Swift shadow striker</small><div class="pet-stats"><span>HP <b>125</b></span><span>ATK <b>22</b></span><span>SPD <b>24</b></span></div></div><span class="picked-label">DIPILIH</span></div>
  </div>
  <div class="map-panel home-map"><div class="map-heading"><div><span class="tag">BATTLE ENVIRONMENT</span><strong>🗺️ Pilih Arena</strong></div><span class="map-selected" id="mapSelected">Arena aktif: Sakura Garden</span></div>
   <div class="map-grid" id="mapPicker">
