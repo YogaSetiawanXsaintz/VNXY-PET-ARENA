@@ -2491,7 +2491,7 @@ import { OrbitControls } from 'https://cdn.jsdelivr.net/npm/three@0.160.0/exampl
   // Use the exact same interaction system as LIHAT DETAIL (OrbitControls).
   controls=new OrbitControls(camera,renderer.domElement);
   controls.enableDamping=true;controls.dampingFactor=.07;
-  controls.enablePan=false;controls.enableZoom=true;
+  controls.enablePan=false;controls.enableZoom=true;controls.enableRotate=false;
   controls.minDistance=3.2;controls.maxDistance=9;
   controls.rotateSpeed=.8;controls.zoomSpeed=.8;
   controls.target.set(0,.98,0);controls.update();
@@ -2564,7 +2564,34 @@ import { OrbitControls } from 'https://cdn.jsdelivr.net/npm/three@0.160.0/exampl
   const name=document.querySelector('#petPicker .pet.selected')?.dataset.pet||document.querySelector('#vnxyHomeName')?.textContent||'';
   if(name&&(name!==activeName||(!modelRoot&&loadingName!==name&&!fallback()?.classList.contains('is-visible'))))loadActive(name);else startLoop();
  }
- function bind(){const cv=canvas();if(!cv||cv.dataset.vnxyBound)return;cv.dataset.vnxyBound='1';cv.style.pointerEvents='auto';cv.style.touchAction='none';cv.style.cursor='grab';}
+ function bind(){
+  const cv=canvas();if(!cv||cv.dataset.vnxyBound)return;cv.dataset.vnxyBound='1';
+  cv.style.pointerEvents='auto';cv.style.touchAction='none';cv.style.cursor='grab';
+  let dragging=false,pointerId=null,lastX=0;
+  cv.addEventListener('pointerdown',e=>{
+   if(!modelRoot||(e.button!==undefined&&e.button!==0))return;
+   dragging=true;pointerId=e.pointerId;lastX=e.clientX;
+   try{cv.setPointerCapture(e.pointerId)}catch(_){}
+   cv.style.cursor='grabbing';e.preventDefault();
+  },{passive:false});
+  cv.addEventListener('pointermove',e=>{
+   if(!dragging||pointerId!==e.pointerId||!modelRoot)return;
+   const dx=e.clientX-lastX;lastX=e.clientX;
+   if(!Number.isFinite(dx)||dx===0)return;
+   // Putar HANYA model GLB; pedestal tetap diam.
+   modelRoot.rotation.y+=dx*.012;
+   if(renderer&&scene&&camera)renderer.render(scene,camera);
+   if(!hasRotated){hasRotated=true;hint()?.classList.add('is-hidden')}
+   e.preventDefault();
+  },{passive:false});
+  const stopDrag=e=>{
+   if(!dragging||(e.pointerId!==undefined&&pointerId!==e.pointerId))return;
+   dragging=false;pointerId=null;cv.style.cursor='grab';
+  };
+  cv.addEventListener('pointerup',stopDrag);
+  cv.addEventListener('pointercancel',stopDrag);
+  cv.addEventListener('lostpointercapture',stopDrag);
+ }
  window.addEventListener('vnxy-home-character-change',e=>{if(isHome())loadActive(e.detail?.name||'')});
  document.addEventListener('click',e=>{if(e.target.closest('.rpg-tab[data-screen]'))setTimeout(sync,0)});
  document.addEventListener('click',e=>{if(e.target.closest('[data-quality]'))setTimeout(()=>{disposeViewer();setup();sync()},80)});
