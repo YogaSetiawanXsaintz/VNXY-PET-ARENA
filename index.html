@@ -2454,7 +2454,7 @@ import { GLTFLoader } from 'https://cdn.jsdelivr.net/npm/three@0.160.0/examples/
  const fallback=()=>document.getElementById('vnxyHomeFallback');
  const hint=()=>document.getElementById('vnxyHomeRotateHint');
  let renderer=null,scene=null,camera=null,platform=null,modelRoot=null,mixer=null,raf=0,resizeObserver=null,clock=new THREE.Clock();
- let activeName='',loadToken=0,dragging=false,pointerId=null,lastX=0,velocity=0,hasRotated=false;
+ let activeName='',loadingName='',loadToken=0,dragging=false,pointerId=null,lastX=0,velocity=0,hasRotated=false;
  const isHome=()=>document.body.classList.contains('vnxy-home-active')&&!document.body.classList.contains('battle-mode')&&!!document.querySelector('.rpg-screen[data-page="home"].active');
  function qualityNow(){try{return localStorage.getItem('vnxy_graphics_quality')||'low'}catch(e){return'low'}}
  function showFallback(name,reason){
@@ -2518,14 +2518,15 @@ import { GLTFLoader } from 'https://cdn.jsdelivr.net/npm/three@0.160.0/examples/
  }
  async function loadActive(name){
   const el=stage();if(!el||!name)return;
-  if(name===activeName&&modelRoot)return;
-  activeName=name;const mine=++loadToken;stopLoop();disposeModel();clearFallback();
-  if(!setup())return;
-  const path=window.VNXYGetCharacterModelPath?.(name);
-  if(!path){showFallback(name,new Error('Data registry belum memiliki path GLB untuk karakter ini.'));startLoop();return}
+  if(name===activeName&&(modelRoot||loadingName===name||fallback()?.classList.contains('is-visible')))return;
+  activeName=name;loadingName=name;const mine=++loadToken;stopLoop();disposeModel();clearFallback();
+  let path=null;
   try{
+   if(!setup())throw new Error('Canvas Home atau WebGL tidak berhasil diinisialisasi.');
+   path=window.VNXYGetCharacterModelPath?.(name);
+   if(!path){loadingName='';showFallback(name,new Error('Data registry belum memiliki path GLB untuk karakter ini.'));startLoop();return}
    console.log('[VNXY HOME] Mulai memuat GLB:',name,path);
-   const gltf=await homeLoader.loadAsync(path);
+   const gltf=await homeLoader.loadAsync(new URL(path,document.baseURI).href);
    const loaded=gltf.scene;
    if(mine!==loadToken||!isHome()){loaded.traverse(o=>{if(o.isMesh){o.geometry?.dispose?.();if(o.material){const mats=Array.isArray(o.material)?o.material:[o.material];mats.forEach(m=>m?.dispose?.())}}});return}
    const bounds=new THREE.Box3().setFromObject(loaded);
@@ -2536,10 +2537,12 @@ import { GLTFLoader } from 'https://cdn.jsdelivr.net/npm/three@0.160.0/examples/
    loaded.updateMatrixWorld(true);
    modelRoot=new THREE.Group();modelRoot.add(loaded);scene.add(modelRoot);
    const clips=gltf.animations||[];if(clips.length){mixer=new THREE.AnimationMixer(loaded);const idle=clips.find(a=>/idle|stand|breath/i.test(a.name))||clips[0];mixer.clipAction(idle).play()}
+   loadingName='';
    console.log('[VNXY HOME] Model selesai dimuat:',name,path,'meshes=',(()=>{let n=0;loaded.traverse(o=>{if(o.isMesh)n++});return n})(),'boundingBox=',size,'scale=',scale,'platformTop=',platformTop);
    startLoop();
   }catch(error){
    if(mine!==loadToken)return;
+   loadingName='';
    console.error('[VNXY HOME] Gagal memuat GLB:',name,path,error);
    disposeModel();showFallback(name,error);startLoop();
   }
@@ -2547,7 +2550,7 @@ import { GLTFLoader } from 'https://cdn.jsdelivr.net/npm/three@0.160.0/examples/
  function sync(){
   if(!isHome()){stopLoop();if(!modelRoot){loadToken++;activeName=''}return}
   const name=document.querySelector('#petPicker .pet.selected')?.dataset.pet||document.querySelector('#vnxyHomeName')?.textContent||'';
-  if(name&&name!==activeName)loadActive(name);else startLoop();
+  if(name&&(name!==activeName||(!modelRoot&&loadingName!==name&&!fallback()?.classList.contains('is-visible'))))loadActive(name);else startLoop();
  }
  function onDown(e){
   if(!isHome()||e.button!==undefined&&e.button!==0)return;
@@ -2580,7 +2583,10 @@ import { GLTFLoader } from 'https://cdn.jsdelivr.net/npm/three@0.160.0/examples/
  const mo=new MutationObserver(()=>sync());mo.observe(document.body,{attributes:true,attributeFilter:['class']});
  document.querySelectorAll('.rpg-screen').forEach(p=>mo.observe(p,{attributes:true,attributeFilter:['class']}));
  const picker=document.getElementById('petPicker');if(picker){const po=new MutationObserver(()=>{if(isHome())setTimeout(sync,0)});po.observe(picker,{subtree:true,attributes:true,attributeFilter:['class']})}
- const wait=()=>{if(canvas()){bind();if(isHome())sync()}else requestAnimationFrame(wait)};wait();
+ const wait=()=>{if(canvas()){bind();sync()}else requestAnimationFrame(wait)};wait();
+ window.addEventListener('load',()=>setTimeout(sync,0),{once:true});
+ document.addEventListener('DOMContentLoaded',()=>setTimeout(sync,0),{once:true});
+ console.log('[VNXY HOME] Runtime aktif; menunggu Home dan karakter terpilih.');
 })();
 </script>
 
