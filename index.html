@@ -1051,12 +1051,11 @@ function renderBattle(){
 function updateActionButtons(){
  if(!battle)return;const active=battle.roster.find(p=>p.id===(mode==='solo'?'local':myId))||battle.roster[battle.turn];if(!active)return;const energy=Math.max(0,Number(active.energy)||0),round=battle.round||1;const shadow=active.pet==='Shadow',shadowCd=k=>Math.max(0,(active.shadowCooldowns?.[k]||0)-round);const skillLeft=Math.max(0,((active.skillCooldownUntil||0)-Date.now())/1000),skill=$('skillBtn'),ultimate=$('ultimateBtn'),strike=$('strikeBtn'),guard=$('guardBtn');
  const paintCd=(btn,n)=>{if(!btn)return;btn.dataset.cooldownTurns=String(n||0);let chip=btn.querySelector('.move-cd');if(!chip){chip=document.createElement('span');chip.className='move-cd';btn.appendChild(chip)}chip.textContent=n>0?'CD '+n+' TURN':'';btn.classList.toggle('cooldown-active',n>0)};
- if(skill){const pyro=active.pet==='Pyro',n=pyro?Math.max(0,(active.pyroCooldowns?.stomp||0)-round):shadow?shadowCd('eruption'):Math.ceil(skillLeft);skill.disabled=turnBusy||((pyro||shadow)?n>0:skillLeft>0);skill.querySelector('.move-icon').textContent=pyro?'🌋':shadow?'💎':'🛡️';skill.querySelector('.move-label').textContent=pyro?'Eruption Stomp':shadow?'Amethyst Eruption':'Plasma Shield Dash';paintCd(skill,(pyro||shadow)?n:0);skill.dataset.cooldownSeconds=String(Math.ceil(skillLeft));skill.style.setProperty('--cd-progress',!pyro&&!shadow&&skillLeft>0?Math.max(0,Math.min(1,skillLeft/12)):0)}
- if(ultimate){const pyro=active.pet==='Pyro';ultimate.disabled=turnBusy||energy<100;ultimate.querySelector('.move-charge').textContent=energy+'%';ultimate.querySelector('.move-icon').textContent=pyro?'☀️':shadow?'🔮':'🌟';ultimate.querySelector('.move-label').textContent=pyro?'Solar Detonation':shadow?'Void Crystal Nova':'Overcharge Nova';paintCd(ultimate,0)}
- if(strike){const pyro=active.pet==='Pyro',n=pyro?Math.max(0,(active.pyroCooldowns?.jab||0)-round):shadow?shadowCd('jab'):0;strike.disabled=turnBusy||(shadow&&n>0);strike.querySelector('.move-icon').textContent=pyro?'🔥':shadow?'💎':'⚡';strike.querySelector('.move-label').textContent=pyro?'Blazing Jab':shadow?'Crystal Jab':'Thunder Laser';paintCd(strike,(pyro||shadow)?n:0)}
- if(guard){const pyro=active.pet==='Pyro',n=pyro?Math.max(0,(active.pyroCooldowns?.block||0)-round):shadow?shadowCd('guard'):0;guard.disabled=turnBusy||((pyro||shadow)&&n>0);guard.querySelector('.move-icon').textContent=pyro?'🛡️':shadow?'🔮':'🔰';guard.querySelector('.move-label').textContent=pyro?'Ember Block':shadow?'Prism Guard':'Energy Shield';paintCd(guard,(pyro||shadow)?n:0)}
-}
- const isMyTurn=!!battle.roster[battle.turn]&&battle.roster[battle.turn].id===(mode==='solo'?'local':myId);
+ if(skill){const pyro=active.pet==='Pyro',n=pyro?Math.max(0,(active.pyroCooldowns?.stomp||0)-round):shadow?shadowCd('eruption'):Math.ceil(skillLeft);skill.disabled=turnBusy||((pyro||shadow)?n>0:skillLeft>0);skill.querySelector('.move-icon').textContent=pyro?'🌋':shadow?'💎':'🛡️';paintCd(skill,(pyro||shadow)?n:0);skill.dataset.cooldownSeconds=String(Math.ceil(skillLeft));skill.style.setProperty('--cd-progress',!pyro&&!shadow&&skillLeft>0?Math.max(0,Math.min(1,skillLeft/12)):0)}
+ if(ultimate){const pyro=active.pet==='Pyro';ultimate.disabled=turnBusy||energy<100;ultimate.querySelector('.move-charge').textContent=energy+'%';ultimate.querySelector('.move-icon').textContent=pyro?'☀️':shadow?'🔮':'🌟';paintCd(ultimate,0)}
+ if(strike){const pyro=active.pet==='Pyro',n=pyro?Math.max(0,(active.pyroCooldowns?.jab||0)-round):shadow?shadowCd('jab'):0;strike.disabled=turnBusy||(shadow&&n>0);strike.querySelector('.move-icon').textContent=pyro?'🔥':shadow?'💎':'⚡';paintCd(strike,(pyro||shadow)?n:0)}
+ if(guard){const pyro=active.pet==='Pyro',n=pyro?Math.max(0,(active.pyroCooldowns?.block||0)-round):shadow?shadowCd('guard'):0;guard.disabled=turnBusy||((pyro||shadow)&&n>0);guard.querySelector('.move-icon').textContent=pyro?'🛡️':shadow?'🔮':'🔰';paintCd(guard,(pyro||shadow)?n:0)}
+const isMyTurn=!!battle.roster[battle.turn]&&battle.roster[battle.turn].id===(mode==='solo'?'local':myId);
  const palette={Robot:'#f6d44b',Pyro:'#ff8538',Shadow:'#b77aff',Flarefox:'#ff7a3d',Aquafin:'#35bfff',Mossling:'#62e58c'};
  const accent=palette[active.pet]||'#39dfff';
  const cluster=$('battleSkillCluster');if(cluster)cluster.style.setProperty('--skill-accent',accent);
@@ -1082,6 +1081,7 @@ function updateActionButtons(){
   else if(move==='ultimate')btn.disabled=energyBlocked;
  });
 
+}
 setInterval(()=>{if(battle&&!battle.finished)updateActionButtons()},200);
 function action(move){
  if(!battle||battle.finished||turnBusy)return;
