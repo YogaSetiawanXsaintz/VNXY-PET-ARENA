@@ -2481,8 +2481,12 @@ import {GLTFLoader} from 'https://cdn.jsdelivr.net/npm/three@0.160.0/examples/js
   const tick=()=>{
    raf=0;if(!renderer||!root||!isHome())return;
    const dt=Math.min(clock.getDelta(),.05);
-   if(!dragging){root.rotation.y+=velocity*dt;velocity*=Math.pow(.94,dt*60);if(Math.abs(velocity)<.012)velocity=0;if(velocity===0)root.rotation.y+=.16*dt}
-   const t=clock.elapsedTime;root.position.y=.025+Math.sin(t*1.45)*.025;
+   const t=clock.elapsedTime;
+   if(!dragging){root.rotation.y+=velocity*dt;velocity*=Math.pow(.94,dt*60);if(Math.abs(velocity)<.012)velocity=0;if(velocity===0)root.rotation.y+=.42*dt}
+   // Procedural idle motion also works when the GLB has no embedded animation clips.
+   root.rotation.x=Math.sin(t*.72)*.025;
+   root.rotation.z=Math.sin(t*1.05)*.035;
+   root.position.y=.035+Math.sin(t*1.8)*.045;
    if(mixer)mixer.update(dt);
    renderer.render(scene,camera);
    raf=requestAnimationFrame(tick);
