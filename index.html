@@ -1470,6 +1470,145 @@ body.vnxy-home-active .rpg-sidebar{min-height:calc(100vh - 110px)!important}
 @media(max-width:700px){.vnxy-platform-scene.vnxy-static-stage{height:270px!important}#vnxyHomeArt{height:250px!important}#vnxyHomeArt .creature img{max-height:245px!important}}
 @media(max-width:390px){.vnxy-platform-scene.vnxy-static-stage{height:230px!important}#vnxyHomeArt{height:215px!important}#vnxyHomeArt .creature img{max-height:210px!important}}
 
+
+/* VNXY ELEMENT PORTAL HOME — visual-only layer; existing game controls/data remain wired. */
+body.vnxy-home-active{background:radial-gradient(ellipse at 50% 30%,#d8e8ff 0%,#8195c5 34%,#526b9a 64%,#253b65 100%)!important;color:#183b5b!important;overflow-x:hidden}
+body.vnxy-home-active:before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(ellipse at 50% 48%,#f5fbff 0%,#dceaff66 28%,transparent 54%),linear-gradient(180deg,#718fc0 0%,#a7b8d7 62%,#d9e4f1 100%)}
+body.vnxy-home-active>.wrap{width:100%!important;max-width:1800px!important;min-height:100vh!important;padding:12px clamp(10px,2.5vw,42px) 8px!important;display:flex!important;flex-direction:column!important;gap:8px!important}
+body.vnxy-home-active>.wrap>.top{order:0!important;flex:none!important;background:transparent!important;border:0!important;box-shadow:none!important;padding:2px 12px!important;min-height:48px!important}
+body.vnxy-home-active .vnxy-brand-lockup .brand{font-size:clamp(17px,2.1vw,27px)!important;letter-spacing:1.2px!important;color:#174f8d!important;text-shadow:0 2px 8px #dff6ff}
+body.vnxy-home-active .vnxy-brand-lockup .brand span{color:#08aee7!important}
+body.vnxy-home-active .vnxy-brand-sub{color:#d9f4ff!important;font-size:7px!important;letter-spacing:1.5px!important}
+body.vnxy-home-active .vnxy-profilebar{gap:9px!important}
+body.vnxy-home-active .vnxy-profile-info{display:none!important}
+body.vnxy-home-active .vnxy-profile-avatar{display:none!important}
+body.vnxy-home-active .vnxy-currency-pill{min-width:66px!important;justify-content:center!important;padding:8px 13px!important;border-radius:99px!important;background:#e8f5ffed!important;border:1px solid #ffffff!important;color:#235078!important;box-shadow:0 4px 14px #183c6530!important}
+body.vnxy-home-active .vnxy-currency-pill.gold{background:#fff0c7!important;color:#9a6100!important}
+body.vnxy-home-active .vnxy-currency-pill.diamond{background:#e4f6ff!important;color:#0876b4!important}
+body.vnxy-home-active .vnxy-mail-icon{background:#e8f5ff!important;color:#315c85!important;border:1px solid #fff!important}
+body.vnxy-home-active .vnxy-connection{display:none!important}
+body.vnxy-home-active .rpg-shell{display:grid!important;grid-template-columns:82px minmax(0,1fr)!important;gap:12px!important;min-height:calc(100vh - 84px)!important;align-items:stretch!important}
+body.vnxy-home-active .rpg-sidebar{position:relative!important;top:auto!important;min-height:0!important;height:calc(100vh - 115px)!important;max-height:760px!important;display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;gap:12px!important;padding:8px 0!important;background:transparent!important;border:0!important;box-shadow:none!important}
+body.vnxy-home-active .rpg-tab{width:72px!important;height:72px!important;min-height:72px!important;padding:0!important;display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;gap:3px!important;border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important;color:#31577d!important}
+body.vnxy-home-active .rpg-tab b{width:48px!important;height:48px!important;min-width:48px!important;display:grid!important;place-items:center!important;border-radius:50%!important;background:linear-gradient(145deg,#fff,#dcecf8)!important;border:1px solid #ffffff!important;color:#4a82ad!important;font-size:22px!important;box-shadow:0 5px 15px #173d6330!important}
+body.vnxy-home-active .rpg-tab span{display:block!important;font-size:9px!important;letter-spacing:.2px!important;color:#31577d!important}
+body.vnxy-home-active .rpg-tab.active{background:transparent!important;box-shadow:none!important}
+body.vnxy-home-active .rpg-tab.active b{background:linear-gradient(145deg,#fff3a7,#ffbd23)!important;color:#fff!important;box-shadow:0 0 20px #ffd34eaa,0 5px 16px #7c541c44!important}
+body.vnxy-home-active .rpg-tab.active span{color:#244e78!important}
+body.vnxy-home-active .rpg-screen-area{min-width:0!important;min-height:0!important}
+body.vnxy-home-active .rpg-screen[data-page="home"]{display:grid!important;grid-template-areas:"lobby" "bottom" "quality"!important;grid-template-rows:minmax(0,1fr) auto auto!important;gap:6px!important;min-height:calc(100vh - 95px)!important;background:transparent!important}
+body.vnxy-home-active .vnxy-home-layout{display:grid!important;grid-template-columns:minmax(0,1fr) minmax(210px,270px)!important;grid-template-areas:"center right"!important;gap:clamp(10px,2vw,28px)!important;min-height:0!important;align-items:center!important}
+body.vnxy-home-active .vnxy-home-center{position:relative!important;display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;min-height:0!important;height:100%!important;padding:0!important;border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important;overflow:visible!important;gap:0!important}
+body.vnxy-home-active .vnxy-home-showcase{width:100%!important;min-height:0!important;height:100%!important;display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;padding:0!important;margin:0!important;background:transparent!important;border:0!important;box-shadow:none!important}
+body.vnxy-home-active .vnxy-portal-scene{position:relative!important;width:min(100%,920px)!important;height:clamp(420px,66vh,690px)!important;display:flex!important;align-items:flex-end!important;justify-content:center!important;isolation:isolate!important;overflow:visible!important;touch-action:pan-y!important;--active-glow:#b36aff}
+body.vnxy-home-active .vnxy-portal-sky{position:absolute;inset:0;z-index:-4;background:radial-gradient(ellipse at 50% 44%,#f8fcff 0%,#e4efff 25%,#b5c8e9 48%,#819ac5 72%,transparent 80%);filter:blur(2px)}
+body.vnxy-home-active .vnxy-portal-ring{position:absolute;left:50%;top:45%;width:min(76%,590px);aspect-ratio:1;border-radius:50%;transform:translate(-50%,-50%);z-index:-2;filter:drop-shadow(0 15px 18px #142f5544)}
+body.vnxy-home-active .vnxy-portal-stone{position:absolute;inset:0;border-radius:50%;background:conic-gradient(from -30deg,#26364d 0deg,#4c5366 26deg,#26364d 54deg,#34445b 84deg,#1c304c 115deg,#46566d 145deg,#24344c 180deg,#4d5368 215deg,#25364d 250deg,#4b5369 290deg,#26364d 330deg,#26364d 360deg);box-shadow:inset 0 0 0 17px #192a43,inset 0 0 0 23px #68778b,inset 0 0 35px 30px #071a35,0 0 30px #8bbdff44;animation:vnxyPortalTurn 95s linear infinite}
+body.vnxy-home-active .vnxy-portal-stone:before{content:"";position:absolute;inset:8%;border:12px dashed #8290a5;border-radius:50%;opacity:.52;box-shadow:0 0 15px #9ab8db}
+body.vnxy-home-active .vnxy-portal-segments{position:absolute;inset:0;border-radius:50%;animation:vnxyPortalTurn 95s linear infinite;pointer-events:none}
+body.vnxy-home-active .vnxy-portal-segments span{position:absolute;width:38px;height:38px;display:grid;place-items:center;border-radius:50%;font-size:20px;background:#172943dd;border:1px solid #ffffff66;box-shadow:0 0 15px currentColor;opacity:.75;transition:filter .3s,opacity .3s,transform .3s}
+body.vnxy-home-active .vnxy-portal-segments .fire{top:8%;left:13%;color:#ff7544}
+body.vnxy-home-active .vnxy-portal-segments .lightning{top:2%;right:18%;color:#ffe15b}
+body.vnxy-home-active .vnxy-portal-segments .nature{top:42%;right:0;color:#8bea70}
+body.vnxy-home-active .vnxy-portal-segments .ice{bottom:8%;right:17%;color:#6af4ff}
+body.vnxy-home-active .vnxy-portal-segments .water{bottom:10%;left:15%;color:#55bfff}
+body.vnxy-home-active .vnxy-portal-segments .void{top:42%;left:0;color:#ca7aff}
+body.vnxy-home-active .vnxy-portal-scene[data-element="fire"] .fire,body.vnxy-home-active .vnxy-portal-scene[data-element="tech"] .lightning,body.vnxy-home-active .vnxy-portal-scene[data-element="nature"] .nature,body.vnxy-home-active .vnxy-portal-scene[data-element="ice"] .ice,body.vnxy-home-active .vnxy-portal-scene[data-element="water"] .water,body.vnxy-home-active .vnxy-portal-scene[data-element="shadow"] .void{opacity:1;filter:brightness(1.65);transform:scale(1.2);box-shadow:0 0 25px currentColor,0 0 45px currentColor}
+body.vnxy-home-active .vnxy-portal-core{position:absolute;inset:14%;border-radius:50%;background:radial-gradient(ellipse at 50% 42%,#ffffff 0%,#f2f8ff 42%,#d6e6fa 72%,#b7cce9 100%);box-shadow:0 0 30px 18px #e6f5ffcc,inset 0 0 38px #ffffff;z-index:-1}
+body.vnxy-home-active .vnxy-platform-glow{position:absolute;left:50%;bottom:3%;width:min(65%,510px);height:75px;transform:translateX(-50%) perspective(420px) rotateX(62deg);border-radius:50%;background:radial-gradient(ellipse,#ffffff 0%,#d8f7ff 22%,#7edbff 48%,#b9a5ff 68%,transparent 75%);box-shadow:0 0 25px #b8efff,0 0 55px #9b8cff;z-index:0}
+body.vnxy-home-active .vnxy-foot-shadow{position:absolute;left:50%;bottom:8%;width:20%;height:22px;transform:translateX(-50%);border-radius:50%;background:#25385c99;filter:blur(9px);z-index:1;animation:vnxyShadowPulse 2.8s ease-in-out infinite}
+body.vnxy-home-active .vnxy-home-art{position:absolute!important;left:50%!important;bottom:7%!important;transform:translateX(calc(-50% + var(--portrait-shift,0px))) rotate(var(--portrait-tilt,0deg))!important;transform-origin:50% 90%!important;width:min(38%,300px)!important;height:clamp(250px,39vh,390px)!important;display:flex!important;align-items:flex-end!important;justify-content:center!important;z-index:3!important;overflow:visible!important;cursor:grab!important;touch-action:pan-y!important;user-select:none!important;transition:transform .42s cubic-bezier(.18,.9,.24,1)!important}
+body.vnxy-home-active .vnxy-home-art.dragging{transition:none!important;cursor:grabbing!important}
+body.vnxy-home-active .vnxy-home-art .pet-art,body.vnxy-home-active .vnxy-home-art .creature{width:100%!important;height:100%!important;display:flex!important;align-items:flex-end!important;justify-content:center!important;padding:0!important;margin:0!important;background:transparent!important;border:0!important;box-shadow:none!important;overflow:visible!important}
+body.vnxy-home-active .vnxy-home-art .creature img{width:100%!important;height:100%!important;max-height:none!important;object-fit:contain!important;object-position:50% calc(100% - var(--foot-offset,0px))!important;filter:drop-shadow(0 8px 8px #15274455)!important;pointer-events:none!important;user-select:none!important;-webkit-user-drag:none!important}
+body.vnxy-home-active .vnxy-home-art .creature{font-size:clamp(130px,19vw,220px)!important}
+body.vnxy-home-active .vnxy-home-art .creature img{animation:vnxyPortraitFloat 2.8s ease-in-out infinite}
+body.vnxy-home-active .vnxy-home-chat{position:absolute!important;left:10%!important;bottom:19%!important;margin:0!important;padding:8px 13px!important;border-radius:99px!important;background:#f4faffdf!important;color:#244b70!important;border:1px solid #fff!important;box-shadow:0 5px 18px #264d7530!important;font-size:11px!important}
+body.vnxy-home-active .vnxy-nameplate{position:relative!important;width:auto!important;max-width:100%!important;display:flex!important;flex-direction:column!important;align-items:center!important;gap:5px!important;margin-top:-3px!important;padding:0!important;background:transparent!important;border:0!important;box-shadow:none!important;text-align:center!important;z-index:4!important}
+body.vnxy-home-active .vnxy-nameplate-copy span{color:#567c9c!important;font-size:9px!important;letter-spacing:3px!important;font-weight:900!important}
+body.vnxy-home-active .vnxy-nameplate-copy h2{margin:0!important;color:#183e66!important;font-size:clamp(25px,3.2vw,42px)!important;line-height:1.05!important}
+body.vnxy-home-active .vnxy-nameplate-copy p{margin:3px 0!important;color:#6483a0!important;font-size:11px!important}
+body.vnxy-home-active .vnxy-home-stats{display:flex!important;gap:7px!important;justify-content:center!important}
+body.vnxy-home-active .vnxy-home-stats span{padding:6px 11px!important;border-radius:99px!important;background:#f5faffed!important;border:1px solid #fff!important;color:#57728b!important;font-size:10px!important;box-shadow:0 3px 10px #315b7d22!important}
+body.vnxy-home-active .vnxy-home-stats b{color:#1e466b!important}
+body.vnxy-home-active .vnxy-home-battle{position:relative!important;right:auto!important;bottom:auto!important;min-width:230px!important;min-height:58px!important;margin:12px 0 2px!important;padding:12px 32px!important;border:2px solid #fff1a4!important;border-radius:99px!important;background:linear-gradient(180deg,#ffe96a,#ffb817)!important;color:#634500!important;font-size:24px!important;font-weight:1000!important;box-shadow:0 5px 0 #bd7b0c,0 10px 22px #9d711f55!important;z-index:6!important}
+body.vnxy-home-active .vnxy-home-battle span{font-size:22px!important}
+body.vnxy-home-active .vnxy-home-right{align-self:center!important;gap:8px!important;max-width:270px!important}
+body.vnxy-home-active .home-command-card{padding:14px!important;border:1px solid #ffffff!important;border-radius:18px!important;background:#f1f8ffed!important;color:#274d6b!important;box-shadow:0 9px 24px #25476b24!important;backdrop-filter:blur(10px)!important}
+body.vnxy-home-active .home-command-card .tag{color:#7898b1!important;font-size:9px!important}
+body.vnxy-home-active .home-command-card h3{margin:4px 0 10px!important;color:#254b6d!important;font-size:18px!important}
+body.vnxy-home-active .home-command-card .quest-line{padding:9px 0!important;border-color:#b7cde0!important;color:#486984!important;font-size:11px!important}
+body.vnxy-home-active .home-command-card .quest-reward{color:#aa780e!important}
+body.vnxy-home-active .event-banner{align-self:stretch!important;margin:0!important;padding:8px 11px!important;border-radius:12px!important;font-size:10px!important;cursor:pointer}
+body.vnxy-home-active .home-bottom{display:grid!important;grid-template-columns:minmax(120px,.9fr) minmax(170px,1fr) minmax(250px,1.5fr)!important;gap:7px!important;align-items:center!important;padding:8px 12px!important;margin:0!important;border:1px solid #ffffffa8!important;border-radius:28px!important;background:#eaf4ffb8!important;box-shadow:0 5px 18px #23486c20!important;backdrop-filter:blur(9px)!important}
+body.vnxy-home-active .home-player label{display:block!important;color:#456987!important;font-size:8px!important;margin:0 0 3px!important}
+body.vnxy-home-active .home-bottom .field{margin:0!important;min-height:34px!important;padding:7px 10px!important;background:#f8fcff!important;border:1px solid #c4d8e8!important;color:#234866!important;font-size:11px!important}
+body.vnxy-home-active .solo-cta{min-height:36px!important;padding:7px 12px!important;border:0!important;border-radius:99px!important;background:linear-gradient(180deg,#ffeb68,#ffae13)!important;color:#694700!important;font-size:11px!important;box-shadow:0 3px 0 #c88712!important}
+body.vnxy-home-active .room-tools{display:grid!important;grid-template-columns:minmax(90px,1fr) auto auto!important;gap:6px!important;align-items:center!important}
+body.vnxy-home-active .room-btn{min-height:34px!important;padding:6px 10px!important;background:#f8fcff!important;color:#355c7d!important;border:1px solid #c4d8e8!important;font-size:10px!important;white-space:nowrap!important}
+body.vnxy-home-active .home-utility{justify-self:end!important;margin:0!important;padding:0!important;background:transparent!important;border:0!important}
+body.vnxy-home-active .quality-panel{display:flex!important;align-items:center!important;gap:7px!important;padding:4px 8px!important;border-radius:99px!important;background:#eaf4ffb8!important;color:#4c6e8a!important}
+body.vnxy-home-active .quality-panel strong,body.vnxy-home-active .quality-panel small{font-size:9px!important}
+body.vnxy-home-active .quality-options{display:flex!important;gap:2px!important}
+body.vnxy-home-active .quality-btn{padding:4px 7px!important;font-size:8px!important;background:#fff!important;color:#476783!important;border:0!important}
+body.vnxy-home-active .quality-btn.active{background:#315c7e!important;color:#fff!important}
+@keyframes vnxyPortalTurn{to{transform:rotate(360deg)}}
+@keyframes vnxyPortraitFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
+@keyframes vnxyShadowPulse{0%,100%{opacity:.55;transform:translateX(-50%) scaleX(1)}50%{opacity:.3;transform:translateX(-50%) scaleX(.78)}}
+@media(max-width:900px){
+ body.vnxy-home-active .vnxy-home-layout{grid-template-columns:minmax(0,1fr) 190px!important;gap:8px!important}
+ body.vnxy-home-active .vnxy-portal-scene{height:clamp(350px,55vh,500px)!important}
+ body.vnxy-home-active .vnxy-home-art{width:min(45%,260px)!important;height:clamp(230px,34vh,320px)!important}
+ body.vnxy-home-active .home-bottom{grid-template-columns:minmax(110px,.8fr) minmax(150px,1fr) minmax(220px,1.4fr)!important}
+}
+@media(max-width:700px){
+ body.vnxy-home-active>.wrap{padding:5px 5px calc(6px + env(safe-area-inset-bottom))!important;gap:4px!important}
+ body.vnxy-home-active .rpg-shell{grid-template-columns:58px minmax(0,1fr)!important;gap:4px!important;min-height:calc(100dvh - 62px)!important}
+ body.vnxy-home-active .rpg-sidebar{height:auto!important;min-height:0!important;justify-content:center!important;gap:5px!important}
+ body.vnxy-home-active .rpg-tab{width:54px!important;height:58px!important;min-height:58px!important}
+ body.vnxy-home-active .rpg-tab b{width:37px!important;height:37px!important;min-width:37px!important;font-size:18px!important}
+ body.vnxy-home-active .rpg-tab span{font-size:7px!important}
+ body.vnxy-home-active .rpg-screen[data-page="home"]{min-height:calc(100dvh - 70px)!important;grid-template-rows:minmax(0,1fr) auto auto!important}
+ body.vnxy-home-active .vnxy-home-layout{grid-template-columns:minmax(0,1fr)!important;grid-template-areas:"center" "right"!important;grid-template-rows:minmax(340px,1fr) auto!important;gap:3px!important}
+ body.vnxy-home-active .vnxy-home-center{min-height:0!important}
+ body.vnxy-home-active .vnxy-portal-scene{height:clamp(340px,48vh,470px)!important;width:100%!important}
+ body.vnxy-home-active .vnxy-portal-ring{width:min(88%,390px)!important;top:42%!important}
+ body.vnxy-home-active .vnxy-home-art{width:min(50%,230px)!important;height:clamp(205px,29vh,285px)!important;bottom:7%!important}
+ body.vnxy-home-active .vnxy-platform-glow{bottom:3%!important;width:78%!important}
+ body.vnxy-home-active .vnxy-foot-shadow{bottom:8%!important}
+ body.vnxy-home-active .vnxy-home-chat{display:none!important}
+ body.vnxy-home-active .vnxy-nameplate{margin-top:-2px!important}
+ body.vnxy-home-active .vnxy-nameplate-copy h2{font-size:23px!important}
+ body.vnxy-home-active .vnxy-home-stats span{padding:5px 8px!important;font-size:9px!important}
+ body.vnxy-home-active .vnxy-home-battle{min-height:48px!important;min-width:190px!important;margin:7px 0!important;font-size:20px!important}
+ body.vnxy-home-active .vnxy-home-right{width:min(100%,430px)!important;max-width:none!important;margin:0 auto!important}
+ body.vnxy-home-active .home-command-card{padding:8px 10px!important}
+ body.vnxy-home-active .home-command-card h3{font-size:14px!important;margin:2px 0 4px!important}
+ body.vnxy-home-active .home-command-card .quest-line{padding:4px 0!important;font-size:9px!important}
+ body.vnxy-home-active .event-banner{display:none!important}
+ body.vnxy-home-active .home-bottom{grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important;gap:5px!important;padding:6px!important;border-radius:13px!important}
+ body.vnxy-home-active .home-player{min-width:0!important}
+ body.vnxy-home-active .room-tools{grid-column:1/-1!important;grid-template-columns:minmax(0,1fr) auto auto!important}
+ body.vnxy-home-active .home-utility{justify-self:center!important}
+}
+@media(max-width:390px){
+ body.vnxy-home-active .rpg-shell{grid-template-columns:54px minmax(0,1fr)!important}
+ body.vnxy-home-active .rpg-tab{width:50px!important}
+ body.vnxy-home-active .vnxy-portal-scene{height:330px!important}
+ body.vnxy-home-active .vnxy-portal-ring{width:90%!important}
+ body.vnxy-home-active .vnxy-home-art{width:54%!important;height:205px!important}
+ body.vnxy-home-active .home-bottom{grid-template-columns:minmax(0,1fr)!important}
+ body.vnxy-home-active .room-tools{grid-column:auto!important}
+ body.vnxy-home-active .home-utility{justify-self:center!important}
+}
+@media(prefers-reduced-motion:reduce){
+ body.vnxy-home-active .vnxy-portal-stone,body.vnxy-home-active .vnxy-portal-segments,body.vnxy-home-active .vnxy-home-art .creature img,body.vnxy-home-active .vnxy-foot-shadow{animation:none!important}
+}
+@media(max-width:700px),(body.vnxy-home-active[data-graphics="low"]){
+ body.vnxy-home-active .vnxy-portal-stone,body.vnxy-home-active .vnxy-portal-segments{animation:none!important}
+ body.vnxy-home-active .vnxy-home-art .creature img{animation:none!important}
+}
+
 </style>
 </head>
 <body><main class="wrap">
@@ -1585,7 +1724,7 @@ body.vnxy-home-active .rpg-sidebar{min-height:calc(100vh - 110px)!important}
   /* Home header: keep the existing trainer data IDs, replace only its presentation. */
   top.innerHTML='<div class="vnxy-brand-lockup"><div class="brand">VNXY <span>PET ARENA</span></div><div class="vnxy-brand-sub">CREATURE BATTLE NETWORK</div></div><div class="vnxy-profilebar"><div class="vnxy-profile-avatar" id="vnxyProfileAvatar">P</div><div class="vnxy-profile-info"><strong id="vnxyProfileName">Player</strong><div class="vnxy-profile-level" id="vnxyProfileLevel">LEVEL 1</div><div class="vnxy-profile-exp"><i id="vnxyProfileXpBar"></i></div><small id="vnxyProfileXpText">0 / 100 XP</small><small id="vnxyProfileRecord">W 0 · L 0</small></div><span class="vnxy-currency-pill gold">🪙 <b id="vnxyProfileGold">0</b></span><span class="vnxy-currency-pill diamond">💎 <b id="vnxyProfileDiamond">0</b></span><span class="vnxy-mail-icon" title="Mail">✉</span></div><span class="vnxy-connection" id="connection">● OFFLINE / SOLO READY</span>';
   hero.remove();
-  const homeShowcase=document.createElement('section');homeShowcase.className='vnxy-home-showcase';homeShowcase.id='vnxyHomeShowcase';homeShowcase.innerHTML='<div class="vnxy-platform-scene vnxy-static-stage"><div class="vnxy-home-art" id="vnxyHomeArt"></div></div><div class="vnxy-nameplate"><div class="vnxy-nameplate-copy"><span>ACTIVE COMPANION</span><h2 id="vnxyHomeName">Creature</h2><p id="vnxyHomeRole">Selected from Collection</p></div><div class="vnxy-home-stats"><span>HP <b id="vnxyHomeHp">—</b></span><span>ATK <b id="vnxyHomeAtk">—</b></span><span>SPD <b id="vnxyHomeSpd">—</b></span></div></div>';
+  const homeShowcase=document.createElement('section');homeShowcase.className='vnxy-home-showcase';homeShowcase.id='vnxyHomeShowcase';homeShowcase.innerHTML='<div class="vnxy-portal-scene" id="vnxyPortalScene"><div class="vnxy-portal-sky"></div><div class="vnxy-portal-ring"><div class="vnxy-portal-stone"></div><div class="vnxy-portal-segments"><span class="fire">🔥</span><span class="lightning">⚡</span><span class="nature">🍃</span><span class="ice">❄️</span><span class="water">💧</span><span class="void">✦</span></div><div class="vnxy-portal-core"></div></div><div class="vnxy-platform-glow"></div><div class="vnxy-foot-shadow"></div><div class="vnxy-home-art" id="vnxyHomeArt"></div></div><div class="vnxy-nameplate"><div class="vnxy-nameplate-copy"><span>ACTIVE COMPANION</span><h2 id="vnxyHomeName">Creature</h2><p id="vnxyHomeRole">Selected from Collection</p></div><div class="vnxy-home-stats"><span>HP <b id="vnxyHomeHp">—</b></span><span>ATK <b id="vnxyHomeAtk">—</b></span><span>SPD <b id="vnxyHomeSpd">—</b></span></div></div>';
   const homeLayout=document.createElement('div');homeLayout.className='vnxy-home-layout';
   const homeCenter=document.createElement('section');homeCenter.className='vnxy-home-center';
   homeCenter.append(homeShowcase);
@@ -1640,19 +1779,32 @@ body.vnxy-home-active .rpg-sidebar{min-height:calc(100vh - 110px)!important}
   function refreshHomeCompanion(){
    const cards=picker?Array.from(picker.querySelectorAll('.pet')):[];
    const active=cards.find(c=>c.dataset.pet===window.selected)||cards.find(c=>c.classList.contains('selected'))||cards[0];if(!active)return;
-   const copy=active.querySelector('.pet-copy');
-   const art=active.querySelector('.pet-art')?.cloneNode(true);
-   const homeArt=main.querySelector('#vnxyHomeArt');
-   if(homeArt){homeArt.replaceChildren();if(art)homeArt.append(art)}
+   const copy=active.querySelector('.pet-copy'),meta=characterRegistry.find(c=>c.name===active.dataset.pet);
+   const art=active.querySelector('.pet-art')?.cloneNode(true),homeArt=main.querySelector('#vnxyHomeArt');
+   if(homeArt){homeArt.replaceChildren();if(art)homeArt.append(art);homeArt.style.setProperty('--foot-offset',(meta?.footOffset??0)+'px');}
+   const stage=main.querySelector('#vnxyPortalScene');
+   if(stage){stage.dataset.element=meta?.type||'void';stage.style.setProperty('--active-glow',({fire:'#ff633b',water:'#35baff',nature:'#71df68',ice:'#65efff',shadow:'#b36aff',tech:'#ffd65a'}[meta?.type]||'#b36aff'));}
    const setHome=(id,value)=>{const el=main.querySelector('#'+id);if(el)el.textContent=value};
    setHome('vnxyHomeName',active.dataset.pet);setHome('vnxyHomeRole',copy?.querySelector('small')?.textContent||'');const nums=Array.from(copy?.querySelectorAll('.pet-stats b')||[]);
    setHome('vnxyHomeHp',nums[0]?.textContent||'—');setHome('vnxyHomeAtk',nums[1]?.textContent||'—');setHome('vnxyHomeSpd',nums[2]?.textContent||'—');
+  }
+  function bindHomePortraitDrag(){
+   const host=main.querySelector('#vnxyHomeArt');if(!host||host.dataset.dragReady)return;host.dataset.dragReady='1';
+   let down=false,startX=0,delta=0;
+   const paint=()=>{host.style.setProperty('--portrait-tilt',Math.max(-13,Math.min(13,delta*.11))+'deg');host.style.setProperty('--portrait-shift',Math.max(-18,Math.min(18,delta*.12))+'px')};
+   host.addEventListener('pointerdown',e=>{if(e.pointerType==='touch')return;down=true;startX=e.clientX;delta=0;host.classList.add('dragging');host.setPointerCapture?.(e.pointerId)});
+   host.addEventListener('pointermove',e=>{if(!down)return;delta=e.clientX-startX;paint()});
+   const release=()=>{if(!down)return;down=false;host.classList.remove('dragging');delta=0;paint()};
+   host.addEventListener('pointerup',release);host.addEventListener('pointercancel',release);host.addEventListener('lostpointercapture',release);
+   host.addEventListener('touchstart',e=>{if(!e.touches.length)return;down=true;startX=e.touches[0].clientX;delta=0},{passive:true});
+   host.addEventListener('touchmove',e=>{if(!down||!e.touches.length)return;delta=e.touches[0].clientX-startX;paint()},{passive:true});
+   host.addEventListener('touchend',release,{passive:true});host.addEventListener('touchcancel',release,{passive:true});
   }
   window.VNXYGetCharacterModelPath=(name)=>{const entry=characterRegistry.find(item=>item.name===name);return entry?.model?'./assets/'+entry.model+'-rigged.glb':null};
   picker?.addEventListener('click',()=>setTimeout(()=>{refreshShowcase();refreshHomeCompanion()},0));
   main.querySelector('#vnxyHomeBattle')?.addEventListener('click',()=>document.querySelector('#soloBtn')?.click());
   main.querySelector('#playerName')?.addEventListener('input',()=>{const value=(main.querySelector('#playerName')?.value||'Player').trim().slice(0,18)||'Player';const label=main.querySelector('#vnxyProfileName'),avatar=main.querySelector('#vnxyProfileAvatar');if(label)label.textContent=value;if(avatar)avatar.textContent=(value[0]||'P').toUpperCase()});
-  refreshShowcase();refreshHomeCompanion();
+  refreshShowcase();refreshHomeCompanion();bindHomePortraitDrag();
   if(typeof renderProgress==='function')renderProgress();
   function show(key){
    if(key==='battle'){document.querySelector('#soloBtn')?.click();return}
