@@ -2462,7 +2462,7 @@ import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.m
  }
  function clearFallback(){const target=fallback();if(target){target.replaceChildren();target.classList.remove('is-visible')}}
  function disposeModel(){
-  if(mixer){mixer.stopAllAction();mixer.uncacheRoot(modelRoot);mixer=null}
+  if(mixer){mixer.stopAllAction();mixer.uncacheRoot(modelRoot?.children?.[0]||modelRoot);mixer=null}
   if(modelRoot){scene?.remove(modelRoot);modelRoot.traverse(o=>{if(o.isMesh&&o.material){const mats=Array.isArray(o.material)?o.material:[o.material];mats.forEach(m=>m?.dispose?.())}});modelRoot=null}
  }
  function stopLoop(){if(raf){cancelAnimationFrame(raf);raf=0}}
