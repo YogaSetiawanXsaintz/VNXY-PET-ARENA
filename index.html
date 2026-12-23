@@ -529,6 +529,29 @@ body[data-graphics="high"] #home .pet-art img{filter:drop-shadow(0 5px 8px #0008
 .pet.element-shadow.selected{border-color:#c4b5fd;box-shadow:0 0 0 1px #c4b5fd,0 0 22px #9675ff66,inset 0 0 25px #8e6bff28}
 .pet.element-shadow .picked-label{background:#c4b5fd;color:#21143d}
 .collection-card.shadow{--card-accent:#a78bfa;--card-glow:#8b5cf655}
+
+/* VNXY Adventure + Economy menu foundation */
+.vnxy-hub{margin:18px 0;padding:18px;border:1px solid #24516a;border-radius:18px;background:linear-gradient(135deg,#0b1c2b,#10283b 55%,#101c34);box-shadow:0 14px 40px #0005}
+.vnxy-wallet{display:flex;gap:10px;flex-wrap:wrap;align-items:center;justify-content:space-between;margin-bottom:14px}
+.vnxy-wallet-title{font-weight:900;letter-spacing:.12em;color:#9deaff;font-size:12px}
+.vnxy-currency{display:flex;gap:8px;flex-wrap:wrap}
+.vnxy-currency span{padding:8px 12px;border-radius:10px;background:#071522;border:1px solid #31536a;font-weight:800;font-size:12px}
+.vnxy-nav{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.vnxy-nav button{border:1px solid #28617b;border-radius:12px;padding:12px 8px;background:linear-gradient(180deg,#12334a,#0b1d30);color:#dff8ff;font-weight:900;cursor:pointer}
+.vnxy-nav button b{display:block;font-size:19px;margin-bottom:4px}
+.vnxy-section{margin-top:14px;padding:15px;border-radius:14px;background:#071522a8;border:1px solid #21465e}
+.vnxy-section h3{margin:3px 0 12px;color:#e5faff}
+.vnxy-stage-grid,.vnxy-enemy-grid,.vnxy-shop-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}
+.vnxy-stage,.vnxy-enemy,.vnxy-price{padding:12px;border-radius:12px;border:1px solid #284a61;background:linear-gradient(145deg,#10283a,#0a1727);min-width:0}
+.vnxy-stage strong,.vnxy-enemy strong,.vnxy-price strong{display:block;color:#effaff;margin:5px 0}
+.vnxy-stage small,.vnxy-enemy small,.vnxy-price small{color:#9bb8ca;line-height:1.4}
+.vnxy-stage .art,.vnxy-enemy .art{font-size:28px}
+.vnxy-enemy .enemy-stats{font-size:11px;color:#b7d5e3;margin-top:7px}
+.vnxy-price .cost{color:#ffdc79;font-weight:900;margin-top:8px}
+.vnxy-price .diamond{color:#9fd5ff}
+.vnxy-hint{margin:10px 0 0;color:#91adbd;font-size:11px;line-height:1.5}
+.vnxy-nav button:focus-visible{outline:2px solid #6be5ff;outline-offset:2px}
+@media(max-width:650px){.vnxy-nav{grid-template-columns:repeat(2,minmax(0,1fr))}.vnxy-stage-grid,.vnxy-enemy-grid,.vnxy-shop-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.vnxy-hub{padding:12px}}
 </style>
 </head>
 <body><main class="wrap">
@@ -559,6 +582,33 @@ body[data-graphics="high"] #home .pet-art img{filter:drop-shadow(0 5px 8px #0008
   <div class="arena-preview" id="arenaPreview" data-arena="sakura"><div class="arena-preview-art"><span id="arenaPreviewIcon">🌸</span><i></i></div><div class="arena-preview-copy"><span class="tag">ARENA INTEL · SELECTED ENVIRONMENT</span><strong id="arenaPreviewName">SAKURA GARDEN</strong><p id="arenaPreviewDesc">Taman sakura yang tenang dengan kelopak beterbangan. Arena seimbang untuk pertarungan pertama.</p><div class="arena-tags" id="arenaPreviewTags"><span>🌿 NATURE</span><span>⚖️ BALANCED</span><span>☀️ CLEAR</span></div></div><div class="arena-preview-status"><span>ACTIVE ARENA</span><b id="arenaPreviewStatus">READY ✓</b></div></div>
   </div>
  </div>
+
+ <section class="vnxy-hub" aria-label="Adventure and economy hub">
+  <div class="vnxy-wallet"><div><div class="vnxy-wallet-title">VNXY TRAINER HUB</div><strong>Petualangan dimulai dari sini</strong></div><div class="vnxy-currency"><span>🪙 Gold <b id="hubGold">0</b></span><span>💎 Diamond <b id="hubDiamond">0</b></span><span>⭐ Level <b id="hubLevel">1</b></span></div></div>
+  <nav class="vnxy-nav" aria-label="Menu utama">
+   <button type="button" data-hub-scroll="adventureSection"><b>🗺️</b>ADVENTURE</button>
+   <button type="button" data-hub-scroll="shopSection"><b>🛒</b>CARD SHOP</button>
+   <button type="button" data-hub-scroll="upgradeNotice"><b>⚡</b>UPGRADE</button>
+   <button type="button" id="hubCollectionBtn"><b>🃏</b>COLLECTION</button>
+  </nav>
+  <section class="vnxy-section" id="adventureSection"><span class="tag">WORLD MAP · PVE</span><h3>Adventure Journey</h3><div class="vnxy-stage-grid">
+   <article class="vnxy-stage"><div class="art">🌸</div><strong>01 · Sakura Outskirts</strong><small>Stage 1–5 · Musuh pemula · Hadiah Gold & EXP</small></article>
+   <article class="vnxy-stage"><div class="art">🌋</div><strong>02 · Volcano Core</strong><small>Stage 6–10 · Musuh tipe api · Tantangan menengah</small></article>
+   <article class="vnxy-stage"><div class="art">❄️</div><strong>03 · Frozen Realm</strong><small>Stage 11–15 · Musuh tipe es · Tantangan lanjut</small></article>
+  </div><p class="vnxy-hint">Tahap awal: peta dan susunan musuh. Pembukaan stage dan hadiah akan dihubungkan ke progres Adventure pada tahap berikutnya.</p>
+   <h3 style="margin-top:16px">Enemy Codex · Daftar calon musuh</h3><div class="vnxy-enemy-grid" id="enemyRegistryGrid"></div>
+   <p class="vnxy-hint">Musuh Adventure memakai Enemy Registry terpisah. Untuk tahap pertama gunakan avatar ringan/emoji; GLB musuh dapat ditambahkan nanti tanpa mengubah Character Registry pemain.</p>
+  </section>
+  <section class="vnxy-section" id="shopSection"><span class="tag">CARD MARKET</span><h3>Rarity & harga kartu</h3><div class="vnxy-shop-grid">
+   <article class="vnxy-price"><strong>COMMON</strong><small>Kartu dasar untuk awal petualangan.</small><div class="cost">🪙 500 Gold</div></article>
+   <article class="vnxy-price"><strong style="color:#68e6a3">RARE</strong><small>Kartu dengan spesialisasi lebih kuat.</small><div class="cost">🪙 1.500 Gold</div></article>
+   <article class="vnxy-price"><strong style="color:#7ebdff">EPIC</strong><small>Kartu spesial dengan kelangkaan tinggi.</small><div class="cost">🪙 2.500 Gold + 💎 20</div></article>
+   <article class="vnxy-price"><strong style="color:#d6a5ff">LEGENDARY</strong><small>Kartu eksklusif.</small><div class="cost diamond">💎 100 Diamond</div></article>
+   <article class="vnxy-price"><strong style="color:#ffd36d">MYTHIC</strong><small>Kartu paling langka.</small><div class="cost diamond">💎 250 Diamond</div></article>
+  </div><p class="vnxy-hint">Harga ini adalah rancangan awal. Tombol pembelian dan kepemilikan kartu belum diaktifkan agar roster serta battle lama tidak berubah sebelum sistem wallet dan ownership siap.</p>
+  </section>
+  <section class="vnxy-section" id="upgradeNotice"><span class="tag">TRAINING LAB</span><h3>Character Upgrade</h3><p class="vnxy-hint">Upgrade akan menaikkan level dan damage skill yang sudah dimiliki. Nama, animasi, efek, cooldown, serta fungsi skill tetap sama.</p></section>
+ </section>
  <div class="home-bottom">
   <div class="home-player"><label for="playerName">Nama Trainer</label><input id="playerName" class="field" maxlength="18" placeholder="Nama pemain..." value="Player"></div>
   <button class="primary solo-cta" id="soloBtn">⚔️ Main Solo vs AI</button>
@@ -1031,13 +1081,22 @@ const characterRegistry=[
  {name:'Shadow',element:'SHADOW · BAYANGAN',rarity:'EPIC',type:'shadow',emoji:'🌑',speed:24,role:'Shadow fighter',hp:125,attack:22,image:'./assets/shadow-menu.png',model:'shadow'}
 ];
 const pets=Object.fromEntries(characterRegistry.map(c=>[c.name,{emoji:c.emoji,hp:c.hp,attack:c.attack}]));
+const enemyRegistry=[
+ {id:'sproutling',name:'Sproutling',zone:'Sakura Outskirts',element:'NATURE',rarity:'COMMON',emoji:'🌱',level:1,hp:70,attack:9},
+ {id:'embercub',name:'Ember Cub',zone:'Sakura Outskirts',element:'FIRE',rarity:'COMMON',emoji:'🐾',level:2,hp:85,attack:11},
+ {id:'thornback',name:'Thornback',zone:'Sakura Outskirts',element:'NATURE',rarity:'RARE',emoji:'🦔',level:4,hp:115,attack:14},
+ {id:'magmole',name:'Magmole',zone:'Volcano Core',element:'FIRE',rarity:'RARE',emoji:'🦎',level:7,hp:145,attack:18},
+ {id:'glacib',name:'Glacib',zone:'Frozen Realm',element:'ICE',rarity:'EPIC',emoji:'🧊',level:12,hp:190,attack:23}
+];
+function renderEnemyRegistry(){const host=$('enemyRegistryGrid');if(!host)return;host.innerHTML=enemyRegistry.map(e=>'<article class="vnxy-enemy"><div class="art">'+e.emoji+'</div><strong>'+e.name+'</strong><small>'+e.element+' · '+e.rarity+'<br>'+e.zone+'</small><div class="enemy-stats">LV.'+e.level+' · HP '+e.hp+' · ATK '+e.attack+'</div></article>').join('')}
+
 const collectionData=characterRegistry;
 let selected='Robot',peer=null,conn=null,isHost=false,roomId='',players=[],battle=null,mode='solo',myId='',turnBusy=false; 
 const SAVE_KEY='vnxy_pet_arena_pve_v1'; 
 let progress=loadProgress(); 
-function loadProgress(){try{return Object.assign({level:1,xp:0,coins:0,wins:0,losses:0},JSON.parse(localStorage.getItem(SAVE_KEY)||'{}'))}catch(e){return {level:1,xp:0,coins:0,wins:0,losses:0}}} 
+function loadProgress(){try{return Object.assign({level:1,xp:0,coins:0,diamonds:0,wins:0,losses:0},JSON.parse(localStorage.getItem(SAVE_KEY)||'{}'))}catch(e){return {level:1,xp:0,coins:0,diamonds:0,wins:0,losses:0}}} 
 function saveProgress(){try{localStorage.setItem(SAVE_KEY,JSON.stringify(progress))}catch(e){}} 
-function renderProgress(){const need=progress.level*100;$('homeProgress').textContent='Level '+progress.level+' · '+progress.xp+' XP · '+progress.coins+' koin';$('homeRecord').textContent='Menang '+progress.wins+' · Kalah '+progress.losses;$('battleProgress').textContent='TRAINER LEVEL '+progress.level;$('battleCoins').textContent=progress.coins;$('xpBar').style.width=Math.min(100,progress.xp/need*100)+'%';$('xpText').textContent=progress.xp+' / '+need+' XP menuju Level '+(progress.level+1)} 
+function renderProgress(){const need=progress.level*100;$('homeProgress').textContent='Level '+progress.level+' · '+progress.xp+' XP · '+progress.coins+' koin';$('homeRecord').textContent='Menang '+progress.wins+' · Kalah '+progress.losses;$('battleProgress').textContent='TRAINER LEVEL '+progress.level;$('battleCoins').textContent=progress.coins;$('xpBar').style.width=Math.min(100,progress.xp/need*100)+'%';$('xpText').textContent=progress.xp+' / '+need+' XP menuju Level '+(progress.level+1);['hubGold'].forEach(id=>{const el=$(id);if(el)el.textContent=progress.coins});const d=$('hubDiamond');if(d)d.textContent=progress.diamonds||0;const l=$('hubLevel');if(l)l.textContent=progress.level} 
 const qualityButtons=[...document.querySelectorAll('[data-quality]')];function renderQuality(){const q=(()=>{try{return localStorage.getItem('vnxy_graphics_quality')}catch(e){return null}})()||(matchMedia('(max-width:700px)').matches?'low':'medium');document.body.dataset.graphics=q;qualityButtons.forEach(b=>{const on=b.dataset.quality===q;b.classList.toggle('active',on);b.setAttribute('aria-pressed',String(on))});const h=$('qualityHint');if(h)h.textContent=q==='low'?'LOW · paling ringan untuk HP':q==='medium'?'MEDIUM · seimbang': 'HIGH · visual maksimal, HP lebih bekerja'}qualityButtons.forEach(b=>b.addEventListener('click',()=>{const q=b.dataset.quality;try{localStorage.setItem('vnxy_graphics_quality',q)}catch(e){}if(window.VNXY3D?.setQuality)window.VNXY3D.setQuality(q);renderQuality()}));renderQuality();function grantReward(won){if(!battle||battle.rewarded)return;battle.rewarded=true;if(won){const gained=50+progress.level*10;progress.xp+=gained;progress.coins+=25+progress.level*5;while(progress.xp>=progress.level*100){progress.xp-=progress.level*100;progress.level++;}setLog('🏆 MENANG! +'+gained+' XP dan +'+(25+(progress.level-1)*5)+' koin.');}else{progress.losses++;setLog('💥 Kamu kalah. Coba strategi lain!');}if(won)progress.wins++;saveProgress();renderProgress()}
 const name=()=>$('playerName').value.trim().slice(0,18)||'Player';
 function status(t){$('connection').textContent='● '+t}
@@ -1299,7 +1358,7 @@ $('closeCollectionBtn').addEventListener('click',closeCollection);
 $('collectionBackBtn').addEventListener('click',closeCollection);
 collectionModal.addEventListener('click',e=>{if(e.target===collectionModal)closeCollection();const b=e.target.closest('[data-collection-pet]');if(!b)return;const petName=b.dataset.collectionPet;const card=picker.querySelector('[data-pet="'+petName+'"]');if(card)card.click();closeCollection()});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!collectionModal.classList.contains('hidden'))closeCollection()});
-const mapPicker=$('mapPicker'),MAP_KEY='vnxy_selected_map',mapNames={sakura:'Sakura Garden',volcano:'Volcano Core',ice:'Frozen Realm',desert:'Desert Ruins',cyber:'Cyber Grid'},arenaInfo={sakura:{icon:'🌸',desc:'Taman sakura yang tenang dengan kelopak beterbangan. Arena seimbang untuk pertarungan pertama.',tags:['🌿 NATURE','⚖️ BALANCED','☀️ CLEAR']},volcano:{icon:'🌋',desc:'Kawah vulkanik dengan aliran lava dan bebatuan panas. Atmosfer agresif dan penuh energi.',tags:['🔥 FIRE','🌡️ HOT ZONE','🌋 VOLCANIC']},ice:{icon:'❄️',desc:'Benteng es dengan kristal beku dan kabut dingin. Lanskap biru yang tajam dan misterius.',tags:['❄️ ICE','💨 MYSTIC','🌌 MYSTIC']},desert:{icon:'🏜️',desc:'Reruntuhan kuno di tengah gurun pasir. Pilar batu dan pasir keemasan membentuk arena klasik.',tags:['🏜️ DESERT','🪨 ANCIENT','☀️ DRY']},cyber:{icon:'🌌',desc:'Grid digital futuristik dengan cahaya neon dan energi teknologi. Markas pertarungan cyber.',tags:['⚡ TECH','💠 DIGITAL','🌃 NEON']}};function renderMapPicker(){const active=(()=>{try{return localStorage.getItem(MAP_KEY)||'sakura'}catch(e){return'sakura'}})(),info=arenaInfo[active]||arenaInfo.sakura;mapPicker?.querySelectorAll('[data-map]').forEach(b=>{const on=b.dataset.map===active;b.classList.toggle('active',on);b.setAttribute('aria-pressed',String(on))});$('mapSelected').textContent='Arena aktif: '+(mapNames[active]||mapNames.sakura);$('arenaPreview').dataset.arena=active;$('arenaPreviewIcon').textContent=info.icon;$('arenaPreviewName').textContent=(mapNames[active]||mapNames.sakura).toUpperCase();$('arenaPreviewDesc').textContent=info.desc;$('arenaPreviewTags').innerHTML=info.tags.map(t=>'<span>'+t+'</span>').join('');$('arenaPreviewStatus').textContent='READY ✓'}renderMapPicker();mapPicker?.addEventListener('click',e=>{const b=e.target.closest('[data-map]');if(!b)return;try{localStorage.setItem(MAP_KEY,b.dataset.map)}catch(err){}renderMapPicker();$('mapSelected').textContent='Arena dipilih: '+mapNames[b.dataset.map]+' · menerapkan map...';try{if(window.VNXYSetMap(b.dataset.map)){$('mapSelected').textContent='Arena aktif: '+mapNames[b.dataset.map]+' ✓'}}catch(err){console.error('Arena switch failed:',err);$('mapSelected').textContent='Gagal mengganti arena. Coba lagi.'}});renderProgress();$('soloBtn').onclick=()=>{try{solo()}catch(err){console.error('VNXY start battle failed:',err);status('GAGAL MEMULAI BATTLE');alert('Battle gagal dimulai: '+(err?.message||err))}};$('createBtn').onclick=createRoom;$('joinBtn').onclick=joinRoom;$('startBtn').onclick=startBattle;$('leaveBtn').onclick=leave;$('exitBattleBtn').onclick=leave;$('copyBtn').onclick=()=>navigator.clipboard?.writeText(roomId).then(()=>alert('Kode Room disalin: '+roomId)).catch(()=>alert('Kode Room: '+roomId));document.querySelectorAll('.move').forEach(b=>b.onclick=()=>action(b.dataset.move));
+const mapPicker=$('mapPicker'),MAP_KEY='vnxy_selected_map',mapNames={sakura:'Sakura Garden',volcano:'Volcano Core',ice:'Frozen Realm',desert:'Desert Ruins',cyber:'Cyber Grid'},arenaInfo={sakura:{icon:'🌸',desc:'Taman sakura yang tenang dengan kelopak beterbangan. Arena seimbang untuk pertarungan pertama.',tags:['🌿 NATURE','⚖️ BALANCED','☀️ CLEAR']},volcano:{icon:'🌋',desc:'Kawah vulkanik dengan aliran lava dan bebatuan panas. Atmosfer agresif dan penuh energi.',tags:['🔥 FIRE','🌡️ HOT ZONE','🌋 VOLCANIC']},ice:{icon:'❄️',desc:'Benteng es dengan kristal beku dan kabut dingin. Lanskap biru yang tajam dan misterius.',tags:['❄️ ICE','💨 MYSTIC','🌌 MYSTIC']},desert:{icon:'🏜️',desc:'Reruntuhan kuno di tengah gurun pasir. Pilar batu dan pasir keemasan membentuk arena klasik.',tags:['🏜️ DESERT','🪨 ANCIENT','☀️ DRY']},cyber:{icon:'🌌',desc:'Grid digital futuristik dengan cahaya neon dan energi teknologi. Markas pertarungan cyber.',tags:['⚡ TECH','💠 DIGITAL','🌃 NEON']}};function renderMapPicker(){const active=(()=>{try{return localStorage.getItem(MAP_KEY)||'sakura'}catch(e){return'sakura'}})(),info=arenaInfo[active]||arenaInfo.sakura;mapPicker?.querySelectorAll('[data-map]').forEach(b=>{const on=b.dataset.map===active;b.classList.toggle('active',on);b.setAttribute('aria-pressed',String(on))});$('mapSelected').textContent='Arena aktif: '+(mapNames[active]||mapNames.sakura);$('arenaPreview').dataset.arena=active;$('arenaPreviewIcon').textContent=info.icon;$('arenaPreviewName').textContent=(mapNames[active]||mapNames.sakura).toUpperCase();$('arenaPreviewDesc').textContent=info.desc;$('arenaPreviewTags').innerHTML=info.tags.map(t=>'<span>'+t+'</span>').join('');$('arenaPreviewStatus').textContent='READY ✓'}renderMapPicker();mapPicker?.addEventListener('click',e=>{const b=e.target.closest('[data-map]');if(!b)return;try{localStorage.setItem(MAP_KEY,b.dataset.map)}catch(err){}renderMapPicker();$('mapSelected').textContent='Arena dipilih: '+mapNames[b.dataset.map]+' · menerapkan map...';try{if(window.VNXYSetMap(b.dataset.map)){$('mapSelected').textContent='Arena aktif: '+mapNames[b.dataset.map]+' ✓'}}catch(err){console.error('Arena switch failed:',err);$('mapSelected').textContent='Gagal mengganti arena. Coba lagi.'}});renderProgress();renderEnemyRegistry();document.querySelectorAll('[data-hub-scroll]').forEach(b=>b.addEventListener('click',()=>$(b.dataset.hubScroll)?.scrollIntoView({behavior:'smooth',block:'start'})));$('hubCollectionBtn')?.addEventListener('click',openCollection);$('soloBtn').onclick=()=>{try{solo()}catch(err){console.error('VNXY start battle failed:',err);status('GAGAL MEMULAI BATTLE');alert('Battle gagal dimulai: '+(err?.message||err))}};$('createBtn').onclick=createRoom;$('joinBtn').onclick=joinRoom;$('startBtn').onclick=startBattle;$('leaveBtn').onclick=leave;$('exitBattleBtn').onclick=leave;$('copyBtn').onclick=()=>navigator.clipboard?.writeText(roomId).then(()=>alert('Kode Room disalin: '+roomId)).catch(()=>alert('Kode Room: '+roomId));document.querySelectorAll('.move').forEach(b=>b.onclick=()=>action(b.dataset.move));
 })();
 </script>
 <script type="module">
