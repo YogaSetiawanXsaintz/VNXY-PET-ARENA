@@ -1426,6 +1426,40 @@ body:not(.vnxy-home-active) body.vnxy-home-active .vnxy-brand-lockup .brand{colo
 body:not(.vnxy-home-active) body.vnxy-home-active .vnxy-brand-lockup .brand span{color:#72eaff!important}
 body:not(.vnxy-home-active) body.vnxy-home-active .vnxy-brand-sub{color:#8adcf5!important}
 body:not(.vnxy-home-active) body.vnxy-home-active .vnxy-connection{color:#9beaff!important}
+
+/* VNXY SIDEBAR FINAL POLISH — sidebar only; screen content and game logic untouched */
+.rpg-shell{grid-template-columns:164px minmax(0,1fr)!important;gap:14px!important}
+.rpg-sidebar{display:flex!important;flex-direction:column!important;align-items:stretch!important;gap:12px!important;min-width:0!important;padding:8px 0!important;border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important;backdrop-filter:none!important}
+.rpg-side-brand{display:none!important}
+.rpg-tab,
+body.vnxy-home-active .rpg-tab{width:100%!important;min-width:0!important;min-height:60px!important;height:60px!important;margin:0!important;padding:0 14px!important;display:flex!important;flex-direction:row!important;align-items:center!important;justify-content:flex-start!important;gap:12px!important;white-space:nowrap!important;overflow:visible!important;border:1px solid #ffffffb8!important;border-radius:19px!important;background:linear-gradient(110deg,#f7fdffeF,#cfeeffdc)!important;color:#164d77!important;box-shadow:0 4px 12px #1c649322,inset 0 1px #ffffff!important;font-size:12px!important;font-weight:1000!important;letter-spacing:.35px!important;line-height:1!important;transition:background .16s,box-shadow .16s,transform .12s!important}
+.rpg-tab b,
+body.vnxy-home-active .rpg-tab b{width:28px!important;min-width:28px!important;display:grid!important;place-items:center!important;margin:0!important;color:#126ca5!important;font-size:25px!important;line-height:1!important;font-weight:900!important}
+.rpg-tab span,
+body.vnxy-home-active .rpg-tab span{display:block!important;min-width:0!important;overflow:visible!important;white-space:nowrap!important;text-overflow:clip!important;color:inherit!important;font-size:11px!important;font-weight:1000!important;letter-spacing:.45px!important;line-height:1!important}
+.rpg-tab:hover{background:linear-gradient(110deg,#ffffff,#e3f8ff)!important;border-color:#ffffff!important;box-shadow:0 6px 18px #277db044,inset 0 1px #ffffff!important;filter:brightness(1.04)!important;transform:translateY(-1px)!important}
+.rpg-tab:active{transform:scale(.96)!important}
+.rpg-tab.active,
+body.vnxy-home-active .rpg-tab.active{background:linear-gradient(180deg,#fff080,#ffc02c)!important;border:1px solid #fff2a5!important;color:#674200!important;box-shadow:0 5px 17px #d9911e66,0 0 15px #ffdb5966!important}
+.rpg-tab.active b,
+body.vnxy-home-active .rpg-tab.active b{color:#805000!important}
+.rpg-tab.active span,
+body.vnxy-home-active .rpg-tab.active span{color:#674200!important}
+body.vnxy-home-active .rpg-shell{grid-template-columns:164px minmax(0,1fr)!important;gap:14px!important}
+body.vnxy-home-active .rpg-sidebar{min-height:calc(100vh - 110px)!important}
+@media(max-width:700px){
+ .rpg-shell,body.vnxy-home-active .rpg-shell{grid-template-columns:64px minmax(0,1fr)!important;gap:7px!important}
+ .rpg-sidebar,body.vnxy-home-active .rpg-sidebar{width:64px!important;min-height:calc(100vh - 85px)!important;padding:5px 0!important;gap:9px!important}
+ .rpg-tab,body.vnxy-home-active .rpg-tab{width:64px!important;min-width:64px!important;height:56px!important;min-height:56px!important;padding:0!important;justify-content:center!important;gap:0!important;border-radius:17px!important}
+ .rpg-tab b,body.vnxy-home-active .rpg-tab b{width:100%!important;min-width:0!important;font-size:25px!important}
+ .rpg-tab span,body.vnxy-home-active .rpg-tab span{display:none!important}
+}
+@media(max-width:390px){
+ .rpg-shell,body.vnxy-home-active .rpg-shell{grid-template-columns:64px minmax(0,1fr)!important}
+ .rpg-sidebar,body.vnxy-home-active .rpg-sidebar{width:64px!important}
+ .rpg-tab,body.vnxy-home-active .rpg-tab{width:64px!important;min-width:64px!important;min-height:54px!important;height:54px!important}
+}
+
 </style>
 </head>
 <body><main class="wrap">
@@ -1534,7 +1568,7 @@ body:not(.vnxy-home-active) body.vnxy-home-active .vnxy-connection{color:#9beaff
   const utility=main.querySelector('.home-utility');
   const shell=document.createElement('div');shell.className='rpg-shell';
   const nav=document.createElement('nav');nav.className='rpg-sidebar';
-  nav.innerHTML='<div class="rpg-side-brand">✦<strong>VNXY</strong><small>PET ARENA</small></div><button class="rpg-tab active" data-screen="home"><b>⌂</b><span>HOME</span></button><button class="rpg-tab" data-screen="adventure"><b>⌖</b><span>ADVENTURE</span></button><button class="rpg-tab" data-screen="collection"><b>▣</b><span>COLLECTION</span></button><button class="rpg-tab" data-screen="shop"><b>🛒</b><span>SHOP</span></button><button class="rpg-tab" data-screen="upgrade"><b>⬆</b><span>UPGRADE</span></button><button class="rpg-tab" data-screen="battle"><b>⚔</b><span>BATTLE</span></button>';
+  nav.innerHTML='<button class="rpg-tab active" data-screen="home" aria-label="Home"><b>⌂</b><span>HOME</span></button><button class="rpg-tab" data-screen="adventure" aria-label="Adventure"><b>🧭</b><span>ADVENTURE</span></button><button class="rpg-tab" data-screen="collection" aria-label="Collection"><b>▣</b><span>COLLECTION</span></button><button class="rpg-tab" data-screen="shop" aria-label="Shop"><b>🛒</b><span>SHOP</span></button><button class="rpg-tab" data-screen="upgrade" aria-label="Upgrade"><b>⬆</b><span>UPGRADE</span></button><button class="rpg-tab" data-screen="battle" aria-label="Battle"><b>⚔</b><span>BATTLE</span></button>';
   const area=document.createElement('div');area.className='rpg-screen-area';
   const pages={};['home','adventure','collection','shop','upgrade'].forEach(k=>{const p=document.createElement('section');p.className='rpg-screen';p.dataset.page=k;area.appendChild(p);pages[k]=p});
   shell.append(nav,area);main.insertBefore(shell,battle);
