@@ -87,6 +87,30 @@
 .pet.element-ice .element-label,.collection-card.ice .element-label{color:#79efff}
 .pet.element-ice.selected{border-color:#a2f7ff;box-shadow:0 0 22px #31dfff66,inset 0 0 25px #22dfff28}
 .hp-float-status{min-height:11px;margin-top:3px;color:#9df5ff;font-size:8px;font-weight:1000;letter-spacing:.5px;text-align:center;text-shadow:0 0 8px #00cfff;white-space:nowrap}
+/* MLBB-style circular skill cluster, anchored inside the 3D arena. */
+.battle-skill-cluster{--skill-accent:#39dfff;position:absolute;left:clamp(8px,1.5vw,18px);bottom:58px;width:clamp(176px,22vw,218px);height:clamp(138px,17vw,166px);z-index:7;pointer-events:none}
+.skill-slot{position:absolute;display:flex;flex-direction:column;align-items:center;gap:2px;pointer-events:none}
+.skill-circle{width:clamp(46px,5.8vw,56px);height:clamp(46px,5.8vw,56px);min-height:0!important;padding:0!important;border-radius:50%!important;border:2px solid color-mix(in srgb,var(--skill-accent),white 24%)!important;background:radial-gradient(circle at 35% 25%,#17364ddd,#061323f2 72%)!important;box-shadow:0 0 8px color-mix(in srgb,var(--skill-accent),transparent 42%),inset 0 0 12px #06101d!important;display:flex!important;align-items:center;justify-content:center;flex-direction:column;gap:0;position:relative;overflow:hidden;pointer-events:auto;color:#fff;transition:transform .12s ease,filter .12s ease,box-shadow .12s ease}
+.skill-circle .move-icon{font-size:clamp(17px,2.2vw,23px);line-height:1.05;filter:drop-shadow(0 0 5px var(--skill-accent))}
+.skill-circle .move-short{font-size:9px;font-weight:1000;line-height:1.1;letter-spacing:.35px;color:#fff;text-shadow:0 1px 4px #000}
+.skill-circle .move-status{display:none;position:absolute;inset:0;align-items:center;justify-content:center;background:#080f1bdc;color:#fff;font-size:clamp(15px,2vw,20px);font-weight:1000;text-shadow:0 1px 5px #000}
+.skill-circle .move-charge{position:absolute;right:2px;top:2px;padding:1px 3px;border-radius:6px;font-size:7px;line-height:1.2;background:#1b0d2cdd;border-color:var(--skill-accent);color:#fff}
+.skill-name{max-width:90px;color:#e9f8ff;font-size:8px;line-height:1.1;font-weight:800;text-align:center;text-shadow:0 1px 4px #000;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.skill-ultimate{left:0;bottom:0}.skill-ultimate .skill-circle{width:clamp(68px,8.7vw,84px);height:clamp(68px,8.7vw,84px);border-width:3px!important}
+.skill-ultimate .move-icon{font-size:clamp(24px,3vw,32px)}.skill-ultimate .move-short{font-size:10px}
+.skill-s1{left:7px;bottom:clamp(78px,9.7vw,94px)}
+.skill-s2{left:clamp(70px,9vw,88px);bottom:clamp(56px,7vw,68px)}
+.skill-s3{left:clamp(91px,11.8vw,116px);bottom:0}
+.skill-circle:not(:disabled):hover{filter:brightness(1.35);box-shadow:0 0 18px var(--skill-accent),inset 0 0 14px #ffffff18!important}
+.skill-circle:not(:disabled):active{transform:scale(.92)}
+.skill-circle:disabled{opacity:.78;filter:saturate(.45) brightness(.68);cursor:not-allowed}
+.skill-circle.cooldown-active .move-status,.skill-circle.energy-low .move-status,.skill-circle.turn-locked .move-status{display:flex}
+.skill-circle.cooldown-active .move-status{background:#111923eF;color:#d4dce4}
+.skill-circle.energy-low .move-status{background:#101421bd;color:#e7d9ff;font-size:13px}
+.skill-circle.ready-ultimate:not(:disabled){animation:ultimatePulse 1.25s ease-in-out infinite}
+@keyframes ultimatePulse{0%,100%{box-shadow:0 0 9px var(--skill-accent),inset 0 0 12px #06101d}50%{box-shadow:0 0 22px var(--skill-accent),0 0 34px color-mix(in srgb,var(--skill-accent),transparent 42%),inset 0 0 16px #ffffff20}}
+@media(max-width:600px){.battle-skill-cluster{left:8px;bottom:49px;width:clamp(168px,52vw,198px);height:clamp(128px,39vw,150px)}.skill-ultimate{left:0}.skill-s1{left:5px;bottom:clamp(70px,21vw,82px)}.skill-s2{left:clamp(60px,18vw,72px);bottom:clamp(49px,15vw,59px)}.skill-s3{left:clamp(78px,23vw,91px);bottom:0}.skill-name{font-size:7px;max-width:82px}}
+@media(max-height:700px) and (max-width:600px){.battle-skill-cluster{bottom:44px}}
 .move{position:relative;overflow:hidden}.move-cd{position:absolute;right:5px;top:4px;z-index:2;padding:2px 5px;border:1px solid #ffb45b88;border-radius:5px;background:#271b13;color:#ffd49a;font-size:8px;font-weight:1000;letter-spacing:.5px;line-height:1.2;pointer-events:none}.move.cooldown-active{filter:saturate(.62);opacity:.82}.move.cooldown-active .move-label{color:#ffd49a}.move-cd:empty{display:none}
 @media(max-width:600px){.move-cd{top:3px;right:3px;font-size:7px;padding:2px 4px}}
 @media(max-width:600px){
@@ -549,8 +573,12 @@ body[data-graphics="high"] #home .pet-art img{filter:drop-shadow(0 5px 8px #0008
 <section id="battle" class="panel hidden">
 <div class="top battle-head"><div><div class="tag">BATTLE SESSION</div><h2 id="battleTitle">SOLO VS AI 🤖</h2></div><button id="exitBattleBtn">← Kembali</button></div>
 <div class="trainer-strip"><div class="trainer-avatar">🤖</div><div class="trainer-main"><div class="trainer-line"><strong id="battleProgress">TRAINER LEVEL 1</strong><b class="trainer-coins">🪙 <span id="battleCoins">0</span> Koin</b><small id="xpText">0 / 100 XP menuju Level 2</small></div><div class="trainer-xp"><i id="xpBar" style="width:0%"></i></div></div></div>
-<div class="arena"><div class="three-hint">VNXY 3D BATTLE ARENA · DRAG TO ROTATE</div><div id="threeArena" aria-label="3D battle arena"><div id="damageFloatLayer" aria-hidden="true"></div></div><div class="fighters" id="fighters"></div><div class="log" id="battleLog">Pertandingan dimulai!</div></div>
-<div class="actions battle-actions"><button class="primary move" data-move="strike" id="strikeBtn"><span class="move-icon">⚡</span><span class="move-label">Thunder Laser</span></button><button class="move" data-move="skill" id="skillBtn"><span class="move-icon">🛡️</span><span class="move-label">Plasma Shield Dash</span></button><button class="move" data-move="ultimate" id="ultimateBtn"><span class="move-icon">🌟</span><span class="move-label">Overcharge Nova</span><span class="move-charge">0%</span></button><button class="move" data-move="guard" id="guardBtn"><span class="move-icon">🔰</span><span class="move-label">Energy Shield</span></button></div><p class="muted" id="turnInfo">Pilih aksi untuk giliranmu.</p>
+<div class="arena"><div class="three-hint">VNXY 3D BATTLE ARENA · DRAG TO ROTATE</div><div id="threeArena" aria-label="3D battle arena"><div id="damageFloatLayer" aria-hidden="true"></div></div><div class="battle-skill-cluster" id="battleSkillCluster" aria-label="Skill karakter aktif">
+ <div class="skill-slot skill-ultimate"><button class="move skill-circle ultimate-circle" data-move="ultimate" id="ultimateBtn" type="button"><span class="move-icon">🌟</span><span class="move-short">Ulti</span><span class="move-status"></span><span class="move-charge">0%</span></button><span class="skill-name">Ultimate</span></div>
+ <div class="skill-slot skill-s1"><button class="primary move skill-circle" data-move="strike" id="strikeBtn" type="button"><span class="move-icon">⚡</span><span class="move-short">S1</span><span class="move-status"></span></button><span class="skill-name">Strike</span></div>
+ <div class="skill-slot skill-s2"><button class="move skill-circle" data-move="skill" id="skillBtn" type="button"><span class="move-icon">🛡️</span><span class="move-short">S2</span><span class="move-status"></span></button><span class="skill-name">Skill</span></div>
+ <div class="skill-slot skill-s3"><button class="move skill-circle" data-move="guard" id="guardBtn" type="button"><span class="move-icon">🔰</span><span class="move-short">S3</span><span class="move-status"></span></button><span class="skill-name">Guard</span></div>
+ </div><div class="fighters" id="fighters"></div><div class="log" id="battleLog">Pertandingan dimulai!</div></div><p class="muted" id="turnInfo">Pilih aksi untuk giliranmu.</p>
 </section>
 <div class="footer">VNXY PET ARENA · PVE UPDATE 0.2.0 · Made for creature trainers</div>
 </main>
@@ -1017,12 +1045,38 @@ function renderBattle(){
 }
 function updateActionButtons(){
  if(!battle)return;const active=battle.roster.find(p=>p.id===(mode==='solo'?'local':myId))||battle.roster[battle.turn];if(!active)return;const energy=Math.max(0,Number(active.energy)||0),round=battle.round||1;const shadow=active.pet==='Shadow',shadowCd=k=>Math.max(0,(active.shadowCooldowns?.[k]||0)-round);const skillLeft=Math.max(0,((active.skillCooldownUntil||0)-Date.now())/1000),skill=$('skillBtn'),ultimate=$('ultimateBtn'),strike=$('strikeBtn'),guard=$('guardBtn');
- const paintCd=(btn,n)=>{if(!btn)return;let chip=btn.querySelector('.move-cd');if(!chip){chip=document.createElement('span');chip.className='move-cd';btn.appendChild(chip)}chip.textContent=n>0?'CD '+n+' TURN':'';btn.classList.toggle('cooldown-active',n>0)};
- if(skill){const pyro=active.pet==='Pyro',n=pyro?Math.max(0,(active.pyroCooldowns?.stomp||0)-round):shadow?shadowCd('eruption'):Math.ceil(skillLeft);skill.disabled=turnBusy||((pyro||shadow)?n>0:skillLeft>0);skill.querySelector('.move-icon').textContent=pyro?'🌋':shadow?'💎':'🛡️';skill.querySelector('.move-label').textContent=pyro?'Eruption Stomp':shadow?'Amethyst Eruption':'Plasma Shield Dash';paintCd(skill,(pyro||shadow)?n:0);skill.style.setProperty('--cd-progress',!pyro&&!shadow&&skillLeft>0?Math.max(0,Math.min(1,skillLeft/12)):0)}
+ const paintCd=(btn,n)=>{if(!btn)return;btn.dataset.cooldownTurns=String(n||0);let chip=btn.querySelector('.move-cd');if(!chip){chip=document.createElement('span');chip.className='move-cd';btn.appendChild(chip)}chip.textContent=n>0?'CD '+n+' TURN':'';btn.classList.toggle('cooldown-active',n>0)};
+ if(skill){const pyro=active.pet==='Pyro',n=pyro?Math.max(0,(active.pyroCooldowns?.stomp||0)-round):shadow?shadowCd('eruption'):Math.ceil(skillLeft);skill.disabled=turnBusy||((pyro||shadow)?n>0:skillLeft>0);skill.querySelector('.move-icon').textContent=pyro?'🌋':shadow?'💎':'🛡️';skill.querySelector('.move-label').textContent=pyro?'Eruption Stomp':shadow?'Amethyst Eruption':'Plasma Shield Dash';paintCd(skill,(pyro||shadow)?n:0);skill.dataset.cooldownSeconds=String(Math.ceil(skillLeft));skill.style.setProperty('--cd-progress',!pyro&&!shadow&&skillLeft>0?Math.max(0,Math.min(1,skillLeft/12)):0)}
  if(ultimate){const pyro=active.pet==='Pyro';ultimate.disabled=turnBusy||energy<100;ultimate.querySelector('.move-charge').textContent=energy+'%';ultimate.querySelector('.move-icon').textContent=pyro?'☀️':shadow?'🔮':'🌟';ultimate.querySelector('.move-label').textContent=pyro?'Solar Detonation':shadow?'Void Crystal Nova':'Overcharge Nova';paintCd(ultimate,0)}
  if(strike){const pyro=active.pet==='Pyro',n=pyro?Math.max(0,(active.pyroCooldowns?.jab||0)-round):shadow?shadowCd('jab'):0;strike.disabled=turnBusy||(shadow&&n>0);strike.querySelector('.move-icon').textContent=pyro?'🔥':shadow?'💎':'⚡';strike.querySelector('.move-label').textContent=pyro?'Blazing Jab':shadow?'Crystal Jab':'Thunder Laser';paintCd(strike,(pyro||shadow)?n:0)}
  if(guard){const pyro=active.pet==='Pyro',n=pyro?Math.max(0,(active.pyroCooldowns?.block||0)-round):shadow?shadowCd('guard'):0;guard.disabled=turnBusy||((pyro||shadow)&&n>0);guard.querySelector('.move-icon').textContent=pyro?'🛡️':shadow?'🔮':'🔰';guard.querySelector('.move-label').textContent=pyro?'Ember Block':shadow?'Prism Guard':'Energy Shield';paintCd(guard,(pyro||shadow)?n:0)}
 }
+ const isMyTurn=!!battle.roster[battle.turn]&&battle.roster[battle.turn].id===(mode==='solo'?'local':myId);
+ const palette={Robot:'#f6d44b',Pyro:'#ff8538',Shadow:'#b77aff',Flarefox:'#ff7a3d',Aquafin:'#35bfff',Mossling:'#62e58c'};
+ const accent=palette[active.pet]||'#39dfff';
+ const cluster=$('battleSkillCluster');if(cluster)cluster.style.setProperty('--skill-accent',accent);
+ const meta={
+  Robot:{strike:['⚡','Thunder Laser'],skill:['🛡️','Plasma Shield Dash'],ultimate:['🌟','Overcharge Nova'],guard:['🔰','Energy Shield']},
+  Pyro:{strike:['🔥','Blazing Jab'],skill:['🌋','Eruption Stomp'],ultimate:['☀️','Solar Detonation'],guard:['🛡️','Ember Block']},
+  Shadow:{strike:['💎','Crystal Jab'],skill:['💠','Amethyst Eruption'],ultimate:['🔮','Void Crystal Nova'],guard:['🛡️','Prism Guard']},
+  Flarefox:{strike:['🔥','Flame Strike'],skill:['🌋','Flame Burst'],ultimate:['☀️','Inferno Nova'],guard:['🛡️','Ember Guard']},
+  Aquafin:{strike:['💧','Aqua Strike'],skill:['🌊','Aqua Jet'],ultimate:['🌀','Tidal Nova'],guard:['🫧','Aqua Guard']},
+  Mossling:{strike:['🍃','Leaf Strike'],skill:['🌿','Nature Crush'],ultimate:['🌳','Verdant Nova'],guard:['🍀','Leaf Guard']}
+ };
+ const profile=meta[active.pet]||{};
+ [['strike','S1'],['skill','S2'],['guard','S3'],['ultimate','Ulti']].forEach(([move,short])=>{
+  const btn=document.querySelector('.battle-skill-cluster [data-move="'+move+'"]');if(!btn)return;
+  const fallbackIcon=pets[active.pet]?.emoji||'✨',entry=profile[move]||[fallbackIcon,active.pet+' '+(move==='ultimate'?'Ultimate':move==='guard'?'Guard':move==='skill'?'Skill':'Strike')];
+  const icon=btn.querySelector('.move-icon'),label=btn.parentElement?.querySelector('.skill-name'),shortEl=btn.querySelector('.move-short'),status=btn.querySelector('.move-status');
+  if(icon)icon.textContent=entry[0]||fallbackIcon;if(label)label.textContent=entry[1];if(shortEl)shortEl.textContent=short;
+  const cd=Number(btn.dataset.cooldownTurns)||0,seconds=Number(btn.dataset.cooldownSeconds)||0;
+  const energyBlocked=move==='ultimate'&&energy<100,locked=!isMyTurn||turnBusy;
+  btn.classList.toggle('cooldown-active',cd>0||seconds>0);btn.classList.toggle('energy-low',energyBlocked&&!locked);btn.classList.toggle('turn-locked',locked);btn.classList.toggle('ready-ultimate',move==='ultimate'&&energy>=100&&!locked);
+  if(status){status.textContent=locked?'':(cd>0?String(cd):seconds>0?String(seconds):energyBlocked?energy+'%':'');}
+  if(locked)btn.disabled=true;
+  else if(move==='ultimate')btn.disabled=energyBlocked;
+ });
+
 setInterval(()=>{if(battle&&!battle.finished)updateActionButtons()},200);
 function action(move){
  if(!battle||battle.finished||turnBusy)return;
