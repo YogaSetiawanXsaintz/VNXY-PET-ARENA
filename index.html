@@ -2447,14 +2447,15 @@ import {OrbitControls} from 'https://cdn.jsdelivr.net/npm/three@0.160.0/examples
 <script type="module">
 import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js';
 import { GLTFLoader } from 'https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/loaders/GLTFLoader.js';
+import { OrbitControls } from 'https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/controls/OrbitControls.js';
 (()=>{
  const homeLoader=new GLTFLoader();
  const canvas=()=>document.getElementById('vnxyHomeCanvas');
  const stage=()=>document.getElementById('vnxyHomeStage');
  const fallback=()=>document.getElementById('vnxyHomeFallback');
  const hint=()=>document.getElementById('vnxyHomeRotateHint');
- let renderer=null,scene=null,camera=null,platform=null,modelRoot=null,mixer=null,raf=0,resizeObserver=null,clock=new THREE.Clock();
- let activeName='',loadingName='',loadToken=0,dragging=false,pointerId=null,lastX=0,velocity=0,hasRotated=false;
+ let renderer=null,scene=null,camera=null,controls=null,platform=null,modelRoot=null,mixer=null,raf=0,resizeObserver=null,clock=new THREE.Clock();
+ let activeName='',loadingName='',loadToken=0,hasRotated=false;
  const isHome=()=>document.body.classList.contains('vnxy-home-active')&&!document.body.classList.contains('battle-mode')&&!!document.querySelector('.rpg-screen[data-page="home"].active');
  function qualityNow(){try{return localStorage.getItem('vnxy_graphics_quality')||'low'}catch(e){return'low'}}
  function showFallback(name,reason){
@@ -2471,6 +2472,7 @@ import { GLTFLoader } from 'https://cdn.jsdelivr.net/npm/three@0.160.0/examples/
  function disposeViewer(){
   loadToken++;stopLoop();disposeModel();
   if(resizeObserver){resizeObserver.disconnect();resizeObserver=null}
+  if(controls){controls.dispose();controls=null}
   if(renderer){renderer.dispose();renderer=null}
   scene=null;camera=null;platform=null;activeName='';
  }
@@ -2480,18 +2482,24 @@ import { GLTFLoader } from 'https://cdn.jsdelivr.net/npm/three@0.160.0/examples/
   const quality=qualityNow();
   scene=new THREE.Scene();
   camera=new THREE.PerspectiveCamera(31,Math.max(1,el.clientWidth)/Math.max(1,el.clientHeight),.1,100);
-  camera.position.set(0,2.45,6.55);camera.lookAt(0,.98,0);
+  camera.position.set(0,2.45,6.55);
   renderer=new THREE.WebGLRenderer({canvas:cv,alpha:true,antialias:quality==='high',powerPreference:'high-performance'});
   renderer.setClearColor(0x000000,0);renderer.outputColorSpace=THREE.SRGBColorSpace;
   renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.18;
   renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,quality==='low'?.8:quality==='medium'?1:1.6));
   renderer.setSize(Math.max(1,el.clientWidth),Math.max(1,el.clientHeight),false);
+  // Use the exact same interaction system as LIHAT DETAIL (OrbitControls).
+  controls=new OrbitControls(camera,renderer.domElement);
+  controls.enableDamping=true;controls.dampingFactor=.07;
+  controls.enablePan=false;controls.enableZoom=true;
+  controls.minDistance=3.2;controls.maxDistance=9;
+  controls.rotateSpeed=.8;controls.zoomSpeed=.8;
+  controls.target.set(0,.98,0);controls.update();
   scene.add(new THREE.HemisphereLight(0xe8f8ff,0x46769a,2.15));
   scene.add(new THREE.AmbientLight(0xffffff,.45));
   const key=new THREE.DirectionalLight(0xffffff,quality==='high'?3.2:2.6);key.position.set(-3,6,5);scene.add(key);
   const fill=new THREE.DirectionalLight(0x77dfff,1.5);fill.position.set(4,3,-4);scene.add(fill);
   const rim=new THREE.DirectionalLight(0xffffff,1.0);rim.position.set(0,4,5);scene.add(rim);
-  // Platform is a real 3D mesh in the same scene as the selected GLB.
   const group=new THREE.Group();
   const base=new THREE.Mesh(new THREE.CylinderGeometry(1.08,1.08,.12,96),new THREE.MeshStandardMaterial({color:0x087bc4,metalness:.62,roughness:.25,emissive:0x075d9a,emissiveIntensity:.45}));
   base.position.y=.0;base.castShadow=true;base.receiveShadow=true;group.add(base);
@@ -2501,7 +2509,7 @@ import { GLTFLoader } from 'https://cdn.jsdelivr.net/npm/three@0.160.0/examples/
   ring.rotation.x=Math.PI/2;ring.position.y=.09;group.add(ring);
   const glow=new THREE.PointLight(0x55dfff,1.6,4);glow.position.set(0,.5,0);group.add(glow);
   scene.add(group);platform=group;
-  if(window.ResizeObserver){resizeObserver=new ResizeObserver(()=>{if(!renderer||!camera)return;const w=Math.max(1,el.clientWidth),h=Math.max(1,el.clientHeight);camera.aspect=w/h;camera.updateProjectionMatrix();renderer.setSize(w,h,false)});resizeObserver.observe(el)}
+  if(window.ResizeObserver){resizeObserver=new ResizeObserver(()=>{if(!renderer||!camera)return;const w=Math.max(1,el.clientWidth),h=Math.max(1,el.clientHeight);camera.aspect=w/h;camera.updateProjectionMatrix();renderer.setSize(w,h,false) });resizeObserver.observe(el)}
   return true;
  }
  function startLoop(){
@@ -2510,7 +2518,7 @@ import { GLTFLoader } from 'https://cdn.jsdelivr.net/npm/three@0.160.0/examples/
   const tick=()=>{
    raf=0;if(!renderer||!isHome())return;
    const dt=Math.min(clock.getDelta(),.05);
-   if(modelRoot&&!dragging){modelRoot.rotation.y+=velocity*dt;velocity*=Math.pow(.93,dt*60);if(Math.abs(velocity)<.008)velocity=0;if(velocity===0)modelRoot.rotation.y+=.22*dt}
+   if(controls)controls.update();
    if(mixer)mixer.update(dt);
    renderer.render(scene,camera);raf=requestAnimationFrame(tick);
   };
@@ -2525,25 +2533,29 @@ import { GLTFLoader } from 'https://cdn.jsdelivr.net/npm/three@0.160.0/examples/
    if(!setup())throw new Error('Canvas Home atau WebGL tidak berhasil diinisialisasi.');
    path=window.VNXYGetCharacterModelPath?.(name);
    if(!path){loadingName='';showFallback(name,new Error('Data registry belum memiliki path GLB untuk karakter ini.'));startLoop();return}
-   console.log('[VNXY HOME] Mulai memuat GLB:',name,path);
+   console.log('[VNXY HOME] Memuat GLB:',name,path);
    const gltf=await homeLoader.loadAsync(new URL(path,document.baseURI).href);
    const loaded=gltf.scene;
    if(mine!==loadToken||!isHome()){loaded.traverse(o=>{if(o.isMesh){o.geometry?.dispose?.();if(o.material){const mats=Array.isArray(o.material)?o.material:[o.material];mats.forEach(m=>m?.dispose?.())}}});return}
    const bounds=new THREE.Box3().setFromObject(loaded);
    const size=bounds.getSize(new THREE.Vector3()),center=bounds.getCenter(new THREE.Vector3());
-   const targetHeight=2.15,targetFootprint=1.62;const horizontal=Math.max(size.x,size.z,.0001);const scale=Math.min(targetHeight/Math.max(size.y,.0001),targetFootprint/horizontal),platformTop=.085;
+   const targetHeight=2.15,targetFootprint=1.62,horizontal=Math.max(size.x,size.z,.0001);
+   const scale=Math.min(targetHeight/Math.max(size.y,.0001),targetFootprint/horizontal),platformTop=.085;
    loaded.scale.setScalar(scale);
    loaded.position.set(-center.x*scale,platformTop-bounds.min.y*scale,-center.z*scale);
    loaded.updateMatrixWorld(true);
    modelRoot=new THREE.Group();modelRoot.add(loaded);scene.add(modelRoot);
    const clips=gltf.animations||[];if(clips.length){mixer=new THREE.AnimationMixer(loaded);const idle=clips.find(a=>/idle|stand|breath/i.test(a.name))||clips[0];mixer.clipAction(idle).play()}
-   loadingName='';
-   console.log('[VNXY HOME] Model selesai dimuat:',name,path,'meshes=',(()=>{let n=0;loaded.traverse(o=>{if(o.isMesh)n++});return n})(),'boundingBox=',size,'scale=',scale,'platformTop=',platformTop);
+   // Keep the same orbit target behavior as the Detail viewer, centered on the actual model.
+   const modelBox=new THREE.Box3().setFromObject(modelRoot);
+   controls.target.set(0,Math.max(.35,(modelBox.min.y+modelBox.max.y)*.5),0);
+   controls.update();
+   loadingName='';hasRotated=false;hint()?.classList.remove('is-hidden');
+   console.log('[VNXY HOME] GLB siap dengan OrbitControls:',name,'boundingBox=',size,'scale=',scale);
    startLoop();
   }catch(error){
    if(mine!==loadToken)return;
-   loadingName='';
-   console.error('[VNXY HOME] Gagal memuat GLB:',name,path,error);
+   loadingName='';console.error('[VNXY HOME] Gagal memuat GLB:',name,path,error);
    disposeModel();showFallback(name,error);startLoop();
   }
  }
@@ -2552,44 +2564,7 @@ import { GLTFLoader } from 'https://cdn.jsdelivr.net/npm/three@0.160.0/examples/
   const name=document.querySelector('#petPicker .pet.selected')?.dataset.pet||document.querySelector('#vnxyHomeName')?.textContent||'';
   if(name&&(name!==activeName||(!modelRoot&&loadingName!==name&&!fallback()?.classList.contains('is-visible'))))loadActive(name);else startLoop();
  }
- function onDown(e){
-  // Jangan menggantungkan drag pada isHome(): status class Home kadang terlambat
-  // diperbarui walaupun canvas sudah tampil di layar.
-  if(!modelRoot||e.button!==undefined&&e.button!==0)return;
-  dragging=true;pointerId=e.pointerId??'mouse';lastX=e.clientX;velocity=0;
-  try{e.currentTarget?.setPointerCapture?.(e.pointerId)}catch(_){}
-  canvas()?.classList.add('vnxy-home-dragging');
-  e.preventDefault();
- }
- function onMove(e){
-  if(!dragging||!modelRoot)return;
-  if(e.pointerId!==undefined&&pointerId!==e.pointerId)return;
-  const dx=e.clientX-lastX;lastX=e.clientX;
-  if(!Number.isFinite(dx)||dx===0)return;
-  modelRoot.rotation.y+=dx*.025;velocity=dx*.018;
-  // Render langsung agar rotasi tetap terlihat walau animation loop sedang pause.
-  if(renderer&&scene&&camera)renderer.render(scene,camera);
-  if(!hasRotated){hasRotated=true;hint()?.classList.add('is-hidden')}
-  e.preventDefault();
- }
- function onUp(e){
-  if(pointerId===null)return;
-  if(e.pointerId!==undefined&&pointerId!==e.pointerId)return;
-  pointerId=null;dragging=false;canvas()?.classList.remove('vnxy-home-dragging');
- }
- function bind(){
-  const cv=canvas();if(!cv||cv.dataset.vnxyBound)return;cv.dataset.vnxyBound='1';
-  cv.style.pointerEvents='auto';cv.style.touchAction='none';
-  cv.addEventListener('pointerdown',onDown,{passive:false});
-  window.addEventListener('pointermove',onMove,{passive:false});
-  window.addEventListener('pointerup',onUp);
-  window.addEventListener('pointercancel',onUp);
-  cv.addEventListener('lostpointercapture',onUp);
-  // Fallback mouse untuk browser/laptop yang bermasalah dengan Pointer Events.
-  cv.addEventListener('mousedown',e=>onDown(e),{passive:false});
-  window.addEventListener('mousemove',e=>{if(dragging&&pointerId==='mouse')onMove(e)},{passive:false});
-  window.addEventListener('mouseup',e=>{if(pointerId==='mouse')onUp(e)});
- }
+ function bind(){const cv=canvas();if(!cv||cv.dataset.vnxyBound)return;cv.dataset.vnxyBound='1';cv.style.pointerEvents='auto';cv.style.touchAction='none';cv.style.cursor='grab';}
  window.addEventListener('vnxy-home-character-change',e=>{if(isHome())loadActive(e.detail?.name||'')});
  document.addEventListener('click',e=>{if(e.target.closest('.rpg-tab[data-screen]'))setTimeout(sync,0)});
  document.addEventListener('click',e=>{if(e.target.closest('[data-quality]'))setTimeout(()=>{disposeViewer();setup();sync()},80)});
@@ -2599,7 +2574,7 @@ import { GLTFLoader } from 'https://cdn.jsdelivr.net/npm/three@0.160.0/examples/
  const wait=()=>{if(canvas()){bind();sync()}else requestAnimationFrame(wait)};wait();
  window.addEventListener('load',()=>setTimeout(sync,0),{once:true});
  document.addEventListener('DOMContentLoaded',()=>setTimeout(sync,0),{once:true});
- console.log('[VNXY HOME] Runtime aktif; menunggu Home dan karakter terpilih.');
+ console.log('[VNXY HOME] Runtime aktif; OrbitControls aktif seperti LIHAT DETAIL.');
 })();
 </script>
 
