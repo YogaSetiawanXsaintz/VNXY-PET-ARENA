@@ -1252,6 +1252,13 @@ body{background:radial-gradient(ellipse at 50% 0%,#318fe7 0,#0b4d9d 38%,#041b49 
 .rpg-screen[data-page="collection"] #petPicker{display:none!important}
 @media(max-width:650px){.vnxy-home-character{grid-template-columns:1fr;gap:4px;text-align:center}.vnxy-home-art{height:210px}.vnxy-home-art .creature img{max-height:205px!important}.vnxy-home-stats{justify-content:center}.vnxy-home-copy .primary{width:100%}}
 
+
+/* Ensure the full six-character roster is visible on the Collection page. */
+.rpg-screen[data-page="collection"] .collection-grid{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:14px!important}
+.rpg-screen[data-page="collection"] .collection-card{display:grid!important;visibility:visible!important;opacity:1!important}
+.rpg-screen[data-page="collection"] .collection-window{display:block!important}
+@media(max-width:700px){.rpg-screen[data-page="collection"] .collection-grid{grid-template-columns:1fr!important;gap:9px!important}}
+
 </style>
 </head>
 <body><main class="wrap">
@@ -1422,6 +1429,11 @@ body{background:radial-gradient(ellipse at 50% 0%,#318fe7 0,#0b4d9d 38%,#041b49 
   refreshShowcase();refreshHomeCompanion();
   function show(key){
    if(key==='battle'){document.querySelector('#soloBtn')?.click();return}
+   if(key==='collection'){
+    if(typeof renderCollection==='function')renderCollection();
+    const collection=document.querySelector('#collectionModal');
+    if(collection)collection.classList.remove('hidden');
+   }
    Object.entries(pages).forEach(([k,p])=>p.classList.toggle('active',k===key));
    nav.querySelectorAll('.rpg-tab').forEach(b=>b.classList.toggle('active',b.dataset.screen===key));
    window.scrollTo(0,0);
