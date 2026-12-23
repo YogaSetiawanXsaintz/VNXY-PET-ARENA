@@ -1118,6 +1118,127 @@ main.wrap{width:min(1600px,100%)!important;max-width:1600px!important;padding:10
  .vnxy-shop-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}
 }
 
+
+/* === VNXY GAME UI: match the supplied blue fantasy RPG reference === */
+:root{--game-navy:#041b49;--game-blue:#0754ad;--game-cyan:#54eaff;--game-gold:#ffc72f;--game-panel:#082b61}
+body{background:radial-gradient(ellipse at 50% 0%,#318fe7 0,#0b4d9d 38%,#041b49 100%)!important}
+.wrap{width:min(1600px,100%)!important;max-width:1600px!important;padding:12px 16px 24px!important}
+.top{min-height:76px!important;border:0!important;border-radius:0 0 18px 18px!important;background:linear-gradient(105deg,#06245f,#0875c9 60%,#063879)!important;padding:12px 20px!important}
+.brand{font-size:clamp(25px,3vw,38px)!important;letter-spacing:1px!important}
+.rpg-hud{margin:0 0 12px!important;background:linear-gradient(90deg,#06295f,#0b56a0)!important;border:1px solid #5bdfff!important;border-radius:0 0 16px 16px!important;padding:10px 16px!important}
+.rpg-shell{grid-template-columns:150px minmax(0,1fr)!important;gap:12px!important;margin-top:0!important}
+.rpg-sidebar{position:sticky!important;top:12px!important;padding:12px 9px!important;border:0!important;border-radius:18px!important;background:linear-gradient(180deg,#063b85,#041d50)!important;box-shadow:0 12px 28px #00133888!important}
+.rpg-side-brand{font-size:20px!important;margin:8px 0 20px!important;color:#64eaff!important}
+.rpg-side-brand strong{display:block!important;font-size:19px!important}
+.rpg-tab{min-height:58px!important;display:flex!important;flex-direction:row!important;justify-content:flex-start!important;gap:10px!important;padding:10px 13px!important;margin:7px 0!important;border:1px solid #3899db!important;border-radius:14px!important;background:linear-gradient(100deg,#0b4e9b,#062c66)!important;color:#fff!important;font-size:13px!important;font-weight:900!important}
+.rpg-tab b{font-size:22px!important;width:26px!important}
+.rpg-tab.active{background:linear-gradient(100deg,#ffed73,#ffae13)!important;color:#512900!important;border:2px solid #fff28b!important;box-shadow:0 0 20px #ffc62999!important}
+.rpg-screen-area{min-width:0!important}
+.rpg-screen{display:none!important;min-width:0!important}
+.rpg-screen.active{display:block!important}
+.rpg-screen[data-page="home"]{display:grid!important;grid-template-columns:minmax(0,1.5fr) minmax(300px,.8fr)!important;grid-template-areas:"hero hero" "roster quest" "roster challenge" "bottom bottom" "quality quality"!important;gap:12px!important;align-items:stretch!important}
+.rpg-screen[data-page="home"]>.home-hero{grid-area:hero!important;min-height:110px!important;padding:16px 22px!important;margin:0!important;border:1px solid #68eaff!important;border-radius:18px!important;background:linear-gradient(105deg,#073b88,#0876c5 58%,#0a397c)!important}
+.rpg-screen[data-page="home"]>.home-hero .home-title h1{font-size:clamp(25px,3vw,42px)!important}
+.rpg-screen[data-page="home"]>.home-command{display:contents!important}
+.rpg-screen[data-page="home"]>.home-command>.home-command-card:first-child{grid-area:quest!important}
+.rpg-screen[data-page="home"]>.home-command>.home-command-card:last-child{grid-area:challenge!important}
+.rpg-screen[data-page="home"]>.home-command-card{background:linear-gradient(145deg,#082c61,#061d47)!important;border:1px solid #398ac7!important;border-radius:16px!important;padding:16px!important}
+.rpg-screen[data-page="home"]>#home{grid-area:roster!important;margin:0!important;padding:14px!important;border:1px solid #58dfff!important;border-radius:18px!important;background:linear-gradient(160deg,#073b80,#041c4a)!important}
+#home .roster-heading{margin:0 0 10px!important}
+#home .roster-heading h2{font-size:24px!important}
+#home .petgrid{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:9px!important;align-items:stretch!important}
+#home .pet{display:flex!important;flex-direction:column!important;min-width:0!important;min-height:0!important;padding:8px!important;border:2px solid #3b91ca!important;border-radius:13px!important;background:linear-gradient(160deg,#0c4e91,#061d49)!important;text-align:left!important;gap:6px!important}
+#home .pet.selected{grid-column:1/-1!important;display:grid!important;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr)!important;align-items:center!important;min-height:220px!important;padding:12px!important;border:2px solid #ffda4c!important;background:radial-gradient(ellipse at 32% 50%,#36baff99,transparent 60%),linear-gradient(110deg,#1266b2,#082a62)!important;box-shadow:0 0 22px #36cfff88!important}
+#home .pet.selected .pet-art{height:195px!important;background:radial-gradient(circle,#3ab5ff,#0a3474 70%)!important;border:1px solid #78eaff!important;border-radius:12px!important}
+#home .pet.selected .pet-art .creature{font-size:100px!important}
+#home .pet.selected .pet-art .creature img{height:180px!important;max-height:180px!important;object-fit:contain!important}
+#home .pet.selected .pet-copy strong{font-size:28px!important}
+#home .pet.selected .pet-copy .element-label{font-size:10px!important}
+#home .pet.selected .pet-stats{display:grid!important;grid-template-columns:repeat(3,1fr)!important;gap:5px!important}
+#home .pet.selected .pet-stats span{font-size:10px!important;padding:6px!important;background:#052653!important;border-radius:7px!important}
+#home .pet:not(.selected) .pet-art{height:80px!important;border-radius:9px!important;background:radial-gradient(circle,#247fbd,#082b5c)!important}
+#home .pet:not(.selected) .pet-art .creature{font-size:52px!important}
+#home .pet:not(.selected) .pet-art .creature img{height:76px!important;max-height:76px!important}
+#home .pet:not(.selected) .pet-copy strong{font-size:13px!important}
+#home .pet:not(.selected) .pet-copy small{font-size:9px!important}
+#home .pet:not(.selected) .pet-stats span{font-size:8px!important}
+.rpg-screen[data-page="home"]>.home-bottom{grid-area:bottom!important;margin:0!important}
+.rpg-screen[data-page="home"]>.home-utility{grid-area:quality!important}
+.rpg-screen[data-page="adventure"] #adventureSection,.rpg-screen[data-page="shop"] #shopSection,.rpg-screen[data-page="upgrade"] #upgradeNotice{display:block!important;margin:0!important;padding:20px!important;border:1px solid #56dfff!important;border-radius:18px!important;background:linear-gradient(155deg,#073b80,#041a45)!important;box-shadow:0 12px 28px #00133877!important}
+.rpg-screen #adventureSection>h3,.rpg-screen #shopSection>h3{font-size:26px!important;margin:5px 0 18px!important}
+.rpg-screen #adventureSection .vnxy-stage-grid{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:14px!important}
+.rpg-screen #adventureSection .vnxy-stage{overflow:hidden!important;padding:0 0 14px!important;border:1px solid #4fcfff!important;border-radius:16px!important;background:linear-gradient(160deg,#0a4b91,#061d49)!important}
+.rpg-screen #adventureSection .vnxy-stage .art{height:220px!important;display:grid!important;place-items:center!important;font-size:90px!important;background:radial-gradient(circle at 50% 55%,#50c7ff,#1456a2 60%,#08275b)!important;border:0!important;border-bottom:1px solid #4fcfff!important}
+.rpg-screen #adventureSection .vnxy-stage strong,.rpg-screen #adventureSection .vnxy-stage small{display:block!important;padding:0 13px!important}
+.rpg-screen #adventureSection .vnxy-stage strong{font-size:16px!important;margin:12px 0 6px!important}
+.rpg-screen #adventureSection .vnxy-stage small{font-size:11px!important;line-height:1.5!important}
+.rpg-screen #shopSection .vnxy-market{margin:8px 0 20px!important}
+.vnxy-market-head{display:flex;flex-direction:column;gap:14px;margin-bottom:16px}
+.vnxy-market-head h2,.rpg-screen #upgradeNotice>h2{font-size:30px!important;margin:5px 0!important}
+.vnxy-market-head p{color:#b8dbf7;margin:0}
+.vnxy-rarity-tabs{display:flex;flex-wrap:wrap;gap:8px}
+.vnxy-rarity-tabs span{padding:8px 16px;border:1px solid #438bc3;border-radius:22px;background:#082957;font-weight:900;font-size:11px}
+.vnxy-rarity-tabs span:first-child{background:linear-gradient(90deg,#11dfff,#0875d5);color:white}
+.vnxy-card-grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px}
+.vnxy-store-card{position:relative;overflow:hidden;display:flex!important;flex-direction:column!important;padding:9px!important;border:2px solid #3c9ed7!important;border-radius:15px!important;background:linear-gradient(160deg,#0b4e92,#061c48)!important;box-shadow:0 8px 18px #00143899!important}
+.vnxy-store-card .pet-art{height:190px!important;border-radius:10px!important;background:radial-gradient(circle,#318dd0,#092b5b 72%)!important}
+.vnxy-store-card .pet-art .creature{font-size:85px!important}
+.vnxy-store-card .pet-art .creature img{height:180px!important;max-height:180px!important;object-fit:contain!important}
+.vnxy-store-card .pet-copy strong{font-size:17px!important}
+.vnxy-store-card .pet-copy .element-label{font-size:9px!important}
+.vnxy-store-meta{display:flex;flex-direction:column;gap:6px;margin-top:10px;padding-top:9px;border-top:1px solid #ffffff33}
+.vnxy-store-meta b{font-size:10px;color:#6de5ff}
+.vnxy-store-meta strong{font-size:17px;color:#ffdc61}
+.vnxy-market-note{margin-top:14px;color:#b8d8f2;font-size:11px}
+.rpg-screen #shopSection>.vnxy-shop-grid{display:none!important}
+.rpg-screen #upgradeNotice .vnxy-upgrade-layout{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(280px,.85fr);gap:20px;align-items:stretch;margin-top:15px}
+.vnxy-upgrade-stage{position:relative;min-height:470px;display:grid;place-items:center;overflow:hidden;border:1px solid #55dfff;border-radius:18px;background:radial-gradient(ellipse at 50% 72%,#36baff,#0c4c9c 40%,#061e4d 76%)}
+.vnxy-upgrade-orbit{position:absolute;width:70%;aspect-ratio:1;border:8px solid #45dfff;border-radius:50%;box-shadow:0 0 28px #3bdfff,inset 0 0 25px #3bdfff66;transform:perspective(400px) rotateX(65deg);top:57%}
+#vnxyUpgradeArt{z-index:1;width:75%;height:75%;display:grid;place-items:center}
+#vnxyUpgradeArt .pet-art{width:100%;height:100%;display:grid;place-items:center;background:transparent!important;border:0!important}
+#vnxyUpgradeArt .creature{font-size:clamp(100px,15vw,190px)!important}
+#vnxyUpgradeArt .creature img{width:100%!important;height:100%!important;max-height:360px!important;object-fit:contain!important}
+.vnxy-upgrade-caption{position:absolute;bottom:18px;letter-spacing:3px;font-size:10px;color:#b9e9ff}
+.vnxy-upgrade-info{padding:20px;border:1px solid #56dfff;border-radius:18px;background:linear-gradient(160deg,#0b4e91,#061c49)}
+.vnxy-upgrade-name h3{font-size:34px;margin:6px 0}
+.vnxy-upgrade-name>b{color:#bce8ff;font-size:11px}
+.vnxy-level-row{display:flex;justify-content:space-between;align-items:center;margin:26px 0 8px;font-size:18px;font-weight:900}
+.vnxy-level-row strong{color:#6dff9a;font-size:26px}
+.vnxy-xp-track{height:13px;border-radius:20px;background:#061631;overflow:hidden}
+.vnxy-xp-track i{display:block;width:32%;height:100%;background:linear-gradient(90deg,#1acfff,#59ffba)}
+.vnxy-upgrade-stats{display:grid;gap:10px;margin:22px 0}
+.vnxy-upgrade-stats div{display:grid;grid-template-columns:1fr 1fr auto;align-items:center;padding:10px;border-bottom:1px solid #ffffff24;font-size:14px}
+.vnxy-upgrade-stats em{color:#64ff9a;font-style:normal;font-weight:900}
+.vnxy-skill-upgrade{padding:15px;border-top:1px solid #ffffff33;border-bottom:1px solid #ffffff33}
+.vnxy-skill-upgrade span{display:block;color:#a9d9f5;font-size:10px;margin-bottom:9px}
+.vnxy-skill-upgrade strong{font-size:20px;color:#65ff9d}
+.vnxy-skill-upgrade i{font-style:normal;color:#fff}
+.vnxy-upgrade-button{width:100%;margin-top:22px;padding:16px;border:2px solid #ffe58a;border-radius:14px;background:linear-gradient(180deg,#ffe46a,#ff9e00);color:#543000;font-size:18px;font-weight:1000}
+@media(max-width:1000px){
+ .rpg-shell{grid-template-columns:100px minmax(0,1fr)!important}
+ .vnxy-card-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+ .vnxy-store-card .pet-art{height:145px!important}
+}
+@media(max-width:700px){
+ .wrap{padding:7px!important}
+ .rpg-shell{grid-template-columns:1fr!important}
+ .rpg-sidebar{position:relative!important;top:auto!important;display:grid!important;grid-template-columns:repeat(6,minmax(0,1fr))!important;gap:4px!important;padding:6px!important}
+ .rpg-side-brand{display:none!important}
+ .rpg-tab{min-height:48px!important;flex-direction:column!important;gap:2px!important;padding:5px 2px!important;font-size:8px!important}
+ .rpg-tab b{font-size:17px!important;width:auto!important}
+ .rpg-screen[data-page="home"]{grid-template-columns:1fr!important;grid-template-areas:"hero" "quest" "challenge" "roster" "bottom" "quality"!important}
+ .rpg-screen[data-page="home"]>.home-command-card{min-height:0!important}
+ #home .petgrid{grid-template-columns:repeat(3,minmax(0,1fr))!important}
+ #home .pet.selected{min-height:160px!important}
+ #home .pet.selected .pet-art{height:140px!important}
+ .rpg-screen #adventureSection .vnxy-stage-grid{grid-template-columns:1fr!important}
+ .rpg-screen #adventureSection .vnxy-stage .art{height:150px!important}
+ .vnxy-card-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .vnxy-store-card .pet-art{height:135px!important}
+ .rpg-screen #upgradeNotice .vnxy-upgrade-layout{grid-template-columns:1fr!important}
+ .vnxy-upgrade-stage{min-height:300px!important}
+}
+
 </style>
 </head>
 <body><main class="wrap">
@@ -1244,6 +1365,34 @@ main.wrap{width:min(1600px,100%)!important;max-width:1600px!important;padding:10
   if(adventure)pages.adventure.append(adventure);if(shop)pages.shop.append(shop);if(upgrade)pages.upgrade.append(upgrade);
   hub.remove();
   const modal=document.querySelector('#collectionModal');if(modal)pages.collection.append(modal);
+  // Build the four game screens from the existing character registry/cards and existing menu data.
+  const picker=main.querySelector('#petPicker');
+  const shopSection=main.querySelector('#shopSection');
+  if(picker&&shopSection&&!shopSection.querySelector('#vnxyShopCards')){
+   const market=document.createElement('div');market.className='vnxy-market';
+   market.innerHTML='<div class="vnxy-market-head"><div><span class="tag">COLLECT · BUILD · EVOLVE</span><h2>Card Shop</h2><p>Choose a creature card for your collection.</p></div><div class="vnxy-rarity-tabs"><span>ALL</span><span>COMMON</span><span>RARE</span><span>EPIC</span><span>LEGENDARY</span><span>MYTHIC</span></div></div><div class="vnxy-card-grid" id="vnxyShopCards"></div><div class="vnxy-market-note">Cards shown use your existing VNXY character artwork and roster data.</div>';
+   shopSection.insertBefore(market,shopSection.querySelector('.vnxy-shop-grid'));
+   const target=market.querySelector('#vnxyShopCards');
+   picker.querySelectorAll('.pet').forEach((card,index)=>{const clone=card.cloneNode(true);clone.classList.remove('selected');clone.classList.add('vnxy-store-card');clone.dataset.storePet=card.dataset.pet;clone.querySelector('.picked-label')?.remove();const rarity=['COMMON','RARE','EPIC','LEGENDARY','MYTHIC','EPIC'][index]||'RARE';const price=['🪙 1,000','🪙 3,000','🪙 6,000','💎 200','💎 120','💎 150'][index]||'🪙 1,000';const meta=document.createElement('div');meta.className='vnxy-store-meta';meta.innerHTML='<b>'+rarity+'</b><strong>'+price+'</strong>';clone.append(meta);target.append(clone)});
+  }
+  const upgradeSection=main.querySelector('#upgradeNotice');
+  if(upgradeSection&&!upgradeSection.querySelector('.vnxy-upgrade-layout')){
+   upgradeSection.innerHTML='<span class="tag">TRAINING LAB</span><h2>Upgrade</h2><div class="vnxy-upgrade-layout"><div class="vnxy-upgrade-stage"><div class="vnxy-upgrade-orbit"></div><div id="vnxyUpgradeArt"></div><div class="vnxy-upgrade-caption">SELECTED CREATURE</div></div><div class="vnxy-upgrade-info"><div class="vnxy-upgrade-name"><span class="tag">YOUR CHAMPION</span><h3 id="vnxyUpgradeName">Robot</h3><b id="vnxyUpgradeRarity">TECH · RARE</b></div><div class="vnxy-level-row"><span>Lv. 1</span><strong>➜</strong><span>Lv. 2</span></div><div class="vnxy-xp-track"><i></i></div><div class="vnxy-upgrade-stats"><div><span>❤️ HP</span><b id="vnxyUpgradeHp">115</b><em>+5</em></div><div><span>⚔ ATK</span><b id="vnxyUpgradeAtk">19</b><em>+2</em></div><div><span>💨 SPD</span><b id="vnxyUpgradeSpd">13</b><em>+1</em></div></div><div class="vnxy-skill-upgrade"><span>SKILL DAMAGE UPGRADE</span><strong>+10% <i>➜</i> +15%</strong></div><button class="vnxy-upgrade-button" type="button" disabled>⬆ UPGRADE · COMING SOON</button></div></div><p class="vnxy-market-note">Upgrade preview only. Battle stats and skill behavior are unchanged.</p>';
+  }
+  function refreshShowcase(){
+   const cards=picker?Array.from(picker.querySelectorAll('.pet')):[];
+   const active=cards.find(c=>c.dataset.pet===window.selected)||cards.find(c=>c.classList.contains('selected'))||cards[0];
+   if(!active)return;
+   const art=active.querySelector('.pet-art')?.cloneNode(true),name=active.dataset.pet||active.querySelector('strong')?.textContent||'Creature';
+   const upgradeArt=main.querySelector('#vnxyUpgradeArt');if(upgradeArt){upgradeArt.replaceChildren();if(art)upgradeArt.append(art)}
+   const copy=active.querySelector('.pet-copy');
+   const set=(id,value)=>{const el=main.querySelector('#'+id);if(el)el.textContent=value};
+   set('vnxyUpgradeName',name);set('vnxyUpgradeRarity',copy?.querySelector('.element-label')?.textContent||'CREATURE');
+   const nums=Array.from(copy?.querySelectorAll('.pet-stats b')||[]).map(x=>x.textContent);
+   set('vnxyUpgradeHp',nums[0]||'—');set('vnxyUpgradeAtk',nums[1]||'—');set('vnxyUpgradeSpd',nums[2]||'—');
+  }
+  picker?.addEventListener('click',()=>setTimeout(refreshShowcase,0));
+  refreshShowcase();
   function show(key){
    if(key==='battle'){document.querySelector('#soloBtn')?.click();return}
    if(key==='collection'){document.querySelector('#openCollectionBtn')?.click();return}
