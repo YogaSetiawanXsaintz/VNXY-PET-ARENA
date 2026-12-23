@@ -1264,6 +1264,60 @@ body{background:radial-gradient(ellipse at 50% 0%,#318fe7 0,#0b4d9d 38%,#041b49 
 .rpg-screen[data-page="collection"] .collection-window{display:block!important}
 @media(max-width:700px){.rpg-screen[data-page="collection"] .collection-grid{grid-template-columns:1fr!important;gap:9px!important}}
 
+/* HOME-only layout: the existing companion panel occupies the former arena panel column. */
+.rpg-screen[data-page="home"]{
+ display:grid!important;
+ grid-template-columns:minmax(0,1.5fr) minmax(280px,.8fr)!important;
+ grid-template-areas:"hero hero" "companion quest" "companion challenge" "bottom bottom" "quality quality"!important;
+ gap:12px!important;align-items:stretch!important;
+}
+.rpg-screen[data-page="home"]>.vnxy-home-showcase{
+ grid-area:companion!important;min-width:0!important;width:100%!important;
+ margin:0!important;padding:15px!important;overflow:hidden!important;
+}
+.rpg-screen[data-page="home"]>.vnxy-home-showcase .vnxy-home-character{
+ grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important;
+ gap:12px!important;min-height:260px!important;
+}
+.rpg-screen[data-page="home"] .vnxy-home-art{height:250px!important;min-width:0!important}
+.rpg-screen[data-page="home"] .vnxy-home-copy{min-width:0!important;overflow-wrap:anywhere}
+.rpg-screen[data-page="home"] .vnxy-home-copy h2{font-size:clamp(23px,2.7vw,38px)!important;overflow-wrap:anywhere}
+.rpg-screen[data-page="home"] .vnxy-home-stats{gap:6px!important}
+.rpg-screen[data-page="home"] .vnxy-home-stats span{padding:7px 9px!important}
+.rpg-screen[data-page="home"]>.home-command>.home-command-card:first-child{grid-area:quest!important}
+.rpg-screen[data-page="home"]>.home-command>.home-command-card:last-child{grid-area:challenge!important}
+.rpg-screen[data-page="home"]>.home-bottom{grid-area:bottom!important}
+.rpg-screen[data-page="home"]>.home-utility{grid-area:quality!important}
+@media(max-width:850px){
+ .rpg-screen[data-page="home"]{grid-template-columns:minmax(0,1.2fr) minmax(250px,.8fr)!important}
+ .rpg-screen[data-page="home"]>.vnxy-home-showcase .vnxy-home-character{grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important;gap:8px!important}
+ .rpg-screen[data-page="home"] .vnxy-home-art{height:215px!important}
+ .rpg-screen[data-page="home"] .vnxy-home-copy h2{font-size:clamp(20px,3vw,30px)!important}
+}
+@media(max-width:620px){
+ .rpg-screen[data-page="home"]{
+  grid-template-columns:minmax(0,1fr)!important;
+  grid-template-areas:"hero" "companion" "quest" "challenge" "bottom" "quality"!important;
+ }
+ .rpg-screen[data-page="home"]>.vnxy-home-showcase{padding:12px!important}
+ .rpg-screen[data-page="home"]>.vnxy-home-showcase .vnxy-home-character{
+  grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important;gap:8px!important;min-height:0!important;text-align:left!important;
+ }
+ .rpg-screen[data-page="home"] .vnxy-home-art{height:180px!important}
+ .rpg-screen[data-page="home"] .vnxy-home-art .creature img{max-height:175px!important}
+ .rpg-screen[data-page="home"] .vnxy-home-copy h2{font-size:clamp(19px,5vw,27px)!important}
+ .rpg-screen[data-page="home"] .vnxy-home-copy p{font-size:11px!important;margin-bottom:8px!important}
+ .rpg-screen[data-page="home"] .vnxy-home-stats{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:4px!important;margin:8px 0!important}
+ .rpg-screen[data-page="home"] .vnxy-home-stats span{padding:6px 4px!important;font-size:9px!important;text-align:center!important}
+ .rpg-screen[data-page="home"] .vnxy-home-copy .primary{width:100%!important;padding:9px 6px!important;font-size:11px!important}
+ .rpg-screen[data-page="home"] .vnxy-home-copy small{font-size:8px!important}
+}
+@media(max-width:370px){
+ .rpg-screen[data-page="home"]>.vnxy-home-showcase .vnxy-home-character{grid-template-columns:1fr!important;text-align:center!important}
+ .rpg-screen[data-page="home"] .vnxy-home-art{height:155px!important}
+ .rpg-screen[data-page="home"] .vnxy-home-stats{grid-template-columns:repeat(3,minmax(0,1fr))!important}
+ .rpg-screen[data-page="home"] .vnxy-home-copy .primary{max-width:240px!important}
+}
 </style>
 </head>
 <body><main class="wrap">
@@ -1388,12 +1442,15 @@ body{background:radial-gradient(ellipse at 50% 0%,#318fe7 0,#0b4d9d 38%,#041b49 
   const hud=document.createElement('div');hud.className='rpg-hud';if(wallet)hud.appendChild(wallet);top.insertAdjacentElement('afterend',hud);
   pages.home.append(hero);if(command)pages.home.append(command);
   const homeShowcase=document.createElement('section');homeShowcase.className='vnxy-home-showcase';homeShowcase.id='vnxyHomeShowcase';homeShowcase.innerHTML='<div class="vnxy-home-character"><div class="vnxy-home-art" id="vnxyHomeArt"></div><div class="vnxy-home-copy"><span class="tag">YOUR ACTIVE COMPANION</span><h2 id="vnxyHomeName">Robot</h2><p id="vnxyHomeRole">Prototype fighter</p><div class="vnxy-home-stats"><span>HP <b id="vnxyHomeHp">115</b></span><span>ATK <b id="vnxyHomeAtk">19</b></span><span>SPD <b id="vnxyHomeSpd">13</b></span></div><button type="button" class="primary" id="vnxyHomeBattle">⚔ BATTLE NOW</button><small>Ganti monster melalui COLLECTION</small></div></div>';
-  pages.home.append(homeShowcase);pages.home.append(home);if(bottom)pages.home.append(bottom);if(utility)pages.home.append(utility);
+  pages.home.append(homeShowcase);if(bottom)pages.home.append(bottom);if(utility)pages.home.append(utility);
   if(adventure)pages.adventure.append(adventure);if(shop)pages.shop.append(shop);if(upgrade)pages.upgrade.append(upgrade);
   hub.remove();
   const modal=document.querySelector('#collectionModal');if(modal){pages.collection.append(modal);modal.classList.remove('hidden');modal.classList.add('vnxy-collection-page');}
   const rosterHeading=home.querySelector('.roster-heading');const rosterPicker=home.querySelector('#petPicker');
   if(rosterHeading)pages.collection.append(rosterHeading);if(rosterPicker)pages.collection.append(rosterPicker);
+  // Remove the old Home container after moving its Collection roster and shared controls.
+  // This also removes the old Battle Environment / arena picker panel from Home.
+  home.remove();
   // Build the four game screens from the existing character registry/cards and existing menu data.
   const picker=main.querySelector('#petPicker');
   const shopSection=main.querySelector('#shopSection');
@@ -2181,7 +2238,7 @@ $('closeCollectionBtn').addEventListener('click',closeCollection);
 $('collectionBackBtn').addEventListener('click',closeCollection);
 collectionModal.addEventListener('click',e=>{if(e.target===collectionModal)closeCollection();const b=e.target.closest('[data-collection-pet]');if(!b)return;const petName=b.dataset.collectionPet;const card=picker.querySelector('[data-pet="'+petName+'"]');if(card)card.click();closeCollection()});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!collectionModal.classList.contains('hidden'))closeCollection()});
-const mapPicker=$('mapPicker'),MAP_KEY='vnxy_selected_map',mapNames={sakura:'Sakura Garden',volcano:'Volcano Core',ice:'Frozen Realm',desert:'Desert Ruins',cyber:'Cyber Grid'},arenaInfo={sakura:{icon:'🌸',desc:'Taman sakura yang tenang dengan kelopak beterbangan. Arena seimbang untuk pertarungan pertama.',tags:['🌿 NATURE','⚖️ BALANCED','☀️ CLEAR']},volcano:{icon:'🌋',desc:'Kawah vulkanik dengan aliran lava dan bebatuan panas. Atmosfer agresif dan penuh energi.',tags:['🔥 FIRE','🌡️ HOT ZONE','🌋 VOLCANIC']},ice:{icon:'❄️',desc:'Benteng es dengan kristal beku dan kabut dingin. Lanskap biru yang tajam dan misterius.',tags:['❄️ ICE','💨 MYSTIC','🌌 MYSTIC']},desert:{icon:'🏜️',desc:'Reruntuhan kuno di tengah gurun pasir. Pilar batu dan pasir keemasan membentuk arena klasik.',tags:['🏜️ DESERT','🪨 ANCIENT','☀️ DRY']},cyber:{icon:'🌌',desc:'Grid digital futuristik dengan cahaya neon dan energi teknologi. Markas pertarungan cyber.',tags:['⚡ TECH','💠 DIGITAL','🌃 NEON']}};function renderMapPicker(){const active=(()=>{try{return localStorage.getItem(MAP_KEY)||'sakura'}catch(e){return'sakura'}})(),info=arenaInfo[active]||arenaInfo.sakura;mapPicker?.querySelectorAll('[data-map]').forEach(b=>{const on=b.dataset.map===active;b.classList.toggle('active',on);b.setAttribute('aria-pressed',String(on))});$('mapSelected').textContent='Arena aktif: '+(mapNames[active]||mapNames.sakura);$('arenaPreview').dataset.arena=active;$('arenaPreviewIcon').textContent=info.icon;$('arenaPreviewName').textContent=(mapNames[active]||mapNames.sakura).toUpperCase();$('arenaPreviewDesc').textContent=info.desc;$('arenaPreviewTags').innerHTML=info.tags.map(t=>'<span>'+t+'</span>').join('');$('arenaPreviewStatus').textContent='READY ✓'}renderMapPicker();mapPicker?.addEventListener('click',e=>{const b=e.target.closest('[data-map]');if(!b)return;try{localStorage.setItem(MAP_KEY,b.dataset.map)}catch(err){}renderMapPicker();$('mapSelected').textContent='Arena dipilih: '+mapNames[b.dataset.map]+' · menerapkan map...';try{if(window.VNXYSetMap(b.dataset.map)){$('mapSelected').textContent='Arena aktif: '+mapNames[b.dataset.map]+' ✓'}}catch(err){console.error('Arena switch failed:',err);$('mapSelected').textContent='Gagal mengganti arena. Coba lagi.'}});renderProgress();renderEnemyRegistry();document.querySelectorAll('[data-hub-scroll]').forEach(b=>b.addEventListener('click',()=>$(b.dataset.hubScroll)?.scrollIntoView({behavior:'smooth',block:'start'})));$('hubCollectionBtn')?.addEventListener('click',openCollection);$('soloBtn').onclick=()=>{try{solo()}catch(err){console.error('VNXY start battle failed:',err);status('GAGAL MEMULAI BATTLE');alert('Battle gagal dimulai: '+(err?.message||err))}};$('createBtn').onclick=createRoom;$('joinBtn').onclick=joinRoom;$('startBtn').onclick=startBattle;$('leaveBtn').onclick=leave;$('exitBattleBtn').onclick=leave;$('copyBtn').onclick=()=>navigator.clipboard?.writeText(roomId).then(()=>alert('Kode Room disalin: '+roomId)).catch(()=>alert('Kode Room: '+roomId));document.querySelectorAll('.move').forEach(b=>b.onclick=()=>action(b.dataset.move));
+const mapPicker=$('mapPicker'),MAP_KEY='vnxy_selected_map',mapNames={sakura:'Sakura Garden',volcano:'Volcano Core',ice:'Frozen Realm',desert:'Desert Ruins',cyber:'Cyber Grid'},arenaInfo={sakura:{icon:'🌸',desc:'Taman sakura yang tenang dengan kelopak beterbangan. Arena seimbang untuk pertarungan pertama.',tags:['🌿 NATURE','⚖️ BALANCED','☀️ CLEAR']},volcano:{icon:'🌋',desc:'Kawah vulkanik dengan aliran lava dan bebatuan panas. Atmosfer agresif dan penuh energi.',tags:['🔥 FIRE','🌡️ HOT ZONE','🌋 VOLCANIC']},ice:{icon:'❄️',desc:'Benteng es dengan kristal beku dan kabut dingin. Lanskap biru yang tajam dan misterius.',tags:['❄️ ICE','💨 MYSTIC','🌌 MYSTIC']},desert:{icon:'🏜️',desc:'Reruntuhan kuno di tengah gurun pasir. Pilar batu dan pasir keemasan membentuk arena klasik.',tags:['🏜️ DESERT','🪨 ANCIENT','☀️ DRY']},cyber:{icon:'🌌',desc:'Grid digital futuristik dengan cahaya neon dan energi teknologi. Markas pertarungan cyber.',tags:['⚡ TECH','💠 DIGITAL','🌃 NEON']}};try{if(!localStorage.getItem(MAP_KEY))localStorage.setItem(MAP_KEY,'sakura')}catch(e){}function renderMapPicker(){if(!mapPicker)return;const active=(()=>{try{return localStorage.getItem(MAP_KEY)||'sakura'}catch(e){return'sakura'}})(),info=arenaInfo[active]||arenaInfo.sakura;mapPicker.querySelectorAll('[data-map]').forEach(b=>{const on=b.dataset.map===active;b.classList.toggle('active',on);b.setAttribute('aria-pressed',String(on))});const selectedLabel=$('mapSelected'),preview=$('arenaPreview'),previewIcon=$('arenaPreviewIcon'),previewName=$('arenaPreviewName'),previewDesc=$('arenaPreviewDesc'),previewTags=$('arenaPreviewTags'),previewStatus=$('arenaPreviewStatus');if(selectedLabel)selectedLabel.textContent='Arena aktif: '+(mapNames[active]||mapNames.sakura);if(preview)preview.dataset.arena=active;if(previewIcon)previewIcon.textContent=info.icon;if(previewName)previewName.textContent=(mapNames[active]||mapNames.sakura).toUpperCase();if(previewDesc)previewDesc.textContent=info.desc;if(previewTags)previewTags.innerHTML=info.tags.map(t=>'<span>'+t+'</span>').join('');if(previewStatus)previewStatus.textContent='READY ✓'}renderMapPicker();mapPicker?.addEventListener('click',e=>{const b=e.target.closest('[data-map]');if(!b)return;try{localStorage.setItem(MAP_KEY,b.dataset.map)}catch(err){}renderMapPicker();const selectedLabel=$('mapSelected');if(selectedLabel)selectedLabel.textContent='Arena dipilih: '+mapNames[b.dataset.map]+' · menerapkan map...';try{if(window.VNXYSetMap(b.dataset.map)&&selectedLabel)selectedLabel.textContent='Arena aktif: '+mapNames[b.dataset.map]+' ✓'}catch(err){console.error('Arena switch failed:',err);if(selectedLabel)selectedLabel.textContent='Gagal mengganti arena. Coba lagi.'}});renderProgress();renderEnemyRegistry();document.querySelectorAll('[data-hub-scroll]').forEach(b=>b.addEventListener('click',()=>$(b.dataset.hubScroll)?.scrollIntoView({behavior:'smooth',block:'start'})));$('hubCollectionBtn')?.addEventListener('click',openCollection);$('soloBtn').onclick=()=>{try{solo()}catch(err){console.error('VNXY start battle failed:',err);status('GAGAL MEMULAI BATTLE');alert('Battle gagal dimulai: '+(err?.message||err))}};$('createBtn').onclick=createRoom;$('joinBtn').onclick=joinRoom;$('startBtn').onclick=startBattle;$('leaveBtn').onclick=leave;$('exitBattleBtn').onclick=leave;$('copyBtn').onclick=()=>navigator.clipboard?.writeText(roomId).then(()=>alert('Kode Room disalin: '+roomId)).catch(()=>alert('Kode Room: '+roomId));document.querySelectorAll('.move').forEach(b=>b.onclick=()=>action(b.dataset.move));
 })();
 </script>
 <script type="module">
