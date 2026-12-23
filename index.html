@@ -2446,7 +2446,9 @@ import {OrbitControls} from 'https://cdn.jsdelivr.net/npm/three@0.160.0/examples
 <!-- VNXY_HOME_GLTF_RUNTIME: shared battle GLTFLoader/cache, single canvas stage -->
 <script type="module">
 import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js';
+import { GLTFLoader } from 'https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/loaders/GLTFLoader.js';
 (()=>{
+ const homeLoader=new GLTFLoader();
  const canvas=()=>document.getElementById('vnxyHomeCanvas');
  const stage=()=>document.getElementById('vnxyHomeStage');
  const fallback=()=>document.getElementById('vnxyHomeFallback');
@@ -2522,9 +2524,10 @@ import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.m
   const path=window.VNXYGetCharacterModelPath?.(name);
   if(!path){showFallback(name,new Error('Data registry belum memiliki path GLB untuk karakter ini.'));startLoop();return}
   try{
-   if(!window.VNXY3D?.loadHomeCharacter)throw new Error('API loader battle VNXY3D belum tersedia.');
-   const loaded=await window.VNXY3D.loadHomeCharacter(name);
-   if(mine!==loadToken||!isHome()){loaded.traverse(o=>{if(o.isMesh&&o.material){const mats=Array.isArray(o.material)?o.material:[o.material];mats.forEach(m=>m?.dispose?.())}});return}
+   console.log('[VNXY HOME] Mulai memuat GLB:',name,path);
+   const gltf=await homeLoader.loadAsync(path);
+   const loaded=gltf.scene;
+   if(mine!==loadToken||!isHome()){loaded.traverse(o=>{if(o.isMesh){o.geometry?.dispose?.();if(o.material){const mats=Array.isArray(o.material)?o.material:[o.material];mats.forEach(m=>m?.dispose?.())}}});return}
    const bounds=new THREE.Box3().setFromObject(loaded);
    const size=bounds.getSize(new THREE.Vector3()),center=bounds.getCenter(new THREE.Vector3());
    const scale=2.35/Math.max(size.y,.0001),platformTop=.085;
@@ -2532,8 +2535,8 @@ import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.m
    loaded.position.set(-center.x*scale,platformTop-bounds.min.y*scale,-center.z*scale);
    loaded.updateMatrixWorld(true);
    modelRoot=new THREE.Group();modelRoot.add(loaded);scene.add(modelRoot);
-   const clips=loaded.userData?.vnxyAnimations||[];if(clips.length){mixer=new THREE.AnimationMixer(loaded);const idle=clips.find(a=>/idle|stand|breath/i.test(a.name))||clips[0];mixer.clipAction(idle).play()}
-   console.log('[VNXY HOME] Model selesai dimuat:',name,path,'boundingBox=',size,'scale=',scale,'platformTop=',platformTop);
+   const clips=gltf.animations||[];if(clips.length){mixer=new THREE.AnimationMixer(loaded);const idle=clips.find(a=>/idle|stand|breath/i.test(a.name))||clips[0];mixer.clipAction(idle).play()}
+   console.log('[VNXY HOME] Model selesai dimuat:',name,path,'meshes=',(()=>{let n=0;loaded.traverse(o=>{if(o.isMesh)n++});return n})(),'boundingBox=',size,'scale=',scale,'platformTop=',platformTop);
    startLoop();
   }catch(error){
    if(mine!==loadToken)return;
