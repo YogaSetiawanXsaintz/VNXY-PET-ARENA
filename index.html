@@ -552,6 +552,91 @@ body[data-graphics="high"] #home .pet-art img{filter:drop-shadow(0 5px 8px #0008
 .vnxy-hint{margin:10px 0 0;color:#91adbd;font-size:11px;line-height:1.5}
 .vnxy-nav button:focus-visible{outline:2px solid #6be5ff;outline-offset:2px}
 @media(max-width:650px){.vnxy-nav{grid-template-columns:repeat(2,minmax(0,1fr))}.vnxy-stage-grid,.vnxy-enemy-grid,.vnxy-shop-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.vnxy-hub{padding:12px}}
+
+/* VNXY PET ARENA — premium RPG hub skin */
+.vnxy-hub{
+ margin:18px 0;padding:clamp(14px,2vw,24px);border:1px solid #2479a8;border-radius:22px;
+ background:radial-gradient(ellipse at 12% 0%,#14527a66,transparent 38%),linear-gradient(145deg,#07182b 0%,#0b2945 52%,#101a39 100%);
+ box-shadow:0 18px 48px #0008,inset 0 1px #8beaff24;position:relative;overflow:hidden
+}
+.vnxy-hub:before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.24;background:linear-gradient(115deg,transparent 20%,#45dfff12 48%,transparent 70%)}
+.vnxy-wallet,.vnxy-nav,.vnxy-section{position:relative;z-index:1}
+.vnxy-wallet{padding:10px 12px;margin-bottom:14px;border:1px solid #2c7195;border-radius:15px;background:linear-gradient(100deg,#061526dd,#123b59cc);box-shadow:inset 0 0 18px #28cfff12}
+.vnxy-wallet-title{font-size:11px;letter-spacing:.16em;color:#8cecff}
+.vnxy-currency span{min-width:90px;text-align:center;border-radius:11px;border-color:#347da2;background:linear-gradient(145deg,#0b2941,#061322);box-shadow:0 4px 12px #0005}
+.vnxy-nav{grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.vnxy-nav button{min-height:66px;border-radius:15px;border-color:#328db8;background:linear-gradient(145deg,#154a70,#0a213a);box-shadow:0 6px 16px #0005,inset 0 1px #ffffff20;transition:transform .18s,border-color .18s,box-shadow .18s}
+.vnxy-nav button:hover{transform:translateY(-3px);border-color:#70eaff;box-shadow:0 0 20px #21cfff38}
+.vnxy-nav button b{font-size:22px}
+.vnxy-section{margin-top:16px;padding:clamp(13px,1.8vw,20px);border-radius:17px;border:1px solid #245b7c;background:linear-gradient(145deg,#081b2deF,#0b2239eF);box-shadow:0 8px 22px #0004}
+.vnxy-section h3{font-size:clamp(16px,2vw,21px);letter-spacing:.02em}
+.vnxy-stage-grid,.vnxy-enemy-grid,.vnxy-shop-grid{gap:12px}
+.vnxy-stage,.vnxy-enemy,.vnxy-price{border-radius:15px;padding:14px;border-color:#2d6584;background:linear-gradient(150deg,#123550,#09192b 78%);box-shadow:inset 0 1px #ffffff12,0 6px 14px #0003;transition:transform .18s,border-color .18s}
+.vnxy-stage:hover,.vnxy-enemy:hover,.vnxy-price:hover{transform:translateY(-2px);border-color:#4bdcff}
+.vnxy-stage .art,.vnxy-enemy .art{font-size:clamp(30px,4vw,42px);filter:drop-shadow(0 0 10px #3ddfff55)}
+.vnxy-stage strong,.vnxy-enemy strong,.vnxy-price strong{font-size:14px}
+.vnxy-price{position:relative;overflow:hidden}
+.vnxy-price:after{content:"";position:absolute;right:-24px;top:-24px;width:72px;height:72px;border-radius:50%;background:#38cfff12;filter:blur(4px)}
+.vnxy-price:nth-child(1){border-color:#7a9baf}.vnxy-price:nth-child(2){border-color:#42d49a}.vnxy-price:nth-child(3){border-color:#628eff}.vnxy-price:nth-child(4){border-color:#b77bff}.vnxy-price:nth-child(5){border-color:#efbd58}
+.vnxy-hint{color:#a8c5d7;font-size:11px}
+.home-hero{align-items:center}
+.home-hero .home-title h1{font-size:clamp(25px,4vw,44px)}
+/* Phone landscape: horizontal game HUD, compact cards and no sideways overflow. */
+@media (max-width:900px) and (orientation:landscape){
+ html,body{min-height:100%;overflow-x:hidden}
+ .wrap{width:100%;max-width:none;padding:10px 14px}
+ .top{gap:8px}.brand{font-size:21px}.tag{font-size:9px}
+ .home-hero{padding:10px 4px 12px;display:flex;justify-content:space-between;gap:12px;text-align:left}
+ .home-hero .home-title h1{font-size:clamp(21px,4.2vw,34px);margin:5px 0}
+ .home-hero .trainer-mini{min-width:190px;padding:10px 13px}
+ #home{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(250px,.8fr);gap:12px;align-items:start}
+ #home>.roster-heading{grid-column:1/-1;margin:0}
+ #home>#petPicker{grid-column:1;grid-row:2}
+ #home>.home-map{grid-column:2;grid-row:2}
+ #home>.vnxy-hub{grid-column:1/-1;grid-row:3;margin:0}
+ #home>.home-bottom,#home>.home-utility{grid-column:1/-1}
+ #petPicker{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+ #petPicker .pet{padding:8px;display:grid;grid-template-columns:64px minmax(0,1fr);gap:8px;text-align:left}
+ #petPicker .pet-art{height:70px;min-height:70px}
+ #petPicker .pet-art .creature img{max-height:66px}
+ #petPicker .pet-copy strong{font-size:12px}
+ #petPicker .pet-copy small{font-size:9px}
+ #petPicker .pet-stats{font-size:8px;gap:4px}
+ .home-map{padding:12px}
+ .map-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+ .map-option{padding:7px 4px;min-height:55px}
+ .arena-preview{margin-top:8px}
+ .vnxy-hub{padding:12px}
+ .vnxy-wallet{margin-bottom:9px;padding:8px}
+ .vnxy-nav button{min-height:50px;padding:7px 4px;font-size:11px}
+ .vnxy-nav button b{font-size:17px;margin-bottom:1px}
+ .vnxy-section{margin-top:10px;padding:11px}
+ .vnxy-stage-grid,.vnxy-enemy-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+ .vnxy-shop-grid{grid-template-columns:repeat(5,minmax(0,1fr))}
+ .vnxy-stage,.vnxy-enemy,.vnxy-price{padding:9px}
+ .vnxy-stage strong,.vnxy-enemy strong,.vnxy-price strong{font-size:11px}
+ .vnxy-stage small,.vnxy-enemy small,.vnxy-price small{font-size:9px}
+ .home-bottom{display:grid;grid-template-columns:.8fr 1fr 1.2fr;align-items:end;gap:8px}
+ .home-bottom .field{margin:4px 0;padding:9px}
+ .home-bottom .solo-cta{min-height:42px;padding:8px}
+ .room-tools{display:flex;gap:5px;align-items:center}
+ .room-tools .field{min-width:0;flex:1}
+ .room-tools button{padding:8px;font-size:10px}
+}
+/* Short landscape screens (common phones): keep touch targets comfortable. */
+@media (max-width:900px) and (orientation:landscape) and (max-height:480px){
+ .wrap{padding:7px 10px}
+ .home-hero{padding:5px 3px 8px}
+ #home>.roster-heading h2{font-size:18px;margin:2px 0}
+ #petPicker .pet{grid-template-columns:52px minmax(0,1fr);padding:6px}
+ #petPicker .pet-art{height:56px;min-height:56px}
+ #petPicker .pet-art .creature img{max-height:54px}
+ .vnxy-wallet-title{font-size:9px}
+ .vnxy-currency span{padding:6px 8px;font-size:10px}
+ .vnxy-section h3{font-size:14px;margin-bottom:7px}
+ .vnxy-nav button{min-height:44px}
+}
+
 </style>
 </head>
 <body><main class="wrap">
