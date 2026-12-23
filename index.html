@@ -724,6 +724,9 @@ body:not(.battle-mode)>.wrap>.top{background:linear-gradient(100deg,#073778,#0d7
 @media(max-width:900px){.rpg-shell{grid-template-columns:74px minmax(0,1fr);gap:7px}.rpg-tab{justify-content:center;padding:9px 3px}.rpg-tab span{display:none}.rpg-side-brand{font-size:17px}.rpg-screen #home .petgrid{grid-template-columns:repeat(3,minmax(0,1fr))!important}.rpg-screen #adventureSection .vnxy-enemy-grid{grid-template-columns:repeat(3,minmax(0,1fr))!important}}
 @media(max-width:650px){body:not(.battle-mode)>.wrap{padding:6px!important}.rpg-shell{grid-template-columns:1fr;min-height:0}.rpg-sidebar{position:sticky;top:0;z-index:30;flex-direction:row;justify-content:space-around;padding:5px;gap:4px}.rpg-side-brand{display:none}.rpg-tab{flex:1;flex-direction:column;gap:2px;padding:5px 2px;font-size:8px}.rpg-tab span{display:block}.rpg-tab b{font-size:18px}.rpg-screen #home .petgrid{grid-template-columns:repeat(2,minmax(0,1fr))!important}.rpg-screen .home-command{grid-template-columns:1fr}.rpg-screen #adventureSection .vnxy-stage-grid,.rpg-screen #shopSection .vnxy-shop-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}.rpg-upgrade-layout{grid-template-columns:1fr}.rpg-screen #adventureSection .vnxy-enemy-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
 @media(max-width:900px) and (orientation:landscape){.rpg-shell{grid-template-columns:78px minmax(0,1fr)}.rpg-sidebar{position:sticky;top:6px;height:calc(100vh - 120px)}.rpg-screen #home .petgrid{grid-template-columns:repeat(6,minmax(0,1fr))!important}.rpg-screen #home .pet{min-height:145px!important}.rpg-screen #home .pet-art{height:75px!important}.rpg-screen #home .pet .creature img{height:70px!important}.rpg-screen .home-command{grid-template-columns:1fr 1fr}.rpg-screen #adventureSection .vnxy-stage-grid{grid-template-columns:repeat(3,minmax(0,1fr))!important}.rpg-screen #shopSection .vnxy-shop-grid{grid-template-columns:repeat(5,minmax(0,1fr))!important}}
+
+/* Corrected RPG screen visibility and layout */
+.rpg-shell{display:grid;grid-template-columns:118px minmax(0,1fr);gap:12px;min-height:calc(100vh - 110px)}.rpg-sidebar{display:flex;flex-direction:column;gap:9px;padding:12px 8px;border:1px solid #53ddff;border-radius:16px;background:linear-gradient(180deg,#073a82,#03183e);align-self:start;position:sticky;top:8px}.rpg-side-brand{text-align:center;color:#65eaff;font-size:21px;font-weight:1000;padding:8px}.rpg-side-brand strong,.rpg-side-brand small{display:block}.rpg-side-brand small{font-size:8px;letter-spacing:1px}.rpg-tab{display:flex;align-items:center;gap:8px;padding:11px 8px;border:1px solid #4bbce9;border-radius:11px;background:linear-gradient(145deg,#1269b4,#08265a);color:#fff;font-weight:900;cursor:pointer}.rpg-tab b{font-size:21px}.rpg-tab.active{background:linear-gradient(#ffe36a,#ff9f00);color:#402700;border-color:#fff2a2;box-shadow:0 0 15px #ffb92c}.rpg-screen-area{min-width:0}.rpg-screen{display:none;min-width:0}.rpg-screen.active{display:flex;flex-direction:column;gap:12px}.rpg-hud .vnxy-wallet{margin:8px 0;background:linear-gradient(90deg,#0758a5,#092d70);border:1px solid #55dfff;border-radius:13px;padding:10px 14px}.rpg-screen #home{margin:0}.rpg-screen #home .petgrid{grid-template-columns:repeat(6,minmax(0,1fr))!important}.rpg-screen #adventureSection,.rpg-screen #shopSection,.rpg-screen #upgradeNotice{margin:0;min-height:calc(100vh - 155px);padding:20px;border-radius:17px;background:linear-gradient(145deg,#0b438b,#04183f)!important;border:1px solid #53dcff!important}.rpg-screen #adventureSection .vnxy-stage-grid{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:14px}.rpg-screen #adventureSection .vnxy-stage{min-height:260px;justify-content:flex-end;background:linear-gradient(155deg,#2789bb,#0a356c 55%,#06183c)!important;border:1px solid #65dfff!important}.rpg-screen #adventureSection .vnxy-stage .art{font-size:clamp(65px,8vw,115px);text-align:center;padding:38px 8px}.rpg-screen #shopSection .vnxy-shop-grid{grid-template-columns:repeat(5,minmax(0,1fr))!important;gap:12px}.rpg-screen #upgradeNotice{background:radial-gradient(ellipse at 35% 50%,#1263a7,#04183f 75%)!important}.rpg-screen #upgradeNotice h3{font-size:clamp(24px,3vw,40px)}.rpg-screen .home-command{grid-template-columns:1fr 1fr}.rpg-screen .home-command-card{background:linear-gradient(145deg,#0b58a2,#061b48);border:1px solid #55dcff;border-radius:15px}@media(max-width:850px){.rpg-shell{grid-template-columns:74px minmax(0,1fr);gap:7px}.rpg-tab{justify-content:center;padding:9px 3px}.rpg-tab span{display:none}.rpg-side-brand{font-size:15px}.rpg-screen #home .petgrid{grid-template-columns:repeat(3,minmax(0,1fr))!important}}@media(max-width:620px){.rpg-shell{grid-template-columns:1fr}.rpg-sidebar{position:sticky;top:0;z-index:50;flex-direction:row;justify-content:space-around;padding:5px;gap:3px}.rpg-side-brand{display:none}.rpg-tab{flex:1;flex-direction:column;gap:1px;font-size:8px;padding:5px 2px}.rpg-tab span{display:block}.rpg-tab b{font-size:17px}.rpg-screen #home .petgrid{grid-template-columns:repeat(2,minmax(0,1fr))!important}.rpg-screen .home-command{grid-template-columns:1fr}.rpg-screen #adventureSection .vnxy-stage-grid,.rpg-screen #shopSection .vnxy-shop-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}}@media(max-width:900px) and (orientation:landscape){.rpg-shell{grid-template-columns:76px minmax(0,1fr)}.rpg-screen #home .petgrid{grid-template-columns:repeat(6,minmax(0,1fr))!important}.rpg-screen #home .pet{min-height:140px!important}.rpg-screen #adventureSection .vnxy-stage-grid,.rpg-screen #shopSection .vnxy-shop-grid{grid-template-columns:repeat(3,minmax(0,1fr))!important}}
 </style>
 </head>
 <body><main class="wrap">
@@ -822,166 +825,48 @@ body:not(.battle-mode)>.wrap>.top{background:linear-gradient(100deg,#073778,#0d7
 <div class="footer">VNXY PET ARENA · PVE UPDATE 0.2.0 · Made for creature trainers</div>
 
 <script>
-/* VNXY RPG screen navigation: presentation layer only */
 (function(){
- const main=document.querySelector('main.wrap'); if(!main)return;
- const top=main.querySelector(':scope > .top');
- const hero=main.querySelector(':scope > .home-hero');
- const home=main.querySelector(':scope > #home');
- const command=main.querySelector(':scope > .home-command');
- const hub=main.querySelector(':scope > .vnxy-hub');
- const battle=main.querySelector(':scope > #battle');
- const bottom=main.querySelector(':scope > .home-bottom');
- const utility=main.querySelector(':scope > .home-utility');
- if(!top||!home||!hub||!battle)return;
- const wallet=hub.querySelector('.vnxy-wallet');
- const adventure=hub.querySelector('#adventureSection');
- const shop=hub.querySelector('#shopSection');
- const upgrade=hub.querySelector('#upgradeNotice');
- const shell=document.createElement('div');shell.className='rpg-shell';
- const nav=document.createElement('nav');nav.className='rpg-sidebar';nav.setAttribute('aria-label','Main game navigation');
- nav.innerHTML='<div class="rpg-side-brand">✦<strong>VNXY</strong><small>PET ARENA</small></div>'+
-  '<button class="rpg-tab active" data-screen="home"><b>⌂</b><span>HOME</span></button>'+
-  '<button class="rpg-tab" data-screen="adventure"><b>⌖</b><span>ADVENTURE</span></button>'+
-  '<button class="rpg-tab" data-screen="collection"><b>▣</b><span>COLLECTION</span></button>'+
-  '<button class="rpg-tab" data-screen="shop"><b>🛒</b><span>SHOP</span></button>'+
-  '<button class="rpg-tab" data-screen="upgrade"><b>⬆</b><span>UPGRADE</span></button>'+
-  '<button class="rpg-tab" data-screen="battle"><b>⚔</b><span>BATTLE</span></button>';
- const area=document.createElement('div');area.className='rpg-screen-area';
- const pages={};['home','adventure','collection','shop','upgrade'].forEach(k=>{const p=document.createElement('section');p.className='rpg-screen';p.dataset.page=k;pages[k]=p;area.appendChild(p)});
- const hud=document.createElement('div');hud.className='rpg-hud';
- if(wallet)hud.appendChild(wallet);
- shell.append(nav,area);main.insertBefore(shell,battle);
- top.insertAdjacentElement('afterend',hud);
- if(hero)pages.home.append(hero);
- if(command)pages.home.append(command);
- pages.home.append(home);
- if(bottom)pages.home.append(bottom);
- if(utility)pages.home.append(utility);
- if(adventure)pages.adventure.append(adventure);
- if(shop)pages.shop.append(shop);
- if(upgrade)pages.upgrade.append(upgrade);
- if(hub)hub.remove();
- const collection=document.querySelector('#collectionModal');
- if(collection)pages.collection.append(collection);
- const titleMap={home:'HOME',adventure:'ADVENTURE',collection:'COLLECTION',shop:'CARD SHOP',upgrade:'CHARACTER UPGRADE'};
- function show(key){
-  if(key==='battle'){document.querySelector('#soloBtn')?.click();return}
-  if(key==='collection'){document.querySelector('#openCollectionBtn')?.click();return}
-  Object.entries(pages).forEach(([k,p])=>p.classList.toggle('active',k===key));
-  nav.querySelectorAll('.rpg-tab').forEach(b=>b.classList.toggle('active',b.dataset.screen===key));
-  hud.dataset.screen=key;
-  const heading=top.querySelector('.status');if(heading)heading.textContent='✦ '+titleMap[key]+' · TRAINER HUB';
-  window.scrollTo({top:0,behavior:'smooth'});
+ function init(){
+  const main=document.querySelector('main.wrap'); if(!main||main.dataset.rpgReady)return;
+  const top=main.querySelector('.top');
+  const hero=main.querySelector('.home-hero');
+  const home=main.querySelector('#home');
+  const command=main.querySelector('.home-command');
+  const hub=main.querySelector('.vnxy-hub');
+  const battle=main.querySelector('#battle');
+  if(!top||!hero||!home||!hub||!battle)return;
+  main.dataset.rpgReady='1';
+  const wallet=hub.querySelector('.vnxy-wallet');
+  const adventure=hub.querySelector('#adventureSection');
+  const shop=hub.querySelector('#shopSection');
+  const upgrade=hub.querySelector('#upgradeNotice');
+  const bottom=main.querySelector('.home-bottom');
+  const utility=main.querySelector('.home-utility');
+  const shell=document.createElement('div');shell.className='rpg-shell';
+  const nav=document.createElement('nav');nav.className='rpg-sidebar';
+  nav.innerHTML='<div class="rpg-side-brand">✦<strong>VNXY</strong><small>PET ARENA</small></div><button class="rpg-tab active" data-screen="home"><b>⌂</b><span>HOME</span></button><button class="rpg-tab" data-screen="adventure"><b>⌖</b><span>ADVENTURE</span></button><button class="rpg-tab" data-screen="collection"><b>▣</b><span>COLLECTION</span></button><button class="rpg-tab" data-screen="shop"><b>🛒</b><span>SHOP</span></button><button class="rpg-tab" data-screen="upgrade"><b>⬆</b><span>UPGRADE</span></button><button class="rpg-tab" data-screen="battle"><b>⚔</b><span>BATTLE</span></button>';
+  const area=document.createElement('div');area.className='rpg-screen-area';
+  const pages={};['home','adventure','collection','shop','upgrade'].forEach(k=>{const p=document.createElement('section');p.className='rpg-screen';p.dataset.page=k;area.appendChild(p);pages[k]=p});
+  shell.append(nav,area);main.insertBefore(shell,battle);
+  const hud=document.createElement('div');hud.className='rpg-hud';if(wallet)hud.appendChild(wallet);top.insertAdjacentElement('afterend',hud);
+  pages.home.append(hero);if(command)pages.home.append(command);pages.home.append(home);if(bottom)pages.home.append(bottom);if(utility)pages.home.append(utility);
+  if(adventure)pages.adventure.append(adventure);if(shop)pages.shop.append(shop);if(upgrade)pages.upgrade.append(upgrade);
+  hub.remove();
+  const modal=document.querySelector('#collectionModal');if(modal)pages.collection.append(modal);
+  function show(key){
+   if(key==='battle'){document.querySelector('#soloBtn')?.click();return}
+   if(key==='collection'){document.querySelector('#openCollectionBtn')?.click();return}
+   Object.entries(pages).forEach(([k,p])=>p.classList.toggle('active',k===key));
+   nav.querySelectorAll('.rpg-tab').forEach(b=>b.classList.toggle('active',b.dataset.screen===key));
+   window.scrollTo(0,0);
+  }
+  nav.addEventListener('click',e=>{const b=e.target.closest('[data-screen]');if(b)show(b.dataset.screen)});
+  document.querySelectorAll('[data-hub-scroll]').forEach(b=>b.addEventListener('click',()=>show(b.dataset.hubScroll==='adventureSection'?'adventure':b.dataset.hubScroll==='shopSection'?'shop':'upgrade')));
+  document.querySelector('#hubCollectionBtn')?.addEventListener('click',()=>show('collection'));
+  // The original character registry and battle handlers remain untouched.
+  show('home');
  }
- nav.addEventListener('click',e=>{const b=e.target.closest('[data-screen]');if(b)show(b.dataset.screen)});
- document.querySelectorAll('[data-hub-scroll]').forEach(b=>b.addEventListener('click',()=>show(b.dataset.hubScroll==='adventureSection'?'adventure':b.dataset.hubScroll==='shopSection'?'shop':'upgrade')));
- document.querySelector('#hubCollectionBtn')?.addEventListener('click',()=>show('collection'));
- show('home');
- // Rebuild the shop preview as illustrated collectible cards using existing character artwork.
- const shopGrid=shop?.querySelector('.vnxy-shop-grid');
- if(shopGrid){
-  const items=[
-   ['Mossling','COMMON','🪙 1,000','🐲','nature',false],
-   ['Aquafin','RARE','🪙 3,000','🐬','water',false],
-   ['Flarefox','EPIC','🪙 6,000','🦊','fire',false],
-   ['Shadow','LEGENDARY','💎 120','./assets/shadow-menu.png','shadow',true],
-   ['Robot','MYTHIC','💎 200','./assets/robot-menu.png','tech',true]
-  ];
-  shopGrid.innerHTML=items.map(x=>'<article class="rpg-shop-card '+x[4]+'"><div class="rpg-shop-art">'+(x[5]?'<img src="'+x[3]+'" alt="'+x[0]+'">':'<span class="rpg-shop-emoji">'+x[3]+'</span>')+'</div><strong>'+x[0]+'</strong><em>'+x[1]+'</em><b>'+x[2]+'</b></article>').join('');
- }
- // Create a focused upgrade preview without changing the actual upgrade/battle calculations.
- if(upgrade&&!upgrade.querySelector('.rpg-upgrade-layout')){
-  const roster=home.querySelector('#petPicker');
-  const panel=document.createElement('div');panel.className='rpg-upgrade-layout';
-  panel.innerHTML='<div class="rpg-upgrade-stage"><span class="tag">SELECTED CHAMPION</span><div class="rpg-upgrade-avatar">✦</div><h2 id="rpgUpgradeName">Robot</h2><p>Enhance your pet to become stronger!</p></div><div class="rpg-upgrade-stats"><span class="tag">TRAINING LAB</span><h2>Character Growth</h2><div class="rpg-stat-row">HP <b>115</b><strong>+5</strong></div><div class="rpg-stat-row">ATK <b>19</b><strong>+2</strong></div><div class="rpg-stat-row">SPD <b>13</b><strong>—</strong></div><div class="rpg-stat-row">Skill Damage <b>+10%</b><strong>→ +15%</strong></div><button type="button" class="primary" id="rpgUpgradeReturn">⚡ Upgrade details</button></div>';
-  upgrade.append(panel);
-  const sync=()=>{const selected=roster?.querySelector('.pet.selected');if(!selected)return;const n=selected.dataset.pet||'Robot';panel.querySelector('#rpgUpgradeName').textContent=n;const art=selected.querySelector('.creature')?.innerHTML||'✦';panel.querySelector('.rpg-upgrade-avatar').innerHTML=art};
-  roster?.addEventListener('click',()=>setTimeout(sync,0));sync();
-  panel.querySelector('#rpgUpgradeReturn').addEventListener('click',()=>alert('Panel upgrade visual siap. Sistem upgrade karakter akan tetap mengikuti progres yang sudah ada.'));
- }
-})();
-</script>
-
-<script>
-/* VNXY RPG screen navigation: presentation layer only */
-(function(){
- const main=document.querySelector('main.wrap'); if(!main)return;
- const top=main.querySelector(':scope > .top');
- const hero=main.querySelector(':scope > .home-hero');
- const home=main.querySelector(':scope > #home');
- const command=main.querySelector(':scope > .home-command');
- const hub=main.querySelector(':scope > .vnxy-hub');
- const battle=main.querySelector(':scope > #battle');
- const bottom=main.querySelector(':scope > .home-bottom');
- const utility=main.querySelector(':scope > .home-utility');
- if(!top||!home||!hub||!battle)return;
- const wallet=hub.querySelector('.vnxy-wallet');
- const adventure=hub.querySelector('#adventureSection');
- const shop=hub.querySelector('#shopSection');
- const upgrade=hub.querySelector('#upgradeNotice');
- const shell=document.createElement('div');shell.className='rpg-shell';
- const nav=document.createElement('nav');nav.className='rpg-sidebar';nav.setAttribute('aria-label','Main game navigation');
- nav.innerHTML='<div class="rpg-side-brand">✦<strong>VNXY</strong><small>PET ARENA</small></div>'+
-  '<button class="rpg-tab active" data-screen="home"><b>⌂</b><span>HOME</span></button>'+
-  '<button class="rpg-tab" data-screen="adventure"><b>⌖</b><span>ADVENTURE</span></button>'+
-  '<button class="rpg-tab" data-screen="collection"><b>▣</b><span>COLLECTION</span></button>'+
-  '<button class="rpg-tab" data-screen="shop"><b>🛒</b><span>SHOP</span></button>'+
-  '<button class="rpg-tab" data-screen="upgrade"><b>⬆</b><span>UPGRADE</span></button>'+
-  '<button class="rpg-tab" data-screen="battle"><b>⚔</b><span>BATTLE</span></button>';
- const area=document.createElement('div');area.className='rpg-screen-area';
- const pages={};['home','adventure','collection','shop','upgrade'].forEach(k=>{const p=document.createElement('section');p.className='rpg-screen';p.dataset.page=k;pages[k]=p;area.appendChild(p)});
- const hud=document.createElement('div');hud.className='rpg-hud';
- if(wallet)hud.appendChild(wallet);
- shell.append(nav,area);main.insertBefore(shell,battle);
- top.insertAdjacentElement('afterend',hud);
- if(hero)pages.home.append(hero);
- if(command)pages.home.append(command);
- pages.home.append(home);
- if(bottom)pages.home.append(bottom);
- if(utility)pages.home.append(utility);
- if(adventure)pages.adventure.append(adventure);
- if(shop)pages.shop.append(shop);
- if(upgrade)pages.upgrade.append(upgrade);
- if(hub)hub.remove();
- const collection=document.querySelector('#collectionModal');
- if(collection)pages.collection.append(collection);
- const titleMap={home:'HOME',adventure:'ADVENTURE',collection:'COLLECTION',shop:'CARD SHOP',upgrade:'CHARACTER UPGRADE'};
- function show(key){
-  if(key==='battle'){document.querySelector('#soloBtn')?.click();return}
-  if(key==='collection'){document.querySelector('#openCollectionBtn')?.click();return}
-  Object.entries(pages).forEach(([k,p])=>p.classList.toggle('active',k===key));
-  nav.querySelectorAll('.rpg-tab').forEach(b=>b.classList.toggle('active',b.dataset.screen===key));
-  hud.dataset.screen=key;
-  const heading=top.querySelector('.status');if(heading)heading.textContent='✦ '+titleMap[key]+' · TRAINER HUB';
-  window.scrollTo({top:0,behavior:'smooth'});
- }
- nav.addEventListener('click',e=>{const b=e.target.closest('[data-screen]');if(b)show(b.dataset.screen)});
- document.querySelectorAll('[data-hub-scroll]').forEach(b=>b.addEventListener('click',()=>show(b.dataset.hubScroll==='adventureSection'?'adventure':b.dataset.hubScroll==='shopSection'?'shop':'upgrade')));
- document.querySelector('#hubCollectionBtn')?.addEventListener('click',()=>show('collection'));
- show('home');
- // Rebuild the shop preview as illustrated collectible cards using existing character artwork.
- const shopGrid=shop?.querySelector('.vnxy-shop-grid');
- if(shopGrid){
-  const items=[
-   ['Mossling','COMMON','🪙 1,000','./assets/mossling-menu.png','nature'],
-   ['Aquafin','RARE','🪙 3,000','./assets/aquafin-menu.png','water'],
-   ['Flarefox','EPIC','🪙 6,000','./assets/flarefox-menu.png','fire'],
-   ['Shadow','LEGENDARY','💎 120','./assets/shadow-menu.png','shadow'],
-   ['Robot','MYTHIC','💎 200','./assets/robot-menu.png','tech']
-  ];
-  shopGrid.innerHTML=items.map(x=>'<article class="rpg-shop-card '+x[4]+'"><div class="rpg-shop-art"><img src="'+x[3]+'" alt="'+x[0]+'" onerror="this.style.display=\'none\';this.parentElement.textContent=\'✦\'"></div><strong>'+x[0]+'</strong><em>'+x[1]+'</em><b>'+x[2]+'</b></article>').join('');
- }
- // Create a focused upgrade preview without changing the actual upgrade/battle calculations.
- if(upgrade&&!upgrade.querySelector('.rpg-upgrade-layout')){
-  const roster=home.querySelector('#petPicker');
-  const panel=document.createElement('div');panel.className='rpg-upgrade-layout';
-  panel.innerHTML='<div class="rpg-upgrade-stage"><span class="tag">SELECTED CHAMPION</span><div class="rpg-upgrade-avatar">✦</div><h2 id="rpgUpgradeName">Robot</h2><p>Enhance your pet to become stronger!</p></div><div class="rpg-upgrade-stats"><span class="tag">TRAINING LAB</span><h2>Character Growth</h2><div class="rpg-stat-row">HP <b>115</b><strong>+5</strong></div><div class="rpg-stat-row">ATK <b>19</b><strong>+2</strong></div><div class="rpg-stat-row">SPD <b>13</b><strong>—</strong></div><div class="rpg-stat-row">Skill Damage <b>+10%</b><strong>→ +15%</strong></div><button type="button" class="primary" id="rpgUpgradeReturn">⚡ Upgrade details</button></div>';
-  upgrade.append(panel);
-  const sync=()=>{const selected=roster?.querySelector('.pet.selected');if(!selected)return;const n=selected.dataset.pet||'Robot';panel.querySelector('#rpgUpgradeName').textContent=n;const art=selected.querySelector('.creature')?.innerHTML||'✦';panel.querySelector('.rpg-upgrade-avatar').innerHTML=art};
-  roster?.addEventListener('click',()=>setTimeout(sync,0));sync();
-  panel.querySelector('#rpgUpgradeReturn').addEventListener('click',()=>alert('Panel upgrade visual siap. Sistem upgrade karakter akan tetap mengikuti progres yang sudah ada.'));
- }
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init,{once:true});else init();
 })();
 </script>
 </main>
