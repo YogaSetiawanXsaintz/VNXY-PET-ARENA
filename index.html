@@ -1048,13 +1048,15 @@ function renderBattle(){
  $('turnInfo').textContent=battle.finished?'Battle selesai':(battle.roster[battle.turn]?.name||'Pemain')+' mendapat giliran.';
  try{window.dispatchEvent(new CustomEvent('vnxy-battle-update',{detail:battle.roster}));if(window.VNXY3D?.syncBattle)window.VNXY3D.syncBattle(battle.roster);if(window.VNXY3D?.syncHpOverlay)window.VNXY3D.syncHpOverlay(battle.roster,progress.level)}catch(err){console.error('3D sync failed; battle UI continues:',err)}
 }
+function skillCooldownRemaining(p,move){return Math.max(0,((p.skillCooldowns||{})[move]||0)-Date.now())/1000}
+function startSkillCooldown(p,move){const seconds={strike:4,skill:10,guard:8}[move]||0;if(seconds){p.skillCooldowns=p.skillCooldowns||{};p.skillCooldowns[move]=Date.now()+seconds*1000}}
 function updateActionButtons(){
  if(!battle)return;const active=battle.roster.find(p=>p.id===(mode==='solo'?'local':myId))||battle.roster[battle.turn];if(!active)return;const energy=Math.max(0,Number(active.energy)||0),round=battle.round||1;const shadow=active.pet==='Shadow',shadowCd=k=>Math.max(0,(active.shadowCooldowns?.[k]||0)-round);const skillLeft=Math.max(0,((active.skillCooldownUntil||0)-Date.now())/1000),skill=$('skillBtn'),ultimate=$('ultimateBtn'),strike=$('strikeBtn'),guard=$('guardBtn');
- const paintCd=(btn,n)=>{if(!btn)return;btn.dataset.cooldownTurns=String(n||0);btn.querySelector('.move-cd')?.remove();btn.classList.toggle('cooldown-active',n>0)};
- if(skill){const pyro=active.pet==='Pyro',n=pyro?Math.max(0,(active.pyroCooldowns?.stomp||0)-round):shadow?shadowCd('eruption'):Math.ceil(skillLeft);skill.disabled=turnBusy||((pyro||shadow)?n>0:skillLeft>0);skill.querySelector('.move-icon').textContent=pyro?'🌋':shadow?'💎':'🛡️';paintCd(skill,(pyro||shadow)?n:0);skill.dataset.cooldownSeconds=String(Math.ceil(skillLeft));skill.style.setProperty('--cd-progress',!pyro&&!shadow&&skillLeft>0?Math.max(0,Math.min(1,skillLeft/12)):0)}
+ const paintCd=(btn,seconds)=>{if(!btn)return;btn.dataset.cooldownSeconds=String(seconds||0);btn.classList.toggle('cooldown-active',seconds>0)};
+ if(skill){const left=skillCooldownRemaining(active,'skill');skill.disabled=turnBusy||left>0;skill.querySelector('.move-icon').textContent=active.pet==='Pyro'?'🌋':shadow?'💎':'🛡️';paintCd(skill,left)}
  if(ultimate){const pyro=active.pet==='Pyro';ultimate.disabled=turnBusy||energy<100;ultimate.querySelector('.move-charge').textContent=energy+'%';ultimate.querySelector('.move-icon').textContent=pyro?'☀️':shadow?'🔮':'🌟';paintCd(ultimate,0)}
- if(strike){const pyro=active.pet==='Pyro',n=pyro?Math.max(0,(active.pyroCooldowns?.jab||0)-round):shadow?shadowCd('jab'):0;strike.disabled=turnBusy||(shadow&&n>0);strike.querySelector('.move-icon').textContent=pyro?'🔥':shadow?'💎':'⚡';paintCd(strike,(pyro||shadow)?n:0)}
- if(guard){const pyro=active.pet==='Pyro',n=pyro?Math.max(0,(active.pyroCooldowns?.block||0)-round):shadow?shadowCd('guard'):0;guard.disabled=turnBusy||((pyro||shadow)&&n>0);guard.querySelector('.move-icon').textContent=pyro?'🛡️':shadow?'🔮':'🔰';paintCd(guard,(pyro||shadow)?n:0)}
+ if(strike){const left=skillCooldownRemaining(active,'strike');strike.disabled=turnBusy||left>0;strike.querySelector('.move-icon').textContent=active.pet==='Pyro'?'🔥':shadow?'💎':'⚡';paintCd(strike,left)}
+ if(guard){const left=skillCooldownRemaining(active,'guard');guard.disabled=turnBusy||left>0;guard.querySelector('.move-icon').textContent=active.pet==='Pyro'?'🛡️':shadow?'🔮':'🔰';paintCd(guard,left)}
 const isMyTurn=!!battle.roster[battle.turn]&&battle.roster[battle.turn].id===(mode==='solo'?'local':myId);
  const palette={Robot:'#f6d44b',Pyro:'#ff8538',Shadow:'#b77aff',Flarefox:'#ff7a3d',Aquafin:'#35bfff',Mossling:'#62e58c'};
  const accent=palette[active.pet]||'#39dfff';
@@ -1073,12 +1075,11 @@ const isMyTurn=!!battle.roster[battle.turn]&&battle.roster[battle.turn].id===(mo
   const fallbackIcon=pets[active.pet]?.emoji||'✨',entry=profile[move]||[fallbackIcon,active.pet+' '+(move==='ultimate'?'Ultimate':move==='guard'?'Guard':move==='skill'?'Skill':'Strike')];
   const icon=btn.querySelector('.move-icon'),label=btn.parentElement?.querySelector('.skill-name'),shortEl=btn.querySelector('.move-short'),status=btn.querySelector('.move-status');
   if(icon)icon.textContent=entry[0]||fallbackIcon;if(label)label.textContent=entry[1];if(shortEl)shortEl.textContent=short;
-  const cd=Number(btn.dataset.cooldownTurns)||0,seconds=Number(btn.dataset.cooldownSeconds)||0;
+  const seconds=skillCooldownRemaining(active,move);
   const energyBlocked=move==='ultimate'&&energy<100,locked=!isMyTurn||turnBusy;
-  btn.classList.toggle('cooldown-active',cd>0||seconds>0);btn.classList.toggle('energy-low',energyBlocked&&!locked);btn.classList.toggle('turn-locked',locked);btn.classList.toggle('ready-ultimate',move==='ultimate'&&energy>=100&&!locked);
-  if(status){status.textContent=energyBlocked&&!locked?energy+'%':'';}
-  if(locked)btn.disabled=true;
-  else if(move==='ultimate')btn.disabled=energyBlocked;
+  btn.classList.toggle('cooldown-active',seconds>0);btn.classList.toggle('energy-low',energyBlocked&&!locked);btn.classList.toggle('turn-locked',locked);btn.classList.toggle('ready-ultimate',move==='ultimate'&&energy>=100&&!locked);
+  if(status){status.textContent=seconds>0?String(Math.ceil(seconds)):energyBlocked&&!locked?energy+'%':'';}
+  btn.disabled=locked||seconds>0||(move==='ultimate'&&energyBlocked);
  });
 
 }
@@ -1102,10 +1103,11 @@ function showMoveFx(move,petName,attackerId,targetId){
 }
 function performPyroMove(active,target,move){
  const key=move==='strike'?'jab':move==='skill'?'stomp':move==='guard'?'block':'';
+ const remaining=skillCooldownRemaining(active,move);if(remaining>0){setLog('Cooldown '+Math.ceil(remaining)+' detik lagi.');return}
  if(move==='ultimate'&&(Number(active.energy)||0)<100){setLog('Solar Detonation membutuhkan Energy 100%.');return}
- if(key&&pyroCooldownLeft(active,key)>0){setLog(({jab:'Blazing Jab',stomp:'Eruption Stomp',block:'Ember Block'})[key]+' masih cooldown '+pyroCooldownLeft(active,key)+' giliran.');return}
+ if(move!=='ultimate')startSkillCooldown(active,move);
  turnBusy=true;if(window.VNXY3D?.clearDamage)window.VNXY3D.clearDamage();
- const round=battle.round||1;active.pyroCooldowns=active.pyroCooldowns||{};if(key==='jab')active.pyroCooldowns.jab=round+2;if(key==='stomp')active.pyroCooldowns.stomp=round+3;if(key==='block')active.pyroCooldowns.block=round+3;
+ /* cooldown tracked in real seconds for all pets */
  if(move==='ultimate')active.energy=0;else active.energy=Math.min(100,(Number(active.energy)||0)+(move==='guard'?15:25));
  const names={strike:'Blazing Jab',skill:'Eruption Stomp',ultimate:'Solar Detonation',guard:'Ember Block'},fx={strike:'pyroJab',skill:'pyroStomp',ultimate:'pyroSolar',guard:'pyroBlock'},damage={strike:22,skill:30,ultimate:55,guard:0},duration={strike:1500,skill:2000,ultimate:3000,guard:1000};
  const victims=move==='ultimate'?battle.roster.filter(p=>p.id!==active.id&&p.alive&&p.hp>0):[target];
@@ -1125,13 +1127,11 @@ function runArenaAiTurn(active,previousMsg){setTimeout(()=>{if(!battle||battle.f
 function shadowCooldownLeft(p,key){return Math.max(0,((p.shadowCooldowns||{})[key]||0)-(battle?.round||1))}
 function performShadowMove(active,target,move){
  const key=move==='strike'?'jab':move==='skill'?'eruption':move==='guard'?'guard':'';
+ const remaining=skillCooldownRemaining(active,move);if(remaining>0){setLog('Cooldown '+Math.ceil(remaining)+' detik lagi.');return}
  if(move==='ultimate'&&(Number(active.energy)||0)<100){setLog('Void Crystal Nova membutuhkan Energy 100%.');return}
- const cd=key?shadowCooldownLeft(active,key):0;if(cd>0){setLog(({jab:'Crystal Jab',eruption:'Amethyst Eruption',guard:'Prism Guard'})[key]+' masih cooldown '+cd+' giliran.');return}
+ if(move!=='ultimate')startSkillCooldown(active,move);
  turnBusy=true;if(window.VNXY3D?.clearDamage)window.VNXY3D.clearDamage();
- const round=battle.round||1;active.shadowCooldowns=active.shadowCooldowns||{};
- if(key==='jab')active.shadowCooldowns.jab=round+2;
- if(key==='eruption')active.shadowCooldowns.eruption=round+3;
- if(key==='guard')active.shadowCooldowns.guard=round+3;
+ /* cooldown tracked in real seconds for all pets */
  if(move==='ultimate')active.energy=0;else active.energy=Math.min(100,(Number(active.energy)||0)+(move==='guard'?15:25));
  const names={strike:'Crystal Jab',skill:'Amethyst Eruption',ultimate:'Void Crystal Nova',guard:'Prism Guard'};
  const fx={strike:'shadowJab',skill:'shadowEruption',ultimate:'shadowNova',guard:'shadowGuard'};
@@ -1162,11 +1162,11 @@ function performMove(playerId,move){
  if(!target)return finishBattle(active);
  if(active.pet==='Pyro')return performPyroMove(active,target,move);if(active.pet==='Shadow')return performShadowMove(active,target,move);
  if(move==='ultimate'&&(Number(active.energy)||0)<100){setLog('Energi belum penuh. Kumpulkan 100% energi sebelum memakai Overcharge Nova.');return}
- if(move==='skill'&&(active.skillCooldownUntil||0)>Date.now()){setLog('Plasma Shield Dash masih cooldown '+Math.ceil((active.skillCooldownUntil-Date.now())/1000)+' detik.');return}
+ const remaining=skillCooldownRemaining(active,move);if(remaining>0){setLog('Cooldown '+Math.ceil(remaining)+' detik lagi.');return}
  turnBusy=true;
  if(window.VNXY3D?.clearDamage)window.VNXY3D.clearDamage();
  if(move==='ultimate')active.energy=0;else active.energy=Math.min(100,(Number(active.energy)||0)+(move==='guard'?15:25));
- if(move==='skill')active.skillCooldownUntil=Date.now()+12000;
+ if(move!=='ultimate')startSkillCooldown(active,move);
  const victims=move==='ultimate'?battle.roster.filter(p=>p.id!==active.id&&p.alive&&p.hp>0):[target];
  const scale=mode==='solo'&&active.id==='local'?1+(progress.level-1)*.07:1;
  let dmg=move==='guard'?0:Math.round(pets[active.pet].attack*scale*(move==='ultimate'?3.25:move==='skill'?1.8:1)*(0.85+Math.random()*.3));if((active.slowTurns||0)>0){dmg=Math.round(dmg*(1-(active.slowPercent||.3)));active.slowTurns--}if((target.guardReduction||0)>0){dmg=Math.round(dmg*(1-target.guardReduction));target.guardReduction=0}
