@@ -948,6 +948,50 @@ main.wrap{width:min(1440px,100%);max-width:1440px;padding:18px 22px 28px!importa
  #home .pet:not(.selected) .pet-art{height:92px!important}
 }
 
+
+/* REFERENCE MATCH: compact 6-slot roster with a 2x2 featured champion */
+#home .petgrid{display:grid!important;grid-template-columns:repeat(6,minmax(0,1fr))!important;grid-auto-flow:row!important;grid-auto-rows:minmax(0,auto)!important;gap:8px!important;align-items:stretch!important}
+#home .pet{grid-column:span 1!important;grid-row:span 1!important;order:initial!important;display:flex!important;flex-direction:column!important;justify-content:flex-start!important;min-width:0!important;min-height:0!important;height:auto!important;padding:6px!important;gap:5px!important;text-align:left!important;border-radius:10px!important}
+#home .pet.selected{grid-column:span 2!important;grid-row:span 2!important;order:initial!important;display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important;align-items:center!important;gap:9px!important;min-height:0!important;height:100%!important;padding:9px!important;text-align:left!important;border-radius:12px!important;background:radial-gradient(ellipse at 28% 48%,#258bc966,transparent 62%),linear-gradient(145deg,#104675,#09294d)!important}
+#home .pet.selected .pet-art{height:100%!important;min-height:180px!important;width:100%!important;margin:0!important;border:1px solid #438db6!important;border-radius:9px!important;background:radial-gradient(circle,#1d6594,#092344 75%)!important}
+#home .pet.selected .pet-art .creature{font-size:clamp(48px,6vw,82px)!important}
+#home .pet.selected .pet-art .creature img{max-height:155px!important;max-width:100%!important;object-fit:contain!important}
+#home .pet.selected .pet-art img{max-height:155px!important;max-width:100%!important;object-fit:contain!important}
+#home .pet.selected .pet-copy{padding:0!important;min-width:0!important}
+#home .pet.selected .pet-copy .element-label{font-size:8px!important;letter-spacing:.7px!important}
+#home .pet.selected .pet-copy strong{font-size:clamp(16px,1.8vw,22px)!important;line-height:1.1!important;margin:4px 0!important}
+#home .pet.selected .pet-copy small{font-size:8px!important}
+#home .pet.selected .pet-stats{display:grid!important;grid-template-columns:1fr!important;gap:3px!important;margin-top:8px!important;padding-top:6px!important}
+#home .pet.selected .pet-stats span{font-size:8px!important;padding:0!important;border:0!important;background:transparent!important}
+#home .pet.selected .pet-stats b{font-size:9px!important}
+#home .pet:not(.selected) .pet-art{height:58px!important;width:100%!important;margin:0!important;border-radius:8px!important}
+#home .pet:not(.selected) .pet-art .creature{font-size:36px!important}
+#home .pet:not(.selected) .pet-art .creature img{max-height:54px!important;max-width:100%!important;object-fit:contain!important}
+#home .pet:not(.selected) .pet-art img{max-height:54px!important;max-width:100%!important;object-fit:contain!important}
+#home .pet:not(.selected) .pet-copy{width:100%!important}
+#home .pet:not(.selected) .pet-copy .element-label{font-size:7px!important;letter-spacing:.3px!important}
+#home .pet:not(.selected) .pet-copy strong{font-size:10px!important;margin:2px 0!important}
+#home .pet:not(.selected) .pet-copy small{font-size:7px!important;line-height:1.15!important}
+#home .pet:not(.selected) .pet-stats{display:flex!important;justify-content:space-between!important;gap:2px!important;margin-top:4px!important;padding-top:4px!important}
+#home .pet:not(.selected) .pet-stats span{font-size:6px!important;padding:0!important;background:transparent!important;border:0!important}
+#home .pet:not(.selected) .pet-stats b{font-size:7px!important}
+#home .pet .picked-label{font-size:7px!important;top:5px!important;right:5px!important;padding:2px 5px!important}
+@media(max-width:900px){
+ #home .petgrid{grid-template-columns:repeat(4,minmax(0,1fr))!important}
+ #home .pet.selected{grid-column:span 2!important;grid-row:span 2!important}
+ #home .pet.selected .pet-art{min-height:155px!important}
+ #home .pet:not(.selected) .pet-art{height:65px!important}
+}
+@media(max-width:600px){
+ #home .petgrid{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:6px!important}
+ #home .pet.selected{grid-column:span 2!important;grid-row:span 2!important;grid-template-columns:1fr!important;gap:4px!important}
+ #home .pet.selected .pet-art{height:105px!important;min-height:105px!important}
+ #home .pet.selected .pet-art .creature{font-size:58px!important}
+ #home .pet.selected .pet-copy strong{font-size:15px!important}
+ #home .pet.selected .pet-stats{grid-template-columns:repeat(3,1fr)!important}
+ #home .pet:not(.selected) .pet-art{height:65px!important}
+}
+
 </style>
 </head>
 <body><main class="wrap">
