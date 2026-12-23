@@ -1050,7 +1050,7 @@ function renderBattle(){
 }
 function updateActionButtons(){
  if(!battle)return;const active=battle.roster.find(p=>p.id===(mode==='solo'?'local':myId))||battle.roster[battle.turn];if(!active)return;const energy=Math.max(0,Number(active.energy)||0),round=battle.round||1;const shadow=active.pet==='Shadow',shadowCd=k=>Math.max(0,(active.shadowCooldowns?.[k]||0)-round);const skillLeft=Math.max(0,((active.skillCooldownUntil||0)-Date.now())/1000),skill=$('skillBtn'),ultimate=$('ultimateBtn'),strike=$('strikeBtn'),guard=$('guardBtn');
- const paintCd=(btn,n)=>{if(!btn)return;btn.dataset.cooldownTurns=String(n||0);let chip=btn.querySelector('.move-cd');if(!chip){chip=document.createElement('span');chip.className='move-cd';btn.appendChild(chip)}chip.textContent=n>0?'CD '+n+' TURN':'';btn.classList.toggle('cooldown-active',n>0)};
+ const paintCd=(btn,n)=>{if(!btn)return;btn.dataset.cooldownTurns=String(n||0);btn.querySelector('.move-cd')?.remove();btn.classList.toggle('cooldown-active',n>0)};
  if(skill){const pyro=active.pet==='Pyro',n=pyro?Math.max(0,(active.pyroCooldowns?.stomp||0)-round):shadow?shadowCd('eruption'):Math.ceil(skillLeft);skill.disabled=turnBusy||((pyro||shadow)?n>0:skillLeft>0);skill.querySelector('.move-icon').textContent=pyro?'🌋':shadow?'💎':'🛡️';paintCd(skill,(pyro||shadow)?n:0);skill.dataset.cooldownSeconds=String(Math.ceil(skillLeft));skill.style.setProperty('--cd-progress',!pyro&&!shadow&&skillLeft>0?Math.max(0,Math.min(1,skillLeft/12)):0)}
  if(ultimate){const pyro=active.pet==='Pyro';ultimate.disabled=turnBusy||energy<100;ultimate.querySelector('.move-charge').textContent=energy+'%';ultimate.querySelector('.move-icon').textContent=pyro?'☀️':shadow?'🔮':'🌟';paintCd(ultimate,0)}
  if(strike){const pyro=active.pet==='Pyro',n=pyro?Math.max(0,(active.pyroCooldowns?.jab||0)-round):shadow?shadowCd('jab'):0;strike.disabled=turnBusy||(shadow&&n>0);strike.querySelector('.move-icon').textContent=pyro?'🔥':shadow?'💎':'⚡';paintCd(strike,(pyro||shadow)?n:0)}
@@ -1076,7 +1076,7 @@ const isMyTurn=!!battle.roster[battle.turn]&&battle.roster[battle.turn].id===(mo
   const cd=Number(btn.dataset.cooldownTurns)||0,seconds=Number(btn.dataset.cooldownSeconds)||0;
   const energyBlocked=move==='ultimate'&&energy<100,locked=!isMyTurn||turnBusy;
   btn.classList.toggle('cooldown-active',cd>0||seconds>0);btn.classList.toggle('energy-low',energyBlocked&&!locked);btn.classList.toggle('turn-locked',locked);btn.classList.toggle('ready-ultimate',move==='ultimate'&&energy>=100&&!locked);
-  if(status){status.textContent=locked?'':(cd>0?String(cd):seconds>0?String(seconds):energyBlocked?energy+'%':'');}
+  if(status){status.textContent=energyBlocked&&!locked?energy+'%':'';}
   if(locked)btn.disabled=true;
   else if(move==='ultimate')btn.disabled=energyBlocked;
  });
